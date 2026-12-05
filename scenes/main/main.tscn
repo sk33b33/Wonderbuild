@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/world/world_test_island.tscn" id="2_world"]
@@ -11,10 +11,18 @@
 [ext_resource type="Script" path="res://scripts/construction/build_controller.gd" id="9_build"]
 [ext_resource type="Script" path="res://scripts/construction/placement_ghost.gd" id="10_ghost"]
 [ext_resource type="PackedScene" path="res://scenes/ui/build_hud.tscn" id="11_hud"]
+[ext_resource type="Script" path="res://scripts/simulation/simulation_controller.gd" id="12_sim"]
+[ext_resource type="Script" path="res://scripts/challenges/challenge_evaluator.gd" id="13_eval"]
+[ext_resource type="Resource" path="res://resources/challenges/challenge_bridge_cart.tres" id="14_challenge"]
+[ext_resource type="PackedScene" path="res://scenes/vehicles/test_cart.tscn" id="15_cart"]
+[ext_resource type="Script" path="res://scripts/persistence/save_service.gd" id="16_save"]
+[ext_resource type="Script" path="res://scripts/ui/save_menu.gd" id="17_menu"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
 part_catalog = ExtResource("5_catalog")
+challenge = ExtResource("14_challenge")
+test_cart_scene = ExtResource("15_cart")
 
 [node name="GameState" type="Node" parent="."]
 script = ExtResource("6_state")
@@ -28,9 +36,20 @@ script = ExtResource("8_undo")
 [node name="BuildController" type="Node" parent="."]
 script = ExtResource("9_build")
 
+[node name="SimulationController" type="Node" parent="."]
+script = ExtResource("12_sim")
+
+[node name="ChallengeEvaluator" type="Node" parent="."]
+script = ExtResource("13_eval")
+
+[node name="SaveService" type="Node" parent="."]
+script = ExtResource("16_save")
+
 [node name="World" parent="." instance=ExtResource("2_world")]
 
 [node name="BuiltParts" type="Node3D" parent="."]
+
+[node name="SimBodies" type="Node3D" parent="."]
 
 [node name="PlacementGhost" type="Node3D" parent="."]
 script = ExtResource("10_ghost")
@@ -42,3 +61,12 @@ script = ExtResource("10_ghost")
 [node name="TouchControls" parent="UI" instance=ExtResource("4_touch")]
 
 [node name="BuildHud" parent="UI" instance=ExtResource("11_hud")]
+
+[node name="SaveMenu" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("17_menu")

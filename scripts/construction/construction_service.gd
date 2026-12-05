@@ -178,6 +178,13 @@ func clear_parts() -> void:
 		remove_part(id)
 
 
+## Removes every part, then adds the given states (used by loading and its undo).
+func replace_all(states: Array[Dictionary]) -> void:
+	clear_parts()
+	for state: Dictionary in states:
+		restore_part_state(state)
+
+
 ## Connector positions and normals in world space, with their index and type.
 func get_world_connectors(instance_id: String) -> Array[Dictionary]:
 	var result: Array[Dictionary] = []

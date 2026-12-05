@@ -20,11 +20,16 @@ actions; rebinding UI comes in WB-018.
 | build_move | M (or click the selected part again) | Right trigger on the selected part | Move |
 | build_duplicate | C | Right stick click | Copy |
 | rotation step 15° / 45° / 90° | Turn button | — | Turn button |
-| simulate_toggle | T | Back / Select | WB-011 |
-| pause_menu | P | Start | WB-011 |
+| simulate_toggle (start / stop a test) | T | Back / Select | Test / Stop test buttons |
+| pause_menu (pause a test; otherwise open Saves) | P | Start | Pause / Resume, Saves buttons |
+| sim_slow_motion (during a test) | L | X / Square | Slow motion button |
 | ui_accept / ui_cancel (menus) | Enter, Space / Esc | A / B | Tap |
 
 All build actions go through `BuildController.perform()`, whether they come from a key, a pad button or a HUD
 button, so every input method does exactly the same thing. HUD buttons never take focus, so a controller keeps
 its own bindings. Controller and touch aim with a crosshair placed slightly above the screen centre; the mouse
 aims with the cursor; on touch a quick tap moves the aim (and selects in the Select tool).
+
+During a test the build tools are locked and the bottom bar shows Pause, Slow motion and Stop test. Stopping the
+test always puts the build back exactly as it was. The Saves menu takes focus: move between buttons with the
+D-pad or arrow keys, A / Enter to choose, B / Esc / Start to close; the player doesn't move while it is open.

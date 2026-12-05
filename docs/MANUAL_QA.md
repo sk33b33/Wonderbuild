@@ -23,3 +23,19 @@ Do each block three times: once with mouse and keyboard, once with a controller,
 
 Phone-only checks: buttons are easy to hit with a thumb; the joystick and camera drag still work in build mode
 outside the buttons; a quick tap moves the aim but a drag doesn't; nothing gets stuck after switching apps.
+
+## M2 test and persist (WB-012 to WB-016)
+
+Again with mouse and keyboard, a controller, and an Android phone.
+
+1. Build four Panels across the gap between the banks (or any bridge). Press Test (T / Back).
+   The build tools lock, the cart drives off the west bank, and the top line shows the objective.
+2. Pause (Pause button / P / Start): everything stops. Resume. Turn on Slow motion (button / L / X), then off.
+3. The cart reaches the flag: "The cart made it across!". Stop test: the bridge is exactly where it was.
+4. Delete one panel, test again: the cart falls, the message is friendly and shows a tip. Stop test: nothing lost.
+5. Open Saves (Saves button, or P / Start outside a test). Save to Slot 1. Change the build, Load Slot 1,
+   then Undo: the changed build is back. With a controller, move through the menu with the D-pad only.
+6. Close the app (or switch away on Android and swipe it closed), reopen: the build is restored from the autosave.
+
+Phone-only checks: the test buttons don't cover the cart's path; slow motion and pause feel right; switching
+apps during a test and coming back leaves the game in a sensible state; the frame rate stays smooth while the cart drives.

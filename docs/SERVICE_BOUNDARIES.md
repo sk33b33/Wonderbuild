@@ -14,20 +14,28 @@ and the reason must be recorded in `TASKS.md` when it is added.
 |---|---|---|---|
 | Main / World | `scripts/core/` | `scenes/main/`, `scenes/world/` | WB-004 (done) |
 | Player and camera | `scripts/player/` | `scenes/player/` | WB-004 (done) |
-| Mode state (`GameState`: Explore/Build; Simulate/Paused in WB-012) | `scripts/core/` | node under Main | WB-006 (done) |
+| Mode state (`GameState`: Explore, Build, Simulate, Paused, UI focus) | `scripts/core/` | node under Main | WB-006, WB-012 (done) |
 | Touch/HUD/palette UI (`TouchControls`, `BuildHud`) | `scripts/ui/` | `scenes/ui/` | WB-004, WB-011 (done) |
 | Construction (BuildController, ConstructionService, SnapSolver, ConnectionGraph, UndoRedoService, PartCatalog, PartDefinition, PlacementGhost; selection lives in BuildController) | `scripts/construction/` | `scenes/parts/`, `resources/parts/` | WB-005 to WB-011 (done) |
-| Simulation (SimulationController, SimulationSnapshot, TestCart) | `scripts/simulation/` | `scenes/vehicles/` | WB-012 to WB-014 |
-| Challenges (ChallengeEvaluator, ChallengeDefinition) | `scripts/challenges/` | `resources/challenges/` | WB-014 |
-| Persistence (BlueprintSerializer, SaveService) | `scripts/persistence/` | `user://` only at runtime | WB-015, WB-016 |
+| Simulation (SimulationController, SimulationSnapshot, TestCart) | `scripts/simulation/` | `scenes/vehicles/`, `SimBodies` node under Main | WB-012 to WB-014 (done) |
+| Challenges (ChallengeEvaluator, ChallengeDefinition) | `scripts/challenges/` | `resources/challenges/` | WB-014 (done) |
+| Persistence (BlueprintSerializer, SaveService, SaveMenu in `scripts/ui/`) | `scripts/persistence/` | `user://saves` only at runtime | WB-015, WB-016 (done) |
 
 ## Build loop data flow
 Input (key, pad, HUD button, touch tap) → `BuildController.perform()` → `UndoRedoService` (records the command)
 → `ConstructionService` (validates, adds/moves/removes the part node, updates `ConnectionGraph`) → signals →
 `BuildHud` refreshes. `BuildController` never edits parts directly, so every edit can be undone.
 
-Physics layers: 1 `world`, 2 `parts`, 3 `player`. Build rays and overlap checks use world + parts only.
-Parts are frozen `RigidBody3D`s, so WB-013 can unfreeze them for test mode.
+Physics layers: 1 `world`, 2 `parts`, 3 `player`, 4 `test_cart`. Build rays and overlap checks use world + parts only.
+Parts are frozen `RigidBody3D`s and stay frozen.
+
+## Test loop data flow
+`SimulationController.start_test()` → `GameState` to Simulate (build tools lock) → `SimulationSnapshot.capture()` →
+temporary bodies under `SimBodies` (one per structural group, hinges for wheels), real parts hidden →
+`TestCart` spawned → `ChallengeEvaluator.begin()` → `finished(result, message, hint)` → `BuildHud`.
+`stop_test()` frees everything under `SimBodies`, shows the real parts, `snapshot.restore()` checks them, and
+returns to the previous mode. Saving goes through `SaveService` → `BlueprintSerializer`; loading replaces the
+build through `UndoRedoService.replace_build()` so it can be undone.
 
 ## Rules
 - A script talks to another subsystem through that subsystem's public methods and signals, not its child nodes.

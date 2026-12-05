@@ -2,13 +2,13 @@ extends RefCounted
 ## WB-006, WB-008, WB-011: the core build loop in the real main scene, driven
 ## the way players drive it: actions (keys/pad), HUD buttons and touch taps.
 
+const Helpers = preload("res://tests/test_helpers.gd")
+
 var runner: Object
 
 
 func _spawn_main() -> Main:
-	var main: Main = (load("res://scenes/main/main.tscn") as PackedScene).instantiate()
-	runner.root.add_child(main)
-	return main
+	return Helpers.spawn_main(runner)
 
 
 func _frames(count: int = 3) -> void:

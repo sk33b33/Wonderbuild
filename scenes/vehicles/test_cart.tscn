@@ -1,0 +1,118 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/simulation/test_cart.gd" id="1_cart"]
+
+[sub_resource type="BoxShape3D" id="body_shape"]
+size = Vector3(1, 0.35, 1.6)
+
+[sub_resource type="StandardMaterial3D" id="body_mat"]
+albedo_color = Color(0.36, 0.55, 0.95, 1)
+roughness = 0.5
+
+[sub_resource type="BoxMesh" id="body_mesh"]
+material = SubResource("body_mat")
+size = Vector3(1, 0.35, 1.6)
+
+[sub_resource type="StandardMaterial3D" id="wheel_mat"]
+albedo_color = Color(0.2, 0.2, 0.24, 1)
+
+[sub_resource type="CylinderMesh" id="wheel_mesh"]
+material = SubResource("wheel_mat")
+top_radius = 0.3
+bottom_radius = 0.3
+height = 0.18
+radial_segments = 16
+rings = 1
+
+[sub_resource type="BoxMesh" id="nose_mesh"]
+material = SubResource("wheel_mat")
+size = Vector3(0.6, 0.12, 0.2)
+
+[node name="TestCart" type="VehicleBody3D"]
+collision_layer = 8
+collision_mask = 3
+mass = 30.0
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.15, 0)
+continuous_cd = true
+script = ExtResource("1_cart")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+shape = SubResource("body_shape")
+
+[node name="Body" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+mesh = SubResource("body_mesh")
+
+[node name="Nose" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0.7)
+mesh = SubResource("nose_mesh")
+
+[node name="Wheel0" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.05, 0.55)
+use_as_traction = true
+wheel_roll_influence = 0.3
+wheel_radius = 0.3
+wheel_rest_length = 0.2
+wheel_friction_slip = 6.0
+suspension_travel = 0.2
+suspension_stiffness = 40.0
+suspension_max_force = 3000.0
+damping_compression = 0.6
+damping_relaxation = 0.8
+
+[node name="Mesh" type="MeshInstance3D" parent="Wheel0"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("wheel_mesh")
+
+[node name="Wheel1" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -0.05, 0.55)
+use_as_traction = true
+wheel_roll_influence = 0.3
+wheel_radius = 0.3
+wheel_rest_length = 0.2
+wheel_friction_slip = 6.0
+suspension_travel = 0.2
+suspension_stiffness = 40.0
+suspension_max_force = 3000.0
+damping_compression = 0.6
+damping_relaxation = 0.8
+
+[node name="Mesh" type="MeshInstance3D" parent="Wheel1"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("wheel_mesh")
+
+[node name="Wheel2" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, -0.05, -0.55)
+use_as_traction = true
+wheel_roll_influence = 0.3
+wheel_radius = 0.3
+wheel_rest_length = 0.2
+wheel_friction_slip = 6.0
+suspension_travel = 0.2
+suspension_stiffness = 40.0
+suspension_max_force = 3000.0
+damping_compression = 0.6
+damping_relaxation = 0.8
+
+[node name="Mesh" type="MeshInstance3D" parent="Wheel2"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("wheel_mesh")
+
+[node name="Wheel3" type="VehicleWheel3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, -0.05, -0.55)
+use_as_traction = true
+wheel_roll_influence = 0.3
+wheel_radius = 0.3
+wheel_rest_length = 0.2
+wheel_friction_slip = 6.0
+suspension_travel = 0.2
+suspension_stiffness = 40.0
+suspension_max_force = 3000.0
+damping_compression = 0.6
+damping_relaxation = 0.8
+
+[node name="Mesh" type="MeshInstance3D" parent="Wheel3"]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("wheel_mesh")

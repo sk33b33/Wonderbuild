@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ChallengeDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/challenges/challenge_definition.gd" id="1_challenge"]
+
+[resource]
+script = ExtResource("1_challenge")
+challenge_id = &"bridge_cart"
+title = "Bridge the gap"
+description = "Build a way across so the test cart can reach the flag."
+cart_start_position = Vector3(-12, 2.6, -8)
+cart_start_yaw_degrees = 90.0
+goal_center = Vector3(11, 3.5, -8)
+goal_size = Vector3(5, 3, 8)
+hints = PackedStringArray("A bridge needs something solid at both ends: rest it on both banks.", "Parts joined edge to edge act as one piece. Join panels to make a long road.", "Keep the road low and flat so the wheels can roll on and off it.", "Wider is steadier: the cart needs a road at least as wide as its wheels.")

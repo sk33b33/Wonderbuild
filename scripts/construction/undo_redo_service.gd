@@ -54,6 +54,17 @@ func move(instance_id: String, from: Transform3D, to: Transform3D, action_name: 
 	return true
 
 
+## Swaps the whole build for another (loading a save), as one undoable step.
+func replace_build(new_states: Array[Dictionary], action_name: String = "Load build") -> void:
+	var old_states: Array[Dictionary] = []
+	for id: String in _construction.get_part_ids():
+		old_states.append(_construction.capture_part_state(id))
+	_history.create_action(action_name)
+	_history.add_do_method(_construction.replace_all.bind(new_states))
+	_history.add_undo_method(_construction.replace_all.bind(old_states))
+	_history.commit_action()
+
+
 func undo() -> bool:
 	return _history.undo()
 

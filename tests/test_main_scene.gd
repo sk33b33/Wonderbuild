@@ -1,17 +1,16 @@
 extends RefCounted
 ## WB-004: the main scene launches cleanly, the player moves, looks and respawns.
 
+const Helpers = preload("res://tests/test_helpers.gd")
+
 var runner: Object
 
 
 func _spawn_main() -> Main:
 	var path: String = ProjectSettings.get_setting("application/run/main_scene", "")
 	runner.check(path == "res://scenes/main/main.tscn", "main scene is %s" % path)
-	var packed: PackedScene = load(path)
-	runner.check(packed != null, "main scene failed to load")
-	var main: Main = packed.instantiate() as Main
-	runner.root.add_child(main)
-	return main
+	runner.check(load(path) is PackedScene, "main scene failed to load")
+	return Helpers.spawn_main(runner)
 
 
 func _physics_frames(count: int) -> void:

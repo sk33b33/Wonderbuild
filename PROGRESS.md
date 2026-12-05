@@ -1,10 +1,10 @@
 # Progress Log
 
 ## Current milestone
-M2 — Test and persist (M0, M1 done)
+M3 — Vertical slice polish (M0, M1, M2 done)
 
 ## Current task
-WB-012 — Build/Test/Pause state machine (next; WB-015 also unblocked)
+WB-017 — First-time tutorial and help hints (next; WB-018 also unblocked)
 
 ## Completed
 - Initial design/production kit generated.
@@ -12,6 +12,7 @@ WB-012 — Build/Test/Pause state machine (next; WB-015 also unblocked)
 - WB-001: Godot 4.7.2 project baseline (`project.godot`, `.gitignore`, `.gitattributes`); headless editor check passes.
 - WB-002/003/004 (M0 done): Godot 4.5.1 + Android setup, folder structure and service boundaries, InputMap with touch controls, test island with third-person player. 12 headless tests pass.
 - WB-005 to WB-011 (M1 done): 8-part catalog, build mode with preview, grid/surface/connector snapping, place/select/move/rotate/copy/delete, connection graph, undo/redo, touch-friendly build HUD. 32 headless tests pass.
+- WB-012 to WB-016 (M2 done): Build/Test/Pause states, exact reset after tests, test cart and "Bridge the gap" challenge, versioned blueprint saves, 3 slots plus autosave. 44 headless tests pass.
 
 ## Blockers
 - None blocking. On-device checks (Android phone, real touch, controller, Windows, Mobile-renderer look) cannot run in the Linux dev container and need the owner's devices with Godot 4.5.1.
@@ -39,5 +40,11 @@ WB-012 — Build/Test/Pause state machine (next; WB-015 also unblocked)
 - Build HUD works by mouse, controller and touch; touch taps aim and select.
 - Editor check, launch check and 32 headless tests (354 checks) pass on Godot 4.5.1. Not yet tried on a phone, controller or Windows: steps in `docs/MANUAL_QA.md`. Evidence in `TASKS.md`.
 
+### 2026-12-05 — M2 Test and persist done (WB-012 to WB-016)
+- Test button (T / Back) runs physics on copies of the build; the real parts never move, so Stop test always gives back the exact build. Pause (P / Start) and slow motion (L / X).
+- Test cart drives itself toward the flag; "Bridge the gap" reports made it across / fell / stuck / too long, with one tip at a time.
+- Saves: JSON schema v1, checked on load; 3 slots plus autosave with safe writes and backup; loading can be undone; autosave restored on start and written when Android pauses the app.
+- Editor check, launch check and 44 headless tests (453 checks) pass on Godot 4.5.1. Not yet tried on a phone, controller or Windows: steps in `docs/MANUAL_QA.md`. Evidence in `TASKS.md`.
+
 ## Next action
-Begin WB-012 (Build/Test/Pause state machine), then WB-013 (snapshot/reset and physics).
+Begin WB-017 (tutorial and help hints), then WB-018 (accessibility and settings).

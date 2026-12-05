@@ -29,6 +29,13 @@ signal respawned
 @onready var _spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
 @onready var _camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
 
+## Off while a menu has focus, so menu navigation doesn't also walk the player.
+var controls_enabled: bool = true:
+	set(value):
+		controls_enabled = value
+		if not value and _orbiting_with_mouse:
+			_set_mouse_orbit(false)
+
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
 var _spawn_transform: Transform3D
 var _orbiting_with_mouse: bool = false
@@ -51,6 +58,8 @@ func get_camera_yaw() -> float:
 
 ## Rotates the camera by a screen-space drag in pixels (used by touch controls).
 func add_look_input(screen_delta: Vector2) -> void:
+	if not controls_enabled:
+		return
 	_rotate_camera(screen_delta * touch_look_sensitivity)
 
 
@@ -68,6 +77,8 @@ func respawn() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
+	if not controls_enabled:
+		return
 	if event.is_action_pressed("camera_orbit"):
 		_set_mouse_orbit(true)
 	elif event.is_action_released("camera_orbit"):
@@ -83,15 +94,18 @@ func _notification(what: int) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	_apply_stick_look(delta)
+	if controls_enabled:
+		_apply_stick_look(delta)
 
 	if is_on_floor():
-		if Input.is_action_just_pressed("jump"):
+		if controls_enabled and Input.is_action_just_pressed("jump"):
 			velocity.y = jump_velocity
 	else:
 		velocity.y -= _gravity * delta
 
-	var input_dir: Vector2 = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
+	var input_dir: Vector2 = Vector2.ZERO
+	if controls_enabled:
+		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction: Vector3 = Basis(Vector3.UP, get_camera_yaw()) * Vector3(input_dir.x, 0.0, input_dir.y)
 	var target: Vector3 = direction * move_speed
 	velocity.x = move_toward(velocity.x, target.x, acceleration * delta)
