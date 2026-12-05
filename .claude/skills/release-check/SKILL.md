@@ -1,8 +1,3 @@
----
-name: release-check
-description: "WonderBuild: run the release checklist (clean build, input parity, save/load, undo/redo, performance, accessibility, no manipulative design, reviewed plugins/assets)."
-user-invocable: true
----
 # Release Check Skill
 
 - Clean checkout/build attempted?

@@ -1,8 +1,3 @@
----
-name: implement-feature
-description: "WonderBuild: implement one feature as a minimal vertical slice against the design/wonderbuild docs, with tests, honest validation and a progress update in design/wonderbuild/plans/PROGRESS.md."
-user-invocable: true
----
 # Implement Feature Skill
 
 1. Read relevant concept and architecture docs.

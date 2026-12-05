@@ -1,8 +1,3 @@
----
-name: physics-feature
-description: "WonderBuild: plan and implement a physics/simulation feature with bounded scope, build/simulate separation, reset-to-snapshot and repeat-run tests."
-user-invocable: true
----
 # Physics Feature Skill
 
 1. State the intended player-facing sensation and readable feedback.
