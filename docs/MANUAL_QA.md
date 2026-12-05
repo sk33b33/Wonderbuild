@@ -33,9 +33,28 @@ Again with mouse and keyboard, a controller, and an Android phone.
 2. Pause (Pause button / P / Start): everything stops. Resume. Turn on Slow motion (button / L / X), then off.
 3. The cart reaches the flag: "The cart made it across!". Stop test: the bridge is exactly where it was.
 4. Delete one panel, test again: the cart falls, the message is friendly and shows a tip. Stop test: nothing lost.
-5. Open Saves (Saves button, or P / Start outside a test). Save to Slot 1. Change the build, Load Slot 1,
+5. Open Saves (Saves button, or Menu → Saves). Save to Slot 1. Change the build, Load Slot 1,
    then Undo: the changed build is back. With a controller, move through the menu with the D-pad only.
 6. Close the app (or switch away on Android and swipe it closed), reopen: the build is restored from the autosave.
 
 Phone-only checks: the test buttons don't cover the cart's path; slow motion and pause feel right; switching
 apps during a test and coming back leaves the game in a sensible state; the frame rate stays smooth while the cart drives.
+
+## M3 tutorial, help and settings (WB-017, WB-018)
+
+Clear the game's data first (Android: app info → clear storage; Windows: delete `%APPDATA%/Godot/app_userdata/WonderBuild`).
+
+1. Launch: the tutorial appears. Its text names the right buttons for keyboard, then for a controller after
+   pressing a pad button, and on the phone says "tap".
+2. Follow it: build, place, place a second part touching the first, undo, test, stop the test. Each step moves on.
+   The closing message goes away when you carry on.
+3. Restart the game: the tutorial doesn't come back. Menu → Replay tutorial brings it back. Hide tips, Show tips, Skip
+   (on screen, and from the Menu with a controller only).
+4. Menu → Settings: step Interface size up to 150%. Build mode still fits: nothing off screen, columns scroll, the
+   status line readable. Turn on High contrast: every panel and button changes. Back to 100%.
+5. Rebind Jump to another key and to another pad button; try a key that's already used (it is refused and says why).
+   Restart: the new bindings are kept and Controls and help shows them. Reset all settings.
+6. Look speed, invert, click-to-toggle mouse look and camera distance change the camera straight away.
+
+Phone-only checks: Interface size makes the touch buttons and joystick bigger; the tutorial box never blocks a
+button you need; sliders are easy to drag with a thumb; settings survive closing the app from the app switcher.

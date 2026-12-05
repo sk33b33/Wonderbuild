@@ -24,6 +24,14 @@ signal respawned
 @export_range(-89.0, 0.0) var min_pitch_degrees: float = -60.0
 @export_range(0.0, 89.0) var max_pitch_degrees: float = 20.0
 
+@export_group("Settings")
+## Multiplies mouse, stick and touch look speed (Settings: camera sensitivity).
+@export_range(0.25, 2.5) var look_sensitivity_scale: float = 1.0
+## Mouse look: press once to start/stop instead of holding the button.
+@export var mouse_orbit_toggle: bool = false
+## Turn the character instantly instead of smoothly (Settings: reduced motion).
+@export var reduced_motion: bool = false
+
 @onready var _model: Node3D = $Model
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
@@ -56,11 +64,23 @@ func get_camera_yaw() -> float:
 	return _camera_pivot.rotation.y
 
 
+func set_camera_distance(distance: float) -> void:
+	_spring_arm.spring_length = distance
+
+
+func get_camera_distance() -> float:
+	return _spring_arm.spring_length
+
+
+func is_orbiting_with_mouse() -> bool:
+	return _orbiting_with_mouse
+
+
 ## Rotates the camera by a screen-space drag in pixels (used by touch controls).
 func add_look_input(screen_delta: Vector2) -> void:
 	if not controls_enabled:
 		return
-	_rotate_camera(screen_delta * touch_look_sensitivity)
+	_rotate_camera(screen_delta * touch_look_sensitivity * look_sensitivity_scale)
 
 
 ## Sets where respawn() puts the player (Main calls this with the world's spawn).
@@ -80,11 +100,12 @@ func _unhandled_input(event: InputEvent) -> void:
 	if not controls_enabled:
 		return
 	if event.is_action_pressed("camera_orbit"):
-		_set_mouse_orbit(true)
+		_set_mouse_orbit(not _orbiting_with_mouse if mouse_orbit_toggle else true)
 	elif event.is_action_released("camera_orbit"):
-		_set_mouse_orbit(false)
+		if not mouse_orbit_toggle:
+			_set_mouse_orbit(false)
 	elif event is InputEventMouseMotion and _orbiting_with_mouse:
-		_rotate_camera((event as InputEventMouseMotion).screen_relative * mouse_sensitivity)
+		_rotate_camera((event as InputEventMouseMotion).screen_relative * mouse_sensitivity * look_sensitivity_scale)
 
 
 func _notification(what: int) -> void:
@@ -113,7 +134,8 @@ func _physics_process(delta: float) -> void:
 
 	if direction.length_squared() > 0.0001:
 		var facing: float = atan2(-direction.x, -direction.z)
-		_model.rotation.y = lerp_angle(_model.rotation.y, facing, clampf(turn_speed * delta, 0.0, 1.0))
+		var weight: float = 1.0 if reduced_motion else clampf(turn_speed * delta, 0.0, 1.0)
+		_model.rotation.y = lerp_angle(_model.rotation.y, facing, weight)
 
 	move_and_slide()
 
@@ -124,7 +146,7 @@ func _physics_process(delta: float) -> void:
 func _apply_stick_look(delta: float) -> void:
 	var look: Vector2 = Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	if look != Vector2.ZERO:
-		_rotate_camera(look * stick_look_speed * delta)
+		_rotate_camera(look * stick_look_speed * look_sensitivity_scale * delta)
 
 
 ## x turns the camera left/right, y tilts it up/down (both in radians).

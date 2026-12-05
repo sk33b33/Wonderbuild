@@ -4,6 +4,8 @@ extends Node
 ## player makes goes through here so it can be undone and redone.
 
 signal history_changed
+signal undone
+signal redone
 
 @export var max_steps: int = 100
 
@@ -66,11 +68,17 @@ func replace_build(new_states: Array[Dictionary], action_name: String = "Load bu
 
 
 func undo() -> bool:
-	return _history.undo()
+	var ok: bool = _history.undo()
+	if ok:
+		undone.emit()
+	return ok
 
 
 func redo() -> bool:
-	return _history.redo()
+	var ok: bool = _history.redo()
+	if ok:
+		redone.emit()
+	return ok
 
 
 func can_undo() -> bool:

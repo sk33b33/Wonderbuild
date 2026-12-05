@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="TutorialDefinition" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/tutorial/tutorial_definition.gd" id="1_def"]
+[ext_resource type="Script" path="res://scripts/tutorial/tutorial_step.gd" id="2_step"]
+
+[sub_resource type="Resource" id="step_0"]
+script = ExtResource("2_step")
+step_id = &"welcome"
+text = "Welcome to WonderBuild! Let's build a bridge so the test cart can cross the gap. Press {build_toggle} to start building."
+touch_text = "Welcome to WonderBuild! Let's build a bridge so the test cart can cross the gap. Tap Build to start."
+goal = &"entered_build"
+
+[sub_resource type="Resource" id="step_1"]
+script = ExtResource("2_step")
+step_id = &"place"
+text = "Choose a part with {build_next_part}, aim where you want it, and press {build_place}. A blue preview means it fits."
+touch_text = "Tap a part in the list, tap where you want it, then tap Place. A blue preview means it fits."
+goal = &"part_placed"
+
+[sub_resource type="Resource" id="step_2"]
+script = ExtResource("2_step")
+step_id = &"snap"
+text = "Place a second part right next to the first. It snaps on, and the top line says \"connects\". {build_snap_toggle} turns the grid on or off."
+touch_text = "Place a second part right next to the first. It snaps on, and the top line says \"connects\". The Grid button turns the grid on or off."
+goal = &"parts_connected"
+
+[sub_resource type="Resource" id="step_3"]
+script = ExtResource("2_step")
+step_id = &"undo"
+text = "Changed your mind? Press {build_undo} to undo. {build_redo} brings it back."
+touch_text = "Changed your mind? Tap Undo. Redo brings it back."
+goal = &"undone"
+
+[sub_resource type="Resource" id="step_4"]
+script = ExtResource("2_step")
+step_id = &"test"
+text = "Ready to try it? Press {simulate_toggle} to test. The cart drives toward the flag."
+touch_text = "Ready to try it? Tap Test. The cart drives toward the flag."
+goal = &"test_started"
+
+[sub_resource type="Resource" id="step_5"]
+script = ExtResource("2_step")
+step_id = &"reset"
+text = "Whatever happens, nothing is lost. Press {simulate_toggle} to stop the test, and your build comes back exactly as it was."
+touch_text = "Whatever happens, nothing is lost. Tap Stop test, and your build comes back exactly as it was."
+goal = &"test_stopped"
+
+[sub_resource type="Resource" id="step_6"]
+script = ExtResource("2_step")
+step_id = &"done"
+text = "That's everything! Keep building until the cart reaches the flag. You can replay this tutorial from the menu ({pause_menu})."
+touch_text = "That's everything! Keep building until the cart reaches the flag. You can replay this tutorial from the Menu button."
+goal = &""
+
+[resource]
+script = ExtResource("1_def")
+tutorial_id = &"first_build"
+title = "First build"
+steps = Array[ExtResource("2_step")]([SubResource("step_0"), SubResource("step_1"), SubResource("step_2"), SubResource("step_3"), SubResource("step_4"), SubResource("step_5"), SubResource("step_6")])

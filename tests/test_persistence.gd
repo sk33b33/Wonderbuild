@@ -154,9 +154,14 @@ func test_save_menu_with_controller_focus() -> void:
 	pad.pressed = true
 	Input.parse_input_event(pad)
 	await _frames()
-	var menu: SaveMenu = main.save_menu
-	runner.check(menu.is_open() and main.game_state.mode == GameState.Mode.UI_FOCUS, "Start did not open the save menu")
+	var game_menu: GameMenu = main.game_menu
+	runner.check(game_menu.is_open() and main.game_state.mode == GameState.Mode.UI_FOCUS, "Start did not open the game menu")
 	runner.check(not main.player.controls_enabled, "player still controllable with the menu open")
+	runner.check(game_menu.get_button("ResumeButton").has_focus(), "Resume has no controller focus")
+	game_menu.get_button("SavesMenuButton").pressed.emit()
+	await _frames()
+	var menu: SaveMenu = main.save_menu
+	runner.check(menu.is_open() and not game_menu.is_open(), "Saves did not open the save menu")
 	runner.check(menu.get_button("Save_slot_1").has_focus(), "first menu button has no controller focus")
 	runner.check(menu.get_button("Load_slot_1").disabled, "Load enabled for an empty slot")
 	menu.get_button("Save_slot_1").pressed.emit()
@@ -170,8 +175,15 @@ func test_save_menu_with_controller_focus() -> void:
 	back.pressed = true
 	Input.parse_input_event(back)
 	await _frames()
-	runner.check(not menu.is_open() and main.game_state.mode == GameState.Mode.EXPLORE and main.player.controls_enabled,
-		"B did not close the menu and give control back")
+	runner.check(not menu.is_open() and game_menu.is_open(), "B in the save menu should go back to the game menu")
+	back.pressed = false
+	Input.parse_input_event(back)
+	await _frames()
+	back.pressed = true
+	Input.parse_input_event(back)
+	await _frames()
+	runner.check(not game_menu.is_open() and main.game_state.mode == GameState.Mode.EXPLORE and main.player.controls_enabled,
+		"B did not close the menus and give control back")
 	back.pressed = false
 	Input.parse_input_event(back)
 	await _frames()

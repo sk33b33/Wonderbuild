@@ -1,7 +1,8 @@
 # Controls (WB-003)
 
-All bindings live in Project Settings → Input Map and listen to every device. Gameplay only reads these
-actions; rebinding UI comes in WB-018.
+Default bindings live in Project Settings → Input Map and listen to every device. Gameplay only reads these
+actions. Players can rebind every action below (one keyboard/mouse and one controller binding each) in
+Menu → Settings → Controls; changes are saved in `user://settings.cfg`. Menu actions (ui_*) are fixed.
 
 | Action | Keyboard / mouse | Controller | Touch (Android) |
 |---|---|---|---|
@@ -21,7 +22,7 @@ actions; rebinding UI comes in WB-018.
 | build_duplicate | C | Right stick click | Copy |
 | rotation step 15° / 45° / 90° | Turn button | — | Turn button |
 | simulate_toggle (start / stop a test) | T | Back / Select | Test / Stop test buttons |
-| pause_menu (pause a test; otherwise open Saves) | P | Start | Pause / Resume, Saves buttons |
+| pause_menu (pause a test; otherwise open the Menu) | P | Start | Pause / Resume, Menu buttons |
 | sim_slow_motion (during a test) | L | X / Square | Slow motion button |
 | ui_accept / ui_cancel (menus) | Enter, Space / Esc | A / B | Tap |
 
@@ -33,3 +34,11 @@ aims with the cursor; on touch a quick tap moves the aim (and selects in the Sel
 During a test the build tools are locked and the bottom bar shows Pause, Slow motion and Stop test. Stopping the
 test always puts the build back exactly as it was. The Saves menu takes focus: move between buttons with the
 D-pad or arrow keys, A / Enter to choose, B / Esc / Start to close; the player doesn't move while it is open.
+
+The Menu has Saves, Settings, Controls and help, and the tutorial options (replay, hide/show tips, skip), so a
+controller can reach everything the touch buttons can. In menus: arrows / D-pad to move, Enter / A to choose,
+left/right on a slider to change it, Esc / B / Start to go back one menu. When rebinding, press the new key or
+button; Esc cancels a keyboard rebind, and a controller rebind cancels by itself after 5 seconds.
+
+Tutorial and help text names the buttons for the device you used last (touch, keyboard and mouse, or
+controller), using your current bindings.

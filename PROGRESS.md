@@ -4,7 +4,7 @@
 M3 — Vertical slice polish (M0, M1, M2 done)
 
 ## Current task
-WB-017 — First-time tutorial and help hints (next; WB-018 also unblocked)
+WB-019 — Vertical-slice QA and bug bash (next), then WB-020 and WB-021
 
 ## Completed
 - Initial design/production kit generated.
@@ -13,6 +13,7 @@ WB-017 — First-time tutorial and help hints (next; WB-018 also unblocked)
 - WB-002/003/004 (M0 done): Godot 4.5.1 + Android setup, folder structure and service boundaries, InputMap with touch controls, test island with third-person player. 12 headless tests pass.
 - WB-005 to WB-011 (M1 done): 8-part catalog, build mode with preview, grid/surface/connector snapping, place/select/move/rotate/copy/delete, connection graph, undo/redo, touch-friendly build HUD. 32 headless tests pass.
 - WB-012 to WB-016 (M2 done): Build/Test/Pause states, exact reset after tests, test cart and "Bridge the gap" challenge, versioned blueprint saves, 3 slots plus autosave. 44 headless tests pass.
+- WB-017, WB-018 (M3 part 1): first-build tutorial (skip, hide, replay; worded for touch, keyboard or controller), game menu and controls help, settings (interface size, high contrast, reduced motion, camera, volumes) and control remapping. 54 headless tests pass.
 
 ## Blockers
 - None blocking. On-device checks (Android phone, real touch, controller, Windows, Mobile-renderer look) cannot run in the Linux dev container and need the owner's devices with Godot 4.5.1.
@@ -46,5 +47,12 @@ WB-017 — First-time tutorial and help hints (next; WB-018 also unblocked)
 - Saves: JSON schema v1, checked on load; 3 slots plus autosave with safe writes and backup; loading can be undone; autosave restored on start and written when Android pauses the app.
 - Editor check, launch check and 44 headless tests (453 checks) pass on Godot 4.5.1. Not yet tried on a phone, controller or Windows: steps in `docs/MANUAL_QA.md`. Evidence in `TASKS.md`.
 
+### 2026-12-05 — M3 part 1: WB-017 and WB-018 done
+- First launch starts a 7-step tutorial: build, place, snap, undo, test, reset. It moves on when you do each thing, names the right keys/buttons for the device you're using, and can be hidden, skipped or replayed from the menu.
+- New Menu (button, P or Start outside a test): Saves, Settings, Controls and help, tutorial options.
+- Settings: interface size 80–150%, high contrast, reduced motion, look speed, invert, click-to-toggle mouse look, camera distance, four volume sliders, and rebinding for keyboard/mouse and controller with conflict checks. Saved in `user://settings.cfg`, checked on load.
+- Screenshots at 130% and 150% showed the build palette running off screen; the HUD now lays itself out from the screen size and a test covers it.
+- Editor check, launch check and 54 headless tests (562 checks) pass on Godot 4.5.1. Not yet tried on a phone, controller or Windows. Evidence in `TASKS.md`.
+
 ## Next action
-Begin WB-017 (tutorial and help hints), then WB-018 (accessibility and settings).
+Begin WB-019 (vertical-slice QA and bug bash), then WB-020 (profiling and budget) and WB-021 (package the slice).

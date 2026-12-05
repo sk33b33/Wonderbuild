@@ -7,7 +7,14 @@ extends Control
 ## take keyboard/controller focus, so pads keep using their own bindings.
 ## Built in code from the PartCatalog so new parts appear automatically.
 
+## The free middle of the screen changed (after a resize or mode change).
+signal layout_changed
+
 const BUTTON_HEIGHT: float = 52.0
+const PALETTE_WIDTH: float = 170.0
+const ACTIONS_WIDTH: float = 130.0
+## Narrowest the status line may get before it moves to its own row.
+const STATUS_MIN_WIDTH: float = 300.0
 const MARGIN: float = 12.0
 const READY_COLOR: Color = Color(0.85, 1.0, 0.85)
 const BLOCKED_COLOR: Color = Color(1.0, 0.8, 0.6)
@@ -19,6 +26,7 @@ var _catalog: PartCatalog
 var _simulation: SimulationController
 var _evaluator: ChallengeEvaluator
 var _save_menu: SaveMenu
+var _game_menu: GameMenu
 
 var _bottom_bar: HBoxContainer
 var _test_root: Control
@@ -27,6 +35,13 @@ var _pause_button: Button
 var _slow_button: Button
 var _build_root: Control
 var _status_label: Label
+var _status_panel: PanelContainer
+var _top_buttons: HBoxContainer
+var _palette_scroll: ScrollContainer
+var _palette: VBoxContainer
+var _actions: VBoxContainer
+var _actions_scroll: ScrollContainer
+var _content_top: float = 0.0
 var _part_buttons: Dictionary = {}  # PartDefinition -> Button
 var _tool_button: Button
 var _grid_button: Button
@@ -38,7 +53,7 @@ var _selection_buttons: Array[Button] = []
 
 
 func setup(controller: BuildController, game_state: GameState, undo_redo: UndoRedoService, catalog: PartCatalog,
-		simulation: SimulationController, evaluator: ChallengeEvaluator, save_menu: SaveMenu) -> void:
+		simulation: SimulationController, evaluator: ChallengeEvaluator, save_menu: SaveMenu, game_menu: GameMenu) -> void:
 	_controller = controller
 	_game_state = game_state
 	_undo_redo = undo_redo
@@ -46,10 +61,9 @@ func setup(controller: BuildController, game_state: GameState, undo_redo: UndoRe
 	_simulation = simulation
 	_evaluator = evaluator
 	_save_menu = save_menu
+	_game_menu = game_menu
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	theme = Theme.new()
-	theme.default_font_size = 20
 	_build_bottom_bar()
 	_build_build_ui()
 	_build_test_ui()
@@ -62,6 +76,7 @@ func setup(controller: BuildController, game_state: GameState, undo_redo: UndoRe
 	simulation.slow_motion_changed.connect(func(_s: bool) -> void: _refresh())
 	simulation.test_started.connect(_on_test_started)
 	evaluator.finished.connect(_on_test_finished)
+	_layout()
 	_refresh()
 
 
@@ -75,7 +90,7 @@ func _build_bottom_bar() -> void:
 	_bottom_bar.name = "BottomBar"
 	_bottom_bar.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(_bottom_bar)
-	_place(_bottom_bar, Vector2(0.5, 1.0), Rect2(-320.0, -MARGIN - BUTTON_HEIGHT, 640.0, BUTTON_HEIGHT))
+	_place(_bottom_bar, Vector2(0.5, 1.0), Rect2(-340.0, -MARGIN - BUTTON_HEIGHT, 680.0, BUTTON_HEIGHT))
 	_bottom_bar.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	_pause_button = _make_button("Pause", "PauseButton", func() -> void: _simulation.set_paused(not _simulation.is_paused()), 120.0)
 	_slow_button = _make_button("", "SlowButton", func() -> void: _simulation.set_slow_motion(not _simulation.slow_motion), 170.0)
@@ -83,6 +98,7 @@ func _build_bottom_bar() -> void:
 		_make_button("Build", "BuildButton", func() -> void: _controller.perform(&"build_toggle"), 120.0),
 		_make_button("Test", "TestButton", func() -> void: _simulation.start_test(), 120.0),
 		_make_button("Saves", "SavesButton", func() -> void: _save_menu.open(), 120.0),
+		_make_button("Menu", "GameMenuButton", func() -> void: _game_menu.open(), 120.0),
 		_pause_button, _slow_button,
 		_make_button("Stop test", "StopTestButton", func() -> void: _simulation.stop_test(), 140.0),
 	]:
@@ -125,20 +141,22 @@ func _build_build_ui() -> void:
 	add_child(_build_root)
 	_build_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
-	# Top bar: status, then settings and history.
-	var top := _make_box(HBoxContainer.new())
-	_build_root.add_child(top)
-	top.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE, Control.PRESET_MODE_KEEP_SIZE, int(MARGIN))
-	var status_panel := PanelContainer.new()
-	status_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	status_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(status_panel)
+	# Top: status line, then the tool/history/settings buttons (laid out in _layout()).
+	_status_panel = PanelContainer.new()
+	_status_panel.name = "StatusPanel"
+	_status_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_build_root.add_child(_status_panel)
 	_status_label = Label.new()
 	_status_label.name = "StatusLabel"
 	_status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_status_label.custom_minimum_size.y = BUTTON_HEIGHT
 	_status_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	status_panel.add_child(_status_label)
+	_status_label.clip_text = true
+	_status_panel.add_child(_status_label)
+	var top := _make_box(HBoxContainer.new())
+	top.name = "TopButtons"
+	_top_buttons = top
+	_build_root.add_child(top)
 	_tool_button = _make_button("", "ToolButton", _toggle_tool, 130.0)
 	_undo_button = _make_button("Undo", "UndoButton", func() -> void: _controller.perform(&"build_undo"))
 	_redo_button = _make_button("Redo", "RedoButton", func() -> void: _controller.perform(&"build_redo"))
@@ -148,23 +166,31 @@ func _build_build_ui() -> void:
 	for button: Button in [_tool_button, _undo_button, _redo_button, _grid_button, _step_button, done]:
 		top.add_child(button)
 
-	# Left: part palette.
+	# Left: part palette. It scrolls (drag, wheel) when the screen is too short.
+	_palette_scroll = ScrollContainer.new()
+	_palette_scroll.name = "PaletteScroll"
+	_palette_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_build_root.add_child(_palette_scroll)
 	var palette := _make_box(VBoxContainer.new())
 	palette.name = "Palette"
-	_build_root.add_child(palette)
-	palette.position = Vector2(MARGIN, MARGIN * 2.0 + BUTTON_HEIGHT)
+	_palette = palette
+	_palette_scroll.add_child(palette)
 	for definition: PartDefinition in _catalog.definitions:
 		var button := _make_button(definition.display_name, "Part_%s" % definition.part_id,
-			_controller.select_definition.bind(definition), 160.0)
+			_controller.select_definition.bind(definition), PALETTE_WIDTH)
 		button.toggle_mode = true
 		palette.add_child(button)
 		_part_buttons[definition] = button
 
 	# Right: actions on the preview or the selected part.
+	_actions_scroll = ScrollContainer.new()
+	_actions_scroll.name = "ActionsScroll"
+	_actions_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_build_root.add_child(_actions_scroll)
 	var actions := _make_box(VBoxContainer.new())
 	actions.name = "Actions"
-	_build_root.add_child(actions)
-	_place(actions, Vector2(1.0, 0.0), Rect2(-MARGIN - 130.0, MARGIN * 2.0 + BUTTON_HEIGHT, 130.0, 0.0))
+	_actions = actions
+	_actions_scroll.add_child(actions)
 	_place_button = _make_button("Place", "PlaceButton", func() -> void: _controller.perform(&"build_place"), 130.0)
 	var turn_left := _make_button("Turn left", "TurnLeftButton", func() -> void: _controller.perform(&"build_rotate_left"), 130.0)
 	var turn_right := _make_button("Turn right", "TurnRightButton", func() -> void: _controller.perform(&"build_rotate_right"), 130.0)
@@ -174,6 +200,59 @@ func _build_build_ui() -> void:
 	_selection_buttons = [move, copy, delete]
 	for button: Button in [_place_button, turn_left, turn_right, move, copy, delete]:
 		actions.add_child(button)
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_RESIZED and _build_root != null:
+		_layout()
+
+
+## The part of the screen not covered by HUD panels in the current mode, for
+## other overlays such as the tutorial.
+func get_free_area() -> Rect2:
+	var top: float = MARGIN
+	var left: float = MARGIN
+	var right: float = size.x - MARGIN
+	if _game_state != null and _game_state.is_building():
+		top = _content_top
+		left = _palette_scroll.position.x + _palette_scroll.size.x + MARGIN
+		right = _actions_scroll.position.x - MARGIN
+	elif _game_state != null and _game_state.is_testing():
+		top = MARGIN * 2.0 + BUTTON_HEIGHT
+	var bottom: float = size.y - MARGIN * 2.0 - BUTTON_HEIGHT
+	return Rect2(left, top, maxf(right - left, 0.0), maxf(bottom - top, 0.0))
+
+
+## Places the build panels for the current screen size (and interface size):
+## the status line moves to its own row when the screen is narrow, and the
+## palette scrolls when it is short.
+func _layout() -> void:
+	var buttons_size: Vector2 = _top_buttons.get_combined_minimum_size()
+	var status_height: float = maxf(_status_panel.get_combined_minimum_size().y, buttons_size.y)
+	var status_room: float = size.x - buttons_size.x - MARGIN * 3.0
+	_top_buttons.position = Vector2(size.x - MARGIN - buttons_size.x, MARGIN)
+	_top_buttons.size = buttons_size
+	if status_room >= STATUS_MIN_WIDTH:
+		_status_panel.position = Vector2(MARGIN, MARGIN)
+		_status_panel.size = Vector2(status_room, status_height)
+		_content_top = MARGIN * 2.0 + status_height
+	else:
+		_status_panel.position = Vector2(MARGIN, MARGIN * 2.0 + buttons_size.y)
+		_status_panel.size = Vector2(size.x - MARGIN * 2.0, status_height)
+		_content_top = MARGIN * 3.0 + buttons_size.y + status_height
+	var room: float = size.y - _content_top - MARGIN
+	_fit_column(_palette_scroll, _palette, MARGIN, room)
+	_fit_column(_actions_scroll, _actions, size.x - MARGIN - _actions.get_combined_minimum_size().x, room)
+	layout_changed.emit()
+
+
+## A column of buttons as tall as its content, or as tall as there is room for (then it scrolls).
+func _fit_column(scroll: ScrollContainer, column: Control, x: float, room: float) -> void:
+	var content: Vector2 = column.get_combined_minimum_size()
+	var scrolls: bool = content.y > room
+	var bar: float = scroll.get_v_scroll_bar().get_combined_minimum_size().x if scrolls else 0.0
+	scroll.position = Vector2(x - bar if x > size.x / 2.0 else x, _content_top)
+	scroll.size = Vector2(content.x + bar, minf(content.y, room))
 
 
 ## Anchors a control to one point of the screen and offsets it from there.
@@ -221,15 +300,20 @@ func _refresh() -> void:
 	get_button("BuildButton").visible = exploring
 	get_button("TestButton").visible = exploring or building
 	get_button("SavesButton").visible = exploring or building
+	get_button("GameMenuButton").visible = exploring or building
 	for button: Button in [_pause_button, _slow_button, get_button("StopTestButton")]:
 		button.visible = testing
 	_pause_button.text = "Resume" if _simulation.is_paused() else "Pause"
 	_slow_button.text = "Slow motion: On" if _simulation.slow_motion else "Slow motion: Off"
+	var layout_mode_changed: bool = _test_root.visible != testing or _build_root.visible != building
 	_test_root.visible = testing
 	_build_root.visible = building
+	if layout_mode_changed:
+		layout_changed.emit()
 	if not building:
 		queue_redraw()
 		return
+	_layout()
 	var selecting: bool = _controller.tool == BuildController.Tool.SELECT
 	_tool_button.text = "Tool: Select" if selecting else "Tool: Place"
 	_grid_button.text = "Grid: On" if _controller.is_grid_enabled() else "Grid: Off"
