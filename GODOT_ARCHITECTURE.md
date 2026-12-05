@@ -1,10 +1,10 @@
 # Godot 4 Architecture
 
 ## Technical baseline
-- Godot 4.x stable
+- Godot 4.5.1 stable, Mobile renderer
 - GDScript 2.0 with static typing where practical
-- Windows PC first
-- InputMap actions for keyboard/mouse/controller
+- Android (touch, landscape) and Windows PC
+- InputMap actions for keyboard/mouse/controller; touch controls press the same actions
 - Scene composition; Resources for data definitions
 - Single-player before multiplayer
 

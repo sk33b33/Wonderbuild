@@ -1,0 +1,112 @@
+[gd_scene load_steps=16 format=3]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.34, 0.56, 0.86, 1)
+sky_horizon_color = Color(0.74, 0.84, 0.92, 1)
+ground_horizon_color = Color(0.74, 0.84, 0.92, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_sky_contribution = 0.6
+reflected_light_source = 2
+tonemap_mode = 3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
+albedo_color = Color(0.45, 0.72, 0.36, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bank"]
+albedo_color = Color(0.78, 0.66, 0.48, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ramp"]
+albedo_color = Color(0.86, 0.74, 0.55, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
+albedo_color = Color(0.26, 0.56, 0.78, 1)
+roughness = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_ground"]
+material = SubResource("StandardMaterial3D_grass")
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
+size = Vector3(40, 1, 40)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bank"]
+material = SubResource("StandardMaterial3D_bank")
+size = Vector3(12, 2, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bank"]
+size = Vector3(12, 2, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ramp"]
+material = SubResource("StandardMaterial3D_ramp")
+size = Vector3(4, 0.4, 8.25)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ramp"]
+size = Vector3(4, 0.4, 8.25)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_water"]
+material = SubResource("StandardMaterial3D_water")
+size = Vector2(200, 200)
+
+[node name="WorldTestIsland" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.6427876, 0.7660444, 0, -0.7660444, 0.6427876, 0, 20, 0)
+light_energy = 0.9
+shadow_enabled = true
+directional_shadow_max_distance = 60.0
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("BoxMesh_ground")
+
+[node name="Collision" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_ground")
+
+[node name="WestBank" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, -8)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestBank"]
+mesh = SubResource("BoxMesh_bank")
+
+[node name="Collision" type="CollisionShape3D" parent="WestBank"]
+shape = SubResource("BoxShape3D_bank")
+
+[node name="EastBank" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, -8)
+
+[node name="Mesh" type="MeshInstance3D" parent="EastBank"]
+mesh = SubResource("BoxMesh_bank")
+
+[node name="Collision" type="CollisionShape3D" parent="EastBank"]
+shape = SubResource("BoxShape3D_bank")
+
+[node name="WestRamp" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9701425, -0.2425356, 0, 0.2425356, 0.9701425, -9, 0.85, 1)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestRamp"]
+mesh = SubResource("BoxMesh_ramp")
+
+[node name="Collision" type="CollisionShape3D" parent="WestRamp"]
+shape = SubResource("BoxShape3D_ramp")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
+mesh = SubResource("PlaneMesh_water")
+
+[node name="PlayerSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8)

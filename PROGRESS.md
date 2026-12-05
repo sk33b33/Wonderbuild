@@ -1,18 +1,19 @@
 # Progress Log
 
 ## Current milestone
-M0 — Foundation
+M1 — Build loop (M0 Foundation done)
 
 ## Current task
-WB-002 — Set project folders, autoload/service boundaries, naming (next; WB-003 also unblocked)
+WB-005 — PartDefinition Resource and starter catalog (next)
 
 ## Completed
 - Initial design/production kit generated.
 - Task graph and acceptance criteria defined.
 - WB-001: Godot 4.7.2 project baseline (`project.godot`, `.gitignore`, `.gitattributes`); headless editor check passes.
+- WB-002/003/004 (M0 done): Godot 4.5.1 + Android setup, folder structure and service boundaries, InputMap with touch controls, test island with third-person player. 12 headless tests pass.
 
 ## Blockers
-- None blocking. Windows-specific checks (rendering, controllers, export) cannot run in the Linux dev container and need a Windows machine with Godot 4.7.2.
+- None blocking. On-device checks (Android phone, real touch, controller, Windows, Mobile-renderer look) cannot run in the Linux dev container and need the owner's devices with Godot 4.5.1.
 
 ## Log
 ### 2026-12-05 — Kit created
@@ -25,5 +26,10 @@ WB-002 — Set project folders, autoload/service boundaries, naming (next; WB-00
 - `godot --headless --path . --editor --quit` exits 0 with no errors. Running the game exits 1 with "no main scene defined", expected until WB-004.
 - Full evidence in `TASKS.md` completion log.
 
+### 2026-12-05 — M0 Foundation done (WB-002, WB-003, WB-004)
+- Re-pinned to Godot 4.5.1 with Android (touch, Mobile renderer, landscape) as a target, at the owner's request.
+- Folder structure, no-autoload service boundaries (`docs/SERVICE_BOUNDARIES.md`), 23-action InputMap (`docs/CONTROLS.md`), on-screen touch controls, test island with banks and a gap, third-person player and camera.
+- Editor check, launch check and 12 headless tests (151 checks) pass on Godot 4.5.1. Not yet run on a phone. Evidence in `TASKS.md`.
+
 ## Next action
-Begin WB-002 (project folders and service boundaries), then WB-003 (InputMap).
+Begin WB-005 (PartDefinition Resource and starter catalog of 8 parts).

@@ -1,6 +1,6 @@
 # WONDERBUILD — Godot + Claude Code Production Kit
 
-This kit is a task-driven development scaffold for building **WonderBuild**, an all-ages construction sandbox in **Godot 4.x**, using Claude Code.
+This kit is a task-driven development scaffold for building **WonderBuild**, an all-ages construction sandbox in **Godot 4.5.1**, using Claude Code.
 
 ## What this package contains
 - Game design and gameplay process specification
@@ -15,11 +15,11 @@ This kit is a task-driven development scaffold for building **WonderBuild**, an 
 - Proposed Godot project folder structure and starter scripts outline
 
 ## Recommended engine
-Godot 4.4+ (or current stable 4.x), GDScript 2.0, desktop Windows first, keyboard/mouse + controller.
+Godot 4.5.1 stable, GDScript 2.0, Mobile renderer. Android (touch) and Windows PC; touch, keyboard/mouse and controller.
 
 ## Start
 1. Extract this ZIP into a new repository.
-2. Install Godot 4.x stable and Claude Code.
+2. Install Godot 4.5.1 stable (plus Android export templates for phone builds) and Claude Code.
 3. Open Claude Code from the repository root.
 4. Prompt: **“Read CLAUDE.md, GAME_DESIGN.md, GODOT_ARCHITECTURE.md, TASKS.md and .claude/skills/project-orchestrator/SKILL.md. Audit the repo and begin task WB-001 only. Update TASKS.md and PROGRESS.md.”**
 5. Keep Claude working one task at a time. Ask it to run Godot headless checks where available and never claim validation it did not perform.

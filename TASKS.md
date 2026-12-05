@@ -15,9 +15,9 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | ID | Pri | Status | Depends | Task | Acceptance criteria |
 |---|---|---|---|---|---|
 | WB-001 | P0 | DONE | — | Audit repo and establish Godot project baseline | Engine version, repo status, launch/build validation documented; no existing work overwritten |
-| WB-002 | P0 | TODO | WB-001 | Set project folders, autoload/service boundaries, naming | Structure matches PROJECT_STRUCTURE; no unnecessary global singleton |
-| WB-003 | P0 | TODO | WB-001 | Configure InputMap for KB/mouse/controller | Actions exist; controller can navigate core controls |
-| WB-004 | P0 | TODO | WB-002, WB-003 | Create main scene, test island, player and camera | Player moves/look; clean scene launch |
+| WB-002 | P0 | DONE | WB-001 | Set project folders, autoload/service boundaries, naming | Structure matches PROJECT_STRUCTURE; no unnecessary global singleton |
+| WB-003 | P0 | DONE | WB-001 | Configure InputMap for KB/mouse/controller (+ touch for Android) | Actions exist; controller can navigate core controls; touch can move, look and jump |
+| WB-004 | P0 | DONE | WB-002, WB-003 | Create main scene, test island, player and camera | Player moves/look; clean scene launch |
 | WB-005 | P0 | TODO | WB-004 | Create PartDefinition Resource and starter catalog | 8 definitions load by stable ID; missing ID handled gracefully |
 | WB-006 | P0 | TODO | WB-005 | Implement build mode state and placement preview | Ghost follows ray; valid/invalid state readable |
 | WB-007 | P0 | TODO | WB-006 | Implement grid/surface snap and rotate | Snap toggles and rotation increment configurable |
@@ -63,9 +63,24 @@ For each task append:
   - Project parse/import: `godot --headless --path . --editor --quit` (must exit 0 with no `ERROR`/`SCRIPT ERROR` lines).
   - Launch smoke test (from WB-004): `godot --headless --path . --quit-after 120`.
   - Tests: none configured yet; choose a framework (e.g. plain GDScript test scenes run headless, or a reviewed addon such as GUT/gdUnit4, which needs license review per CLAUDE.md) during WB-002/WB-005.
+- **Update (same day):** the project was re-pinned to **Godot 4.5.1-stable** (the version the owner uses) with Android as a target; see the WB-002 to WB-004 entry. The 4.7.2 results above are superseded.
 - **Blockers / follow-up:**
   - Windows is the target platform but validation here runs on Linux headless; rendering, input-device and Windows export checks need a Windows machine with Godot 4.7.2.
   - Use Godot 4.7.x locally so the project file and imports stay consistent. Opening the project in the editor will add `config/features=PackedStringArray("4.7", ...)` to `project.godot`; commit that change.
 
+### 2026-12-05 — M0 Foundation: WB-002, WB-003, WB-004 (Godot 4.5.1, Android)
+- **Platform change requested by owner:** Godot **4.5.1-stable** (official build `4.5.1.stable.official.f62fdbde1`, SHA-512 verified) and Android as a target alongside Windows. `project.godot` now has `config/features=("4.5", "Mobile")`, the Mobile renderer, ETC2/ASTC texture import (needed for Android export), sensor-landscape orientation and `canvas_items`/`expand` stretch. `CLAUDE.md`, `README.md`, `GODOT_ARCHITECTURE.md` and `SYSTEM_SPECS/UX_ACCESSIBILITY.md` updated to match.
+- **WB-002 files:** folder tree from `PROJECT_STRUCTURE.md` (`.gitkeep` in empty folders), `docs/SERVICE_BOUNDARIES.md`, `scripts/core/main.gd`. No autoloads: `Main` is the composition root and wires scenes with signals.
+- **WB-003 files:** `project.godot` InputMap (23 actions incl. build/simulate actions for later tasks; `ui_accept`/`ui_cancel` gain controller A/B, which Godot 4.5.1 does not bind by default), `docs/CONTROLS.md`, `scripts/ui/touch_controls.gd`, `scenes/ui/touch_controls.tscn` (left-half floating joystick, right-half drag to look, labelled Jump button; shown only on touchscreens; releases inputs when the app is backgrounded).
+- **WB-004 files:** `scenes/main/main.tscn`, `scenes/world/world_test_island.tscn` (ground, two raised banks with a 6 m gap for the bridge challenge, a ramp, water, sky, sun, `PlayerSpawn`), `scenes/player/player.tscn` + `scripts/player/player.gd` (camera-relative walking, jump, spring-arm third-person camera, mouse/stick/touch look, respawn if fallen off).
+- **Tests added:** `tests/run_tests.gd` (headless runner, no addon), `tests/test_input_map.gd`, `tests/test_main_scene.gd`, `tests/test_touch_controls.gd`.
+- **Commands run and results (Godot 4.5.1, Linux headless):**
+  - `godot --headless --path . --editor --quit`: exit 0, no errors or warnings.
+  - `godot --headless --path . -s res://tests/run_tests.gd`: exit 0, 12 tests, 151 checks, 0 failed. Covers: every core action bound for keyboard/mouse and controller on all devices; menus navigable by controller; main scene loads with camera current and player at spawn; player lands, walks forward, climbs the ramp onto the bank; stick and touch look turn the camera; falling respawns; joystick gives analog move strength; jump button; inputs released on app focus loss.
+  - `godot --headless --path . --quit-after 120`: exit 0, no errors or warnings (clean launch).
+  - Screenshot under Xvfb with the OpenGL Compatibility fallback (no Vulkan here): layout, player, ramp, banks/gap and touch controls render; colours looked washed out in that software renderer, so lighting was toned down (ACES tonemap, less sky ambient). The Mobile renderer look is not verified.
+- **Not verified (needs owner's devices):** running on an Android phone (needs Android export templates, SDK and a debug keystore; export preset deferred to WB-021 packaging or earlier on request), real multi-touch feel, physical controller, Windows window/mouse capture, and the Mobile-renderer look.
+- **Follow-up:** opening the project in the 4.5.1 editor will add `uid=` lines to the `.tscn` files; commit those. Build-mode touch buttons arrive with WB-011.
+
 ## Current focus
-WB-002 (folders, service boundaries, naming) and WB-003 (InputMap), both unblocked by WB-001.
+M1 Build loop: WB-005 (PartDefinition Resource and starter catalog) is next.

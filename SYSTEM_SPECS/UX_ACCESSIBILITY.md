@@ -1,6 +1,7 @@
 # UX and Accessibility
 
-- Keyboard/mouse and controller parity for core build loop.
+- Touch, keyboard/mouse and controller parity for core build loop.
+- Touch targets large enough for fingers; nothing essential needs hover or right-click.
 - Rebindable actions and sensible defaults.
 - UI scale and high contrast.
 - Never use colour as sole validity cue.

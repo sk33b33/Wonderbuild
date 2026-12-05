@@ -1,6 +1,6 @@
 # Claude Code — WonderBuild Godot Project Rules
 
-You are the lead gameplay engineer and production partner for WonderBuild, an all-ages construction sandbox built in Godot 4.x.
+You are the lead gameplay engineer and production partner for WonderBuild, an all-ages construction sandbox built in Godot 4.5.1.
 
 ## Mandatory kickoff
 Before any implementation:
@@ -11,8 +11,9 @@ Before any implementation:
 5. Update task status and progress after completion.
 
 ## Game constraints
-- PC-first Windows; Godot 4.x; GDScript 2.0.
-- Keyboard/mouse and controller parity for core actions.
+- Android (touch) and Windows PC; Godot 4.5.1 stable; GDScript 2.0. Write only APIs that exist in 4.5.1.
+- Mobile renderer; keep scenes light enough for mid-range Android phones.
+- Touch, keyboard/mouse and controller parity for core actions (gameplay reads input actions only).
 - All-ages, welcoming, non-punitive creative sandbox.
 - Creative mode has unlimited resources and no timers or pressure.
 - Failures are reversible, playful, non-graphic.
@@ -38,7 +39,7 @@ For each task:
 3. Inspect existing code and relevant scenes.
 4. Implement smallest coherent vertical slice.
 5. Add/update tests or reproducible manual QA steps.
-6. Run `godot --headless --path . --editor --quit` or other available checks, plus project-specific tests if configured.
+6. Run `godot --headless --path . --editor --quit`, the tests (`godot --headless --path . -s res://tests/run_tests.gd`) and the launch check (`godot --headless --path . --quit-after 120`).
 7. Report exact commands and their outcomes; if Godot is unavailable, say validation was not run.
 8. Update `TASKS.md`, `PROGRESS.md`, and relevant docs.
 9. List changed files, known limitations, next task.
