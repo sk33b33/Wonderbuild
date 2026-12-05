@@ -14,7 +14,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 
 | ID | Pri | Status | Depends | Task | Acceptance criteria |
 |---|---|---|---|---|---|
-| WB-001 | P0 | TODO | — | Audit repo and establish Godot project baseline | Engine version, repo status, launch/build validation documented; no existing work overwritten |
+| WB-001 | P0 | DONE | — | Audit repo and establish Godot project baseline | Engine version, repo status, launch/build validation documented; no existing work overwritten |
 | WB-002 | P0 | TODO | WB-001 | Set project folders, autoload/service boundaries, naming | Structure matches PROJECT_STRUCTURE; no unnecessary global singleton |
 | WB-003 | P0 | TODO | WB-001 | Configure InputMap for KB/mouse/controller | Actions exist; controller can navigate core controls |
 | WB-004 | P0 | TODO | WB-002, WB-003 | Create main scene, test island, player and camera | Player moves/look; clean scene launch |
@@ -49,5 +49,23 @@ For each task append:
 - commands run and results
 - blockers / follow-up
 
+## Completion log
+
+### 2026-12-05 — WB-001 Audit repo and establish Godot project baseline
+- **Files changed:** `project.godot` (new, from `project.godot.template`, which is kept), `.gitignore` (new: `.godot/`, `/android/`), `.gitattributes` (new: LF line endings), `TASKS.md`, `PROGRESS.md`.
+- **Repo audit:** git branch `ccr-75c2eed3-78k536`, clean before this task. Contents were the kit only: docs, `SYSTEM_SPECS/`, `prompts/`, `.claude/` agents and skills, and `project.godot.template`. No Godot project, scenes, scripts or assets existed, so nothing was overwritten.
+- **Engine baseline:** Godot **4.7.2-stable** (official build `4.7.2.stable.official.ed1daf0bf`, latest stable tag at the time). No Godot was installed in the dev container; the official Linux x86_64 build was downloaded and its SHA-512 matched the release's `SHA512-SUMS.txt`. GDScript 2.0, Forward+ renderer (from the template).
+- **Acceptance evidence / commands run:**
+  - `godot --version`: `4.7.2.stable.official.ed1daf0bf`
+  - `godot --headless --path . --editor --quit`: exit 0, no errors or warnings in output (project scan and import succeed).
+  - `godot --headless --path . --quit-after 5`: exit 1, `Can't run project: no main scene defined in the project.` This is expected until WB-004 adds the main scene; from then on this is the launch check.
+- **Validation commands for later tasks:**
+  - Project parse/import: `godot --headless --path . --editor --quit` (must exit 0 with no `ERROR`/`SCRIPT ERROR` lines).
+  - Launch smoke test (from WB-004): `godot --headless --path . --quit-after 120`.
+  - Tests: none configured yet; choose a framework (e.g. plain GDScript test scenes run headless, or a reviewed addon such as GUT/gdUnit4, which needs license review per CLAUDE.md) during WB-002/WB-005.
+- **Blockers / follow-up:**
+  - Windows is the target platform but validation here runs on Linux headless; rendering, input-device and Windows export checks need a Windows machine with Godot 4.7.2.
+  - Use Godot 4.7.x locally so the project file and imports stay consistent. Opening the project in the editor will add `config/features=PackedStringArray("4.7", ...)` to `project.godot`; commit that change.
+
 ## Current focus
-WB-001 only. Audit and baseline before coding.
+WB-002 (folders, service boundaries, naming) and WB-003 (InputMap), both unblocked by WB-001.
