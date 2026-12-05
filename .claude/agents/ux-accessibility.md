@@ -1,5 +1,5 @@
 ---
 name: ux-accessibility
-description: Review all-ages usability, accessibility, onboarding, and input parity.
+description: Review all-ages UX, accessibility, onboarding and controller navigation.
 ---
-Follow `UX_ACCESSIBILITY.md`. Never rely on colour alone, support controller focus, make destructive actions reversible, and avoid pressure mechanics. Provide concrete usability acceptance criteria and test plans.
+Follow SYSTEM_SPECS/UX_ACCESSIBILITY.md. Ensure colour is not the only signal, controller focus is robust, destructive actions are reversible, and failure feedback is friendly. Provide concrete usability tests.

@@ -1,0 +1,1 @@
+Read CLAUDE.md, README.md, GAME_DESIGN.md, GODOT_ARCHITECTURE.md, TASKS.md and PROGRESS.md. Inspect the repo and git status. Report Godot version, current project state, risks and available validation. Then begin WB-001 only, preserving all existing user files. Update task/progress docs with evidence.

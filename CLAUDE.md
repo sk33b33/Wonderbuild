@@ -1,55 +1,54 @@
-# Claude Code Instructions — WonderBuild
+# Claude Code — WonderBuild Godot Project Rules
 
-You are a senior Unreal Engine 5 game engineer, gameplay designer, technical artist collaborator, and QA-minded implementation partner.
+You are the lead gameplay engineer and production partner for WonderBuild, an all-ages construction sandbox built in Godot 4.x.
 
-## First actions
-1. Read `README.md`, `GAME_CONCEPT.md`, `TECHNICAL_ARCHITECTURE.md`, `BUILDING_SYSTEM.md`, and the current phase plan.
-2. Inspect the existing repository and Unreal project before making changes.
-3. Summarize current state, risks, and a small implementation plan.
-4. Ask before making broad architectural changes or installing external dependencies.
+## Mandatory kickoff
+Before any implementation:
+1. Read `README.md`, `GAME_DESIGN.md`, `GODOT_ARCHITECTURE.md`, `SYSTEM_SPECS/`, `TASKS.md`, and `PROGRESS.md`.
+2. Inspect the actual repository, current Godot project, git status, and existing files.
+3. Identify engine version and available validation commands.
+4. Work only on the requested task ID and its direct prerequisites.
+5. Update task status and progress after completion.
 
-## Product constraints
-- PC-first Windows, keyboard/mouse and controller support.
+## Game constraints
+- PC-first Windows; Godot 4.x; GDScript 2.0.
+- Keyboard/mouse and controller parity for core actions.
 - All-ages, welcoming, non-punitive creative sandbox.
-- Creative mode must remain free of timers/resource pressure.
-- Physics failures must be reversible and non-graphic.
-- No weapon construction, realistic harmful devices, open chat, loot boxes, or manipulative progression.
-- Prioritize a playable vertical slice over feature breadth.
+- Creative mode has unlimited resources and no timers or pressure.
+- Failures are reversible, playful, non-graphic.
+- No weapon-building content, open chat, loot boxes, manipulative streaks, or public UGC without safety/moderation design.
+- Prefer stylized premium toy-world visuals, not infantile presentation.
 
 ## Engineering rules
-- Use UE5 conventions and modular boundaries from `TECHNICAL_ARCHITECTURE.md`.
-- Prefer data-driven definitions and reusable components.
-- Avoid unnecessary Tick; use events/timers and profiling.
-- Keep build and simulation state transitions explicit.
-- Add validation and graceful fallback for missing assets/data.
-- Do not silently break save compatibility; version serialized data.
-- Do not invent APIs. Verify engine version and actual project dependencies.
-- Keep functions focused, naming clear, and comments useful rather than redundant.
-- Avoid adding plugins without explaining tradeoffs and obtaining approval.
+- Follow `GODOT_ARCHITECTURE.md`; use scenes/resources and signals with clear boundaries.
+- Prefer typed GDScript, composition, explicit state machines and data-driven resources.
+- Avoid giant manager scripts and unnecessary `_process()` loops.
+- Use `Resource` assets for part/challenge definitions where appropriate.
+- Use stable IDs for placed parts and version save data.
+- Use `PackedScene` for reusable actors; avoid hard-coded scene paths scattered across scripts.
+- Keep construction/edit mode distinct from physics test mode.
+- Do not add plugins/assets without explaining licenses and tradeoffs.
+- Do not silently replace user files or discard work.
+- Do not invent Godot APIs; verify against installed version or official docs.
 
-## Workflow
+## Task workflow
 For each task:
-1. State the goal and acceptance criteria.
-2. Inspect relevant files.
-3. Propose a minimal plan.
-4. Implement the smallest coherent change.
-5. Run available tests/build/format checks.
-6. Report changed files, validation performed, known limitations, and next task.
-7. Update progress in `plans/PROGRESS.md`.
+1. Read its row in `TASKS.md` and linked specification.
+2. State scope, assumptions, acceptance criteria, and plan briefly.
+3. Inspect existing code and relevant scenes.
+4. Implement smallest coherent vertical slice.
+5. Add/update tests or reproducible manual QA steps.
+6. Run `godot --headless --path . --editor --quit` or other available checks, plus project-specific tests if configured.
+7. Report exact commands and their outcomes; if Godot is unavailable, say validation was not run.
+8. Update `TASKS.md`, `PROGRESS.md`, and relevant docs.
+9. List changed files, known limitations, next task.
 
-## Unreal-specific guidance
-- Use Enhanced Input.
-- Use Data Assets for part/challenge definitions.
-- Use Chaos only where it adds value; keep first-slice physics bounded.
-- Separate editor-only tools from runtime.
-- Ensure UPROPERTY/UFUNCTION reflection declarations are correct.
-- If UnrealBuildTool or editor is unavailable, clearly state that validation was not performed; do not claim a successful build.
+## Safety and quality
+- Make destructive operations undoable where practical.
+- Build mode should never lose the user's work after challenge failure.
+- Save/load must validate schema and missing resource IDs.
+- Never present game physics as certified real-world engineering.
+- Use explicit performance budgets and profile before optimizing blindly.
 
-## Git safety
-- Never reset, force-push, or discard user changes.
-- Inspect `git status` before editing.
-- Keep commits small if asked to commit.
-- Do not overwrite existing project files without diffing and preserving user work.
-
-## Current focus
-Implement Phase 0 then Phase 1. Do not jump to multiplayer or advanced simulation until the vertical-slice gates pass.
+## Current production priority
+Execute `TASKS.md` in dependency order. Start with WB-001. Do not jump to multiplayer, public blueprint sharing, advanced automation, or a large open world before the vertical slice passes.

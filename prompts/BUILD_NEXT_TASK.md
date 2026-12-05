@@ -1,0 +1,1 @@
+Use the project-orchestrator skill. Find the next unblocked P0 task in TASKS.md. Work only on that task. Before edits, provide scope and acceptance criteria. Implement the smallest coherent change, run validation, record exact evidence, update TASKS.md and PROGRESS.md, and report blockers.

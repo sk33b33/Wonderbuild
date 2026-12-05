@@ -1,0 +1,9 @@
+; Template only. Claude should configure main_scene and InputMap after creating actual scenes.
+config_version=5
+
+[application]
+config/name="WonderBuild"
+
+[rendering]
+renderer/rendering_method="forward_plus"
+renderer/rendering_method.mobile="mobile"

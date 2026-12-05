@@ -1,43 +1,48 @@
-# Suggested Unreal Project Structure
+# Recommended Godot Project Structure
 
 ```text
 WonderBuild/
+├── project.godot
 ├── CLAUDE.md
-├── WonderBuild.uproject
-├── Config/
-├── Source/
-│   ├── WonderBuild/
-│   │   ├── Core/
-│   │   ├── Build/
-│   │   ├── Simulation/
-│   │   ├── World/
-│   │   ├── UI/
-│   │   ├── Persistence/
-│   │   └── WonderBuild.Build.cs
-│   └── WonderBuildEditor/              # optional editor extensions later
-├── Content/
-│   ├── Core/
-│   ├── Parts/
-│   │   ├── Structural/
-│   │   ├── Mechanical/
-│   │   └── Decorative/
-│   ├── Blueprints/
-│   ├── Data/
-│   ├── Maps/
-│   ├── UI/
-│   ├── Characters/
-│   ├── Audio/
-│   └── VFX/
-├── Plugins/                            # only vetted plugins
-├── Tests/
-├── Docs/
-└── Saved/                              # ignored by source control
+├── README.md
+├── GAME_DESIGN.md
+├── GODOT_ARCHITECTURE.md
+├── TASKS.md
+├── PROGRESS.md
+├── scenes/
+│   ├── main/
+│   ├── world/
+│   ├── player/
+│   ├── parts/
+│   ├── vehicles/
+│   └── ui/
+├── scripts/
+│   ├── core/
+│   ├── player/
+│   ├── construction/
+│   ├── simulation/
+│   ├── persistence/
+│   ├── challenges/
+│   └── ui/
+├── resources/
+│   ├── parts/
+│   ├── challenges/
+│   └── palettes/
+├── assets/
+│   ├── models/
+│   ├── materials/
+│   ├── textures/
+│   ├── audio/
+│   ├── fonts/
+│   └── icons/
+├── tests/
+├── docs/
+└── addons/                  # reviewed plugins only
 ```
 
 ## Naming
-- C++ classes: `UWB...`, `AWB...`, `FWB...`
-- Blueprints: `BP_...`
-- Data Assets: `DA_...`
-- Materials: `M_...`, instances `MI_...`
-- Input Actions: `IA_...`, mapping contexts `IMC_...`
-- Maps: `L_...`
+- Scenes: `part_block.tscn`, `world_meadowworks.tscn`
+- Scripts: `build_controller.gd`, `save_service.gd`
+- Resources: `part_block.tres`, `challenge_bridge_cart.tres`
+- Signals: past-tense or event names (`part_placed`, `simulation_started`)
+- Input actions: `move_forward`, `build_place`, `build_rotate`, `build_undo`

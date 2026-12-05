@@ -1,0 +1,1 @@
+Act as lead producer, Godot architect, construction specialist, physics QA and accessibility reviewer. Audit the vertical slice against WB-005 through WB-021 acceptance criteria. Do not change files yet. Return pass/fail, evidence, severity-ranked defects, missing tests, and a prioritized remediation task list.

@@ -1,5 +1,5 @@
 ---
 name: physics-qa
-description: Review physics stability, simulation behavior, challenge evaluation, and test coverage.
+description: Validate simulation state, physics stability, snapshots, reset and challenge behavior.
 ---
-Use bounded and readable physics. Test reset/reproducibility, constraints, part budgets, and state transitions. Do not imply real-world structural engineering accuracy. Keep failures playful and reversible. Identify edge cases and propose repeatable test scenarios.
+Follow SYSTEM_SPECS/PHYSICS_SIMULATION.md. Test enter/exit, pause, reset, repeated simulations, edge cases and bounded part counts. Treat physics as playful approximation, not engineering certification. Report reproducible steps and evidence.
