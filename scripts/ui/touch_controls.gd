@@ -6,9 +6,13 @@ extends Control
 ## actions with analog strength, so gameplay code only ever reads actions.
 ## Right half: drag to orbit the camera (emitted as look_dragged).
 ## Bottom-right circle: the jump action.
+## A quick tap without dragging (on either half) emits tapped, used to aim in build mode.
+## Touches on buttons never reach this node: it listens in _unhandled_input,
+## after the GUI has had its turn.
 ## Hidden and inactive on devices without a touchscreen unless force_enabled.
 
 signal look_dragged(screen_delta: Vector2)
+signal tapped(screen_position: Vector2)
 
 ## Shows and enables the controls even without a touchscreen (for testing).
 @export var force_enabled: bool = false
@@ -21,6 +25,9 @@ signal look_dragged(screen_delta: Vector2)
 @export var outline_color: Color = Color(0.1, 0.1, 0.15, 0.6)
 
 const NO_FINGER: int = -1
+## A touch that moves less than this (pixels) and lifts within TAP_MAX_MSEC is a tap.
+const TAP_MAX_DISTANCE: float = 16.0
+const TAP_MAX_MSEC: int = 350
 const MOVE_ACTIONS: Array[StringName] = [&"move_left", &"move_right", &"move_forward", &"move_back"]
 
 var _joystick_finger: int = NO_FINGER
@@ -28,6 +35,8 @@ var _joystick_origin: Vector2 = Vector2.ZERO
 var _joystick_vector: Vector2 = Vector2.ZERO
 var _look_finger: int = NO_FINGER
 var _jump_finger: int = NO_FINGER
+var _press_position: Dictionary = {}  # finger -> Vector2
+var _press_time: Dictionary = {}  # finger -> msec
 
 
 func _ready() -> void:
@@ -35,7 +44,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var active: bool = is_active()
 	visible = active
-	set_process_input(active)
+	set_process_unhandled_input(active)
 
 
 func is_active() -> bool:
@@ -52,13 +61,13 @@ func get_jump_button_center() -> Vector2:
 	return size - Vector2(offset, offset)
 
 
-func _input(event: InputEvent) -> void:
+func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenTouch:
 		var touch := event as InputEventScreenTouch
 		if touch.pressed:
 			_on_finger_down(touch.index, touch.position)
 		else:
-			_on_finger_up(touch.index)
+			_on_finger_up(touch.index, touch.position)
 	elif event is InputEventScreenDrag:
 		var drag := event as InputEventScreenDrag
 		_on_finger_moved(drag.index, drag.position, drag.screen_relative)
@@ -86,6 +95,8 @@ func _on_finger_down(finger: int, pos: Vector2) -> void:
 		_look_finger = finger
 	else:
 		return
+	_press_position[finger] = pos
+	_press_time[finger] = Time.get_ticks_msec()
 	get_viewport().set_input_as_handled()
 	queue_redraw()
 
@@ -101,7 +112,13 @@ func _on_finger_moved(finger: int, pos: Vector2, relative: Vector2) -> void:
 	queue_redraw()
 
 
-func _on_finger_up(finger: int) -> void:
+func _on_finger_up(finger: int, pos: Vector2) -> void:
+	if finger != _jump_finger and _press_position.has(finger) \
+			and pos.distance_to(_press_position[finger]) <= TAP_MAX_DISTANCE \
+			and Time.get_ticks_msec() - int(_press_time[finger]) <= TAP_MAX_MSEC:
+		tapped.emit(pos)
+	_press_position.erase(finger)
+	_press_time.erase(finger)
 	if finger == _jump_finger:
 		_jump_finger = NO_FINGER
 		Input.action_release(&"jump")
@@ -144,6 +161,8 @@ func _release_all() -> void:
 	_joystick_vector = Vector2.ZERO
 	_look_finger = NO_FINGER
 	_jump_finger = NO_FINGER
+	_press_position.clear()
+	_press_time.clear()
 	if is_inside_tree():
 		queue_redraw()
 

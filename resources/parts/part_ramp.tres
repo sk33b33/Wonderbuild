@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/part_connector.gd" id="1_cjg8h"]
+[ext_resource type="PackedScene" path="res://scenes/parts/part_ramp.tscn" id="2_osiqi"]
+[ext_resource type="Script" path="res://scripts/construction/part_definition.gd" id="3_evwoi"]
+
+[sub_resource type="Resource" id="Resource_xy7bs"]
+script = ExtResource("1_cjg8h")
+position = Vector3(0, -0.5, 0)
+normal = Vector3(0, -1, 0)
+
+[sub_resource type="Resource" id="Resource_1naju"]
+script = ExtResource("1_cjg8h")
+position = Vector3(-1, 0, 0)
+normal = Vector3(-1, 0, 0)
+
+[resource]
+script = ExtResource("3_evwoi")
+part_id = &"ramp"
+display_name = "Ramp"
+scene = ExtResource("2_osiqi")
+size = Vector3(2, 1, 2)
+connectors = Array[ExtResource("1_cjg8h")]([SubResource("Resource_xy7bs"), SubResource("Resource_1naju")])
+mass = 3.0
+placement_tags = Array[StringName]([&"ground", &"part"])

@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/part_connector.gd" id="1_7rqxc"]
+[ext_resource type="PackedScene" path="res://scenes/parts/part_cart_chassis.tscn" id="2_giref"]
+[ext_resource type="Script" path="res://scripts/construction/part_definition.gd" id="3_ynlwn"]
+
+[sub_resource type="Resource" id="Resource_hgiyj"]
+script = ExtResource("1_7rqxc")
+position = Vector3(0, 0, 1.5)
+normal = Vector3(0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_nmikt"]
+script = ExtResource("1_7rqxc")
+position = Vector3(0, 0, -1.5)
+normal = Vector3(0, 0, -1)
+
+[sub_resource type="Resource" id="Resource_idmas"]
+script = ExtResource("1_7rqxc")
+position = Vector3(1, 0, -1)
+normal = Vector3(1, 0, 0)
+connector_type = &"wheel_mount"
+
+[sub_resource type="Resource" id="Resource_tmcov"]
+script = ExtResource("1_7rqxc")
+position = Vector3(-1, 0, -1)
+normal = Vector3(-1, 0, 0)
+connector_type = &"wheel_mount"
+
+[sub_resource type="Resource" id="Resource_fu4ne"]
+script = ExtResource("1_7rqxc")
+position = Vector3(1, 0, 1)
+normal = Vector3(1, 0, 0)
+connector_type = &"wheel_mount"
+
+[sub_resource type="Resource" id="Resource_l0jog"]
+script = ExtResource("1_7rqxc")
+position = Vector3(-1, 0, 1)
+normal = Vector3(-1, 0, 0)
+connector_type = &"wheel_mount"
+
+[sub_resource type="Resource" id="Resource_dn6v2"]
+script = ExtResource("1_7rqxc")
+position = Vector3(-0.5, 0.2, -1)
+
+[sub_resource type="Resource" id="Resource_nna86"]
+script = ExtResource("1_7rqxc")
+position = Vector3(-0.5, 0.2, 0)
+
+[sub_resource type="Resource" id="Resource_47je1"]
+script = ExtResource("1_7rqxc")
+position = Vector3(-0.5, 0.2, 1)
+
+[sub_resource type="Resource" id="Resource_doq1n"]
+script = ExtResource("1_7rqxc")
+position = Vector3(0.5, 0.2, -1)
+
+[sub_resource type="Resource" id="Resource_10rne"]
+script = ExtResource("1_7rqxc")
+position = Vector3(0.5, 0.2, 0)
+
+[sub_resource type="Resource" id="Resource_gwkmn"]
+script = ExtResource("1_7rqxc")
+position = Vector3(0.5, 0.2, 1)
+
+[resource]
+script = ExtResource("3_ynlwn")
+part_id = &"cart_chassis"
+display_name = "Cart chassis"
+category = &"vehicle"
+scene = ExtResource("2_giref")
+size = Vector3(2, 0.4, 3)
+connectors = Array[ExtResource("1_7rqxc")]([SubResource("Resource_hgiyj"), SubResource("Resource_nmikt"), SubResource("Resource_idmas"), SubResource("Resource_tmcov"), SubResource("Resource_fu4ne"), SubResource("Resource_l0jog"), SubResource("Resource_dn6v2"), SubResource("Resource_nna86"), SubResource("Resource_47je1"), SubResource("Resource_doq1n"), SubResource("Resource_10rne"), SubResource("Resource_gwkmn")])
+mass = 4.0
+placement_tags = Array[StringName]([&"ground", &"part"])

@@ -18,13 +18,13 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-002 | P0 | DONE | WB-001 | Set project folders, autoload/service boundaries, naming | Structure matches PROJECT_STRUCTURE; no unnecessary global singleton |
 | WB-003 | P0 | DONE | WB-001 | Configure InputMap for KB/mouse/controller (+ touch for Android) | Actions exist; controller can navigate core controls; touch can move, look and jump |
 | WB-004 | P0 | DONE | WB-002, WB-003 | Create main scene, test island, player and camera | Player moves/look; clean scene launch |
-| WB-005 | P0 | TODO | WB-004 | Create PartDefinition Resource and starter catalog | 8 definitions load by stable ID; missing ID handled gracefully |
-| WB-006 | P0 | TODO | WB-005 | Implement build mode state and placement preview | Ghost follows ray; valid/invalid state readable |
-| WB-007 | P0 | TODO | WB-006 | Implement grid/surface snap and rotate | Snap toggles and rotation increment configurable |
-| WB-008 | P0 | TODO | WB-006 | Implement place/select/move/delete/duplicate | Each tool works without scene reload or lost references |
-| WB-009 | P0 | TODO | WB-008 | Implement connection graph and validation | Fixed structural links persist; invalid connector explained |
-| WB-010 | P1 | TODO | WB-008 | Implement command-based undo/redo | Place/move/rotate/delete undo and redo correctly |
-| WB-011 | P0 | TODO | WB-007, WB-008, WB-009 | Build palette and contextual UI | Mouse and controller can complete core build loop |
+| WB-005 | P0 | DONE | WB-004 | Create PartDefinition Resource and starter catalog | 8 definitions load by stable ID; missing ID handled gracefully |
+| WB-006 | P0 | DONE | WB-005 | Implement build mode state and placement preview | Ghost follows ray; valid/invalid state readable |
+| WB-007 | P0 | DONE | WB-006 | Implement grid/surface snap and rotate | Snap toggles and rotation increment configurable |
+| WB-008 | P0 | DONE | WB-006 | Implement place/select/move/delete/duplicate | Each tool works without scene reload or lost references |
+| WB-009 | P0 | DONE | WB-008 | Implement connection graph and validation | Fixed structural links persist; invalid connector explained |
+| WB-010 | P1 | DONE | WB-008 | Implement command-based undo/redo | Place/move/rotate/delete undo and redo correctly |
+| WB-011 | P0 | DONE | WB-007, WB-008, WB-009 | Build palette and contextual UI | Mouse and controller can complete core build loop |
 | WB-012 | P0 | TODO | WB-009 | Implement Build/Test/Pause state machine | Editing locked in Test; explicit state transitions |
 | WB-013 | P0 | TODO | WB-012 | Implement snapshot/reset and physics activation | Test failure/reset restores exact pre-test build |
 | WB-014 | P1 | TODO | WB-013 | Implement test cart and bridge objective | Cart reaches goal trigger and challenge reports result |
@@ -82,5 +82,23 @@ For each task append:
 - **Not verified (needs owner's devices):** running on an Android phone (needs Android export templates, SDK and a debug keystore; export preset deferred to WB-021 packaging or earlier on request), real multi-touch feel, physical controller, Windows window/mouse capture, and the Mobile-renderer look.
 - **Follow-up:** opening the project in the 4.5.1 editor will add `uid=` lines to the `.tscn` files; commit those. Build-mode touch buttons arrive with WB-011.
 
+### 2026-12-05 — M1 Build loop: WB-005 to WB-011 (Godot 4.5.1)
+- **WB-005 parts:** `PartDefinition` and `PartConnector` Resources, `PartCatalog` (lookup by stable `part_id`, `validate()`, placeholder for unknown ids that keeps the original id), 8 definitions in `resources/parts/` plus `starter_catalog.tres`, 8 part scenes plus `part_missing.tscn` in `scenes/parts/` (frozen `RigidBody3D` on the `parts` layer).
+- **WB-006 build mode:** `GameState` node (Explore ↔ Build, transition table ready for WB-012), `BuildController`, `PlacementGhost` (see-through preview, blue when valid, orange when not, with the reason as text in the HUD).
+- **WB-007 snapping:** `SnapSolver`: surface snap (rests the part on what you aim at), grid snap (on/off, 0.5 m cell, configurable), connector snap onto placed parts. Rotation step 15° default, cycles 15/45/90, settable.
+- **WB-008 tools:** place, select (highlight), move (pick up, drop, cancel), rotate in place, copy (place more of the selected part with its rotation), delete. Same nodes throughout; no scene reloads.
+- **WB-009 connections:** `ConnectionGraph` with typed links by instance id; `ConstructionService` links touching, facing connectors of compatible types and refreshes links on place, move, remove and undo. `ConnectorRules` explains mismatches ("Wheels attach to the wheel mounts on a cart chassis.").
+- **WB-010 undo/redo:** `UndoRedoService` on Godot's `UndoRedo` (100 steps): place, move, rotate, delete; links come back with the parts.
+- **WB-011 UI:** `BuildHud` (code-built from the catalog): status line, Tool/Undo/Redo/Grid/Turn/Done, part palette with a text marker on the current part, Place/Turn/Move/Copy/Delete. Buttons are 52 px tall for touch, never take focus. Crosshair for controller/touch aim. Touch taps aim (and select in Select); touch controls now listen after the GUI so buttons get touches first. New actions: `build_tool_toggle` (Tab/LT), `build_move` (M), `build_duplicate` (C/R3).
+- **Validation reasons:** no surface, missing definition, outside the build area, overlap (names what's in the way), incompatible connector, part budget (200 parts).
+- **Tests added:** `test_part_catalog.gd`, `test_construction.gd` (+ `build_fixture.gd`), `test_undo_redo.gd`, `test_build_mode.gd` (end-to-end in the main scene via actions, HUD buttons, real key/pad events and touch taps). Manual device steps: `docs/MANUAL_QA.md`.
+- **Commands run and results (Godot 4.5.1, Linux headless):**
+  - `godot --headless --path . --editor --quit`: exit 0, no errors or warnings.
+  - `godot --headless --path . -s res://tests/run_tests.gd`: exit 0, 32 tests, 354 checks, 0 failed. The only warnings come from tests that feed deliberately bad data.
+  - `godot --headless --path . --quit-after 120`: exit 0, no errors or warnings.
+  - Screenshot (Xvfb, OpenGL Compatibility fallback): HUD layout, palette, crosshair, preview and all 8 parts render. Found and fixed: the crosshair at screen centre put the preview behind the player, so it now sits at 40% height.
+- **Acceptance:** every M1 criterion is covered by an automated test (8 ids load, missing id handled; ghost follows the ray with valid/invalid text; snap toggle and configurable rotation; each tool keeps node references; links persist and mismatches are explained; undo/redo of place/move/rotate/delete; the full loop driven by controller actions and by HUD buttons). Not verified on real devices yet: see `docs/MANUAL_QA.md`.
+- **Limitations / follow-up:** rotation is around the vertical axis only (tilting parts is not in MVP). The palette's lower buttons sit where the floating joystick can start on short phone screens; buttons win, so the joystick must start beside them (revisit with device testing). Links are recomputed from geometry; save/load (WB-015) will store them from `graph.to_array()`. Part budget 200 is a placeholder until WB-020 profiling.
+
 ## Current focus
-M1 Build loop: WB-005 (PartDefinition Resource and starter catalog) is next.
+M2 Test and persist: WB-012 (Build/Test/Pause state machine) and WB-015 (versioned blueprint serializer) are unblocked.

@@ -25,8 +25,10 @@ func test_main_scene_composition() -> void:
 	runner.check(main.player != null, "no Player")
 	runner.check(main.player.get_camera().current, "player camera is not current")
 	var spawn: Marker3D = main.get_node(^"World/PlayerSpawn")
-	runner.check(main.player.global_position.distance_to(spawn.global_position) < 0.01,
-		"player did not start at PlayerSpawn")
+	# Compare on the ground plane: physics may already have let the player settle a little.
+	var offset: Vector3 = main.player.global_position - spawn.global_position
+	runner.check(Vector2(offset.x, offset.z).length() < 0.01 and absf(offset.y) < 0.2,
+		"player did not start at PlayerSpawn (offset %s)" % offset)
 	runner.check(not main.touch_controls.visible, "touch controls visible without a touchscreen")
 	var pitch: float = rad_to_deg(main.player.get_node(^"CameraPivot").rotation.x)
 	runner.check(is_equal_approx(snappedf(pitch, 0.1), -20.0), "camera pitch is %f, expected -20" % pitch)

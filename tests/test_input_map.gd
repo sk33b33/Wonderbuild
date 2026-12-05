@@ -7,8 +7,11 @@ const KEYBOARD_AND_CONTROLLER: Array[StringName] = [
 	&"move_forward", &"move_back", &"move_left", &"move_right", &"jump",
 	&"build_toggle", &"build_place", &"build_cancel", &"build_rotate_left", &"build_rotate_right",
 	&"build_delete", &"build_undo", &"build_redo", &"build_next_part", &"build_prev_part",
-	&"build_snap_toggle", &"simulate_toggle", &"pause_menu",
+	&"build_snap_toggle", &"simulate_toggle", &"pause_menu", &"build_tool_toggle", &"build_duplicate",
 ]
+## Keyboard shortcut only: on a controller, pressing place on the selected part
+## picks it up to move; on touch, the Move button does it.
+const KEYBOARD_ONLY: Array[StringName] = [&"build_move"]
 ## Camera look: controller right stick; mouse uses camera_orbit + motion, touch uses drag.
 const CONTROLLER_ONLY: Array[StringName] = [&"look_left", &"look_right", &"look_up", &"look_down"]
 
@@ -34,6 +37,8 @@ func test_look_actions_use_right_stick() -> void:
 		runner.check(events.any(func(e: InputEvent) -> bool: return e is InputEventJoypadMotion),
 			"%s has no stick binding" % action)
 	runner.check(InputMap.has_action(&"camera_orbit"), "missing action camera_orbit")
+	for action: StringName in KEYBOARD_ONLY:
+		runner.check(InputMap.has_action(action), "missing action %s" % action)
 
 
 func test_bindings_listen_to_all_devices() -> void:

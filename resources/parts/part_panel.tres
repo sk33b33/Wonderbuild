@@ -1,0 +1,71 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=16 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/part_connector.gd" id="1_lwu83"]
+[ext_resource type="PackedScene" path="res://scenes/parts/part_panel.tscn" id="2_qdnlo"]
+[ext_resource type="Script" path="res://scripts/construction/part_definition.gd" id="3_trfdj"]
+
+[sub_resource type="Resource" id="Resource_7b757"]
+script = ExtResource("1_lwu83")
+position = Vector3(1, 0, 0)
+normal = Vector3(1, 0, 0)
+
+[sub_resource type="Resource" id="Resource_3fuvm"]
+script = ExtResource("1_lwu83")
+position = Vector3(-1, 0, 0)
+normal = Vector3(-1, 0, 0)
+
+[sub_resource type="Resource" id="Resource_53kv0"]
+script = ExtResource("1_lwu83")
+position = Vector3(0, 0, 1)
+normal = Vector3(0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_a73pv"]
+script = ExtResource("1_lwu83")
+position = Vector3(0, 0, -1)
+normal = Vector3(0, 0, -1)
+
+[sub_resource type="Resource" id="Resource_1hvwo"]
+script = ExtResource("1_lwu83")
+position = Vector3(-0.5, 0.1, -0.5)
+
+[sub_resource type="Resource" id="Resource_eg5vf"]
+script = ExtResource("1_lwu83")
+position = Vector3(-0.5, -0.1, -0.5)
+normal = Vector3(0, -1, 0)
+
+[sub_resource type="Resource" id="Resource_ls040"]
+script = ExtResource("1_lwu83")
+position = Vector3(-0.5, 0.1, 0.5)
+
+[sub_resource type="Resource" id="Resource_va2pp"]
+script = ExtResource("1_lwu83")
+position = Vector3(-0.5, -0.1, 0.5)
+normal = Vector3(0, -1, 0)
+
+[sub_resource type="Resource" id="Resource_c8im4"]
+script = ExtResource("1_lwu83")
+position = Vector3(0.5, 0.1, -0.5)
+
+[sub_resource type="Resource" id="Resource_6e258"]
+script = ExtResource("1_lwu83")
+position = Vector3(0.5, -0.1, -0.5)
+normal = Vector3(0, -1, 0)
+
+[sub_resource type="Resource" id="Resource_f6uh7"]
+script = ExtResource("1_lwu83")
+position = Vector3(0.5, 0.1, 0.5)
+
+[sub_resource type="Resource" id="Resource_v6eqm"]
+script = ExtResource("1_lwu83")
+position = Vector3(0.5, -0.1, 0.5)
+normal = Vector3(0, -1, 0)
+
+[resource]
+script = ExtResource("3_trfdj")
+part_id = &"panel"
+display_name = "Panel"
+scene = ExtResource("2_qdnlo")
+size = Vector3(2, 0.2, 2)
+connectors = Array[ExtResource("1_lwu83")]([SubResource("Resource_7b757"), SubResource("Resource_3fuvm"), SubResource("Resource_53kv0"), SubResource("Resource_a73pv"), SubResource("Resource_1hvwo"), SubResource("Resource_eg5vf"), SubResource("Resource_ls040"), SubResource("Resource_va2pp"), SubResource("Resource_c8im4"), SubResource("Resource_6e258"), SubResource("Resource_f6uh7"), SubResource("Resource_v6eqm")])
+mass = 2.0
+placement_tags = Array[StringName]([&"ground", &"part"])

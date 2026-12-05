@@ -16,7 +16,7 @@ func _touch(controls: TouchControls, index: int, pos: Vector2, pressed: bool) ->
 	e.index = index
 	e.position = pos
 	e.pressed = pressed
-	controls._input(e)
+	controls._unhandled_input(e)
 
 
 func _drag(controls: TouchControls, index: int, pos: Vector2, relative: Vector2) -> void:
@@ -25,7 +25,7 @@ func _drag(controls: TouchControls, index: int, pos: Vector2, relative: Vector2)
 	e.position = pos
 	e.relative = relative
 	e.screen_relative = relative
-	controls._input(e)
+	controls._unhandled_input(e)
 
 
 func test_joystick_presses_move_actions() -> void:
@@ -70,4 +70,20 @@ func test_backgrounding_app_releases_everything() -> void:
 	controls.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	runner.check(Input.get_action_strength(&"move_left") == 0.0, "move_left stuck after focus loss")
 	runner.check(not Input.is_action_pressed(&"jump"), "jump stuck after focus loss")
+	controls.free()
+
+
+func test_quick_tap_emits_tapped_but_drag_does_not() -> void:
+	var controls: TouchControls = _make_controls()
+	await runner.process_frame
+	var taps: Array[Vector2] = []
+	controls.tapped.connect(func(p: Vector2) -> void: taps.append(p))
+	_touch(controls, 0, Vector2(900, 300), true)
+	_touch(controls, 0, Vector2(904, 302), false)
+	runner.check(taps == [Vector2(904, 302)], "quick tap on the right half did not emit tapped (%s)" % [taps])
+	_touch(controls, 1, Vector2(300, 300), true)
+	_drag(controls, 1, Vector2(380, 300), Vector2(80, 0))
+	_touch(controls, 1, Vector2(380, 300), false)
+	runner.check(taps.size() == 1, "a joystick drag was treated as a tap")
+	runner.check(Input.get_action_strength(&"move_right") == 0.0, "joystick not released after drag")
 	controls.free()

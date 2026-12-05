@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/part_connector.gd" id="1_kma6u"]
+[ext_resource type="PackedScene" path="res://scenes/parts/part_wheel.tscn" id="2_ocolj"]
+[ext_resource type="Script" path="res://scripts/construction/part_definition.gd" id="3_rmrdx"]
+
+[sub_resource type="Resource" id="Resource_7wbl7"]
+script = ExtResource("1_kma6u")
+position = Vector3(0.15, 0, 0)
+normal = Vector3(1, 0, 0)
+connector_type = &"wheel_mount"
+
+[sub_resource type="Resource" id="Resource_nis55"]
+script = ExtResource("1_kma6u")
+position = Vector3(-0.15, 0, 0)
+normal = Vector3(-1, 0, 0)
+connector_type = &"wheel_mount"
+
+[resource]
+script = ExtResource("3_rmrdx")
+part_id = &"wheel"
+display_name = "Wheel"
+category = &"vehicle"
+scene = ExtResource("2_ocolj")
+size = Vector3(0.3, 1, 1)
+connectors = Array[ExtResource("1_kma6u")]([SubResource("Resource_7wbl7"), SubResource("Resource_nis55")])
+placement_tags = Array[StringName]([&"ground", &"part"])

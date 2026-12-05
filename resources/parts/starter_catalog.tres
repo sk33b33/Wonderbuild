@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="PartCatalog" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/part_definition.gd" id="1_fnvja"]
+[ext_resource type="Resource" path="res://resources/parts/part_block.tres" id="2_uyy0q"]
+[ext_resource type="Resource" path="res://resources/parts/part_beam.tres" id="3_xivkh"]
+[ext_resource type="Resource" path="res://resources/parts/part_long_beam.tres" id="4_5eq18"]
+[ext_resource type="Resource" path="res://resources/parts/part_panel.tres" id="5_bvl5t"]
+[ext_resource type="Resource" path="res://resources/parts/part_ramp.tres" id="6_ewoq2"]
+[ext_resource type="Resource" path="res://resources/parts/part_pillar.tres" id="7_qsweh"]
+[ext_resource type="Resource" path="res://resources/parts/part_wheel.tres" id="8_r0w81"]
+[ext_resource type="Resource" path="res://resources/parts/part_cart_chassis.tres" id="9_qf21s"]
+[ext_resource type="Script" path="res://scripts/construction/part_catalog.gd" id="10_u8l28"]
+
+[resource]
+script = ExtResource("10_u8l28")
+definitions = Array[ExtResource("1_fnvja")]([ExtResource("2_uyy0q"), ExtResource("3_xivkh"), ExtResource("4_5eq18"), ExtResource("5_bvl5t"), ExtResource("6_ewoq2"), ExtResource("7_qsweh"), ExtResource("8_r0w81"), ExtResource("9_qf21s")])

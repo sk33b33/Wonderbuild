@@ -8,17 +8,23 @@ actions; rebinding UI comes in WB-018.
 | move_forward / back / left / right | W A S D, arrow keys | Left stick | Left-half virtual joystick |
 | look_left / right / up / down | Hold right mouse button + move (`camera_orbit`) | Right stick | Drag on right half |
 | jump | Space | A / Cross | Jump button (bottom right) |
-| build_toggle | B | Y / Triangle | WB-011 palette UI |
-| build_place | Left mouse | Right trigger | WB-011 |
-| build_cancel | Esc | B / Circle | WB-011 |
-| build_rotate_left / right | Q / E | LB / RB | WB-011 |
-| build_delete | Delete, X | X / Square | WB-011 |
-| build_undo / build_redo | Ctrl+Z / Ctrl+Y, Ctrl+Shift+Z | D-pad left / right | WB-011 |
-| build_prev_part / next_part | [ / ] | D-pad up / down | WB-011 |
-| build_snap_toggle | G | Left stick click | WB-011 |
+| build_toggle | B | Y / Triangle | Build / Done buttons |
+| build_place | Left mouse | Right trigger | Tap to aim, then Place (Select tool: tap selects) |
+| build_cancel | Esc | B / Circle | Done (cancel = end move, then clear selection, then leave build mode) |
+| build_rotate_left / right | Q / E | LB / RB | Turn left / Turn right |
+| build_delete | Delete, X | X / Square | Delete |
+| build_undo / build_redo | Ctrl+Z / Ctrl+Y, Ctrl+Shift+Z | D-pad left / right | Undo / Redo |
+| build_prev_part / next_part | [ / ] | D-pad up / down | Palette buttons |
+| build_snap_toggle | G | Left stick click | Grid button |
+| build_tool_toggle (Place / Select) | Tab | Left trigger | Tool button |
+| build_move | M (or click the selected part again) | Right trigger on the selected part | Move |
+| build_duplicate | C | Right stick click | Copy |
+| rotation step 15° / 45° / 90° | Turn button | — | Turn button |
 | simulate_toggle | T | Back / Select | WB-011 |
 | pause_menu | P | Start | WB-011 |
 | ui_accept / ui_cancel (menus) | Enter, Space / Esc | A / B | Tap |
 
-Build actions are bound now so later tasks share one scheme. Their touch equivalents are on-screen buttons in
-the palette/contextual UI (WB-011), because touch has no spare buttons.
+All build actions go through `BuildController.perform()`, whether they come from a key, a pad button or a HUD
+button, so every input method does exactly the same thing. HUD buttons never take focus, so a controller keeps
+its own bindings. Controller and touch aim with a crosshair placed slightly above the screen centre; the mouse
+aims with the cursor; on touch a quick tap moves the aim (and selects in the Select tool).

@@ -14,11 +14,20 @@ and the reason must be recorded in `TASKS.md` when it is added.
 |---|---|---|---|
 | Main / World | `scripts/core/` | `scenes/main/`, `scenes/world/` | WB-004 (done) |
 | Player and camera | `scripts/player/` | `scenes/player/` | WB-004 (done) |
-| Touch/HUD/palette UI | `scripts/ui/` | `scenes/ui/` | WB-004 touch controls (done), WB-011 |
-| Construction (BuildController, ConstructionService, SnapSolver, ConnectionGraph, BuildSelection, UndoRedoService, PartCatalog) | `scripts/construction/` | `scenes/parts/`, `resources/parts/` | WB-005 to WB-011 |
+| Mode state (`GameState`: Explore/Build; Simulate/Paused in WB-012) | `scripts/core/` | node under Main | WB-006 (done) |
+| Touch/HUD/palette UI (`TouchControls`, `BuildHud`) | `scripts/ui/` | `scenes/ui/` | WB-004, WB-011 (done) |
+| Construction (BuildController, ConstructionService, SnapSolver, ConnectionGraph, UndoRedoService, PartCatalog, PartDefinition, PlacementGhost; selection lives in BuildController) | `scripts/construction/` | `scenes/parts/`, `resources/parts/` | WB-005 to WB-011 (done) |
 | Simulation (SimulationController, SimulationSnapshot, TestCart) | `scripts/simulation/` | `scenes/vehicles/` | WB-012 to WB-014 |
 | Challenges (ChallengeEvaluator, ChallengeDefinition) | `scripts/challenges/` | `resources/challenges/` | WB-014 |
 | Persistence (BlueprintSerializer, SaveService) | `scripts/persistence/` | `user://` only at runtime | WB-015, WB-016 |
+
+## Build loop data flow
+Input (key, pad, HUD button, touch tap) → `BuildController.perform()` → `UndoRedoService` (records the command)
+→ `ConstructionService` (validates, adds/moves/removes the part node, updates `ConnectionGraph`) → signals →
+`BuildHud` refreshes. `BuildController` never edits parts directly, so every edit can be undone.
+
+Physics layers: 1 `world`, 2 `parts`, 3 `player`. Build rays and overlap checks use world + parts only.
+Parts are frozen `RigidBody3D`s, so WB-013 can unfreeze them for test mode.
 
 ## Rules
 - A script talks to another subsystem through that subsystem's public methods and signals, not its child nodes.

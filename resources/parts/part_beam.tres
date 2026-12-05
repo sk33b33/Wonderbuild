@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/part_connector.gd" id="1_nofbi"]
+[ext_resource type="PackedScene" path="res://scenes/parts/part_beam.tscn" id="2_g7k13"]
+[ext_resource type="Script" path="res://scripts/construction/part_definition.gd" id="3_k8uxm"]
+
+[sub_resource type="Resource" id="Resource_uxms2"]
+script = ExtResource("1_nofbi")
+position = Vector3(1, 0, 0)
+normal = Vector3(1, 0, 0)
+
+[sub_resource type="Resource" id="Resource_bte6u"]
+script = ExtResource("1_nofbi")
+position = Vector3(-1, 0, 0)
+normal = Vector3(-1, 0, 0)
+
+[sub_resource type="Resource" id="Resource_csuon"]
+script = ExtResource("1_nofbi")
+position = Vector3(-0.5, 0.25, 0)
+
+[sub_resource type="Resource" id="Resource_03vit"]
+script = ExtResource("1_nofbi")
+position = Vector3(-0.5, -0.25, 0)
+normal = Vector3(0, -1, 0)
+
+[sub_resource type="Resource" id="Resource_v2842"]
+script = ExtResource("1_nofbi")
+position = Vector3(0.5, 0.25, 0)
+
+[sub_resource type="Resource" id="Resource_f1t5j"]
+script = ExtResource("1_nofbi")
+position = Vector3(0.5, -0.25, 0)
+normal = Vector3(0, -1, 0)
+
+[resource]
+script = ExtResource("3_k8uxm")
+part_id = &"beam"
+display_name = "Beam"
+scene = ExtResource("2_g7k13")
+size = Vector3(2, 0.5, 0.5)
+connectors = Array[ExtResource("1_nofbi")]([SubResource("Resource_uxms2"), SubResource("Resource_bte6u"), SubResource("Resource_csuon"), SubResource("Resource_03vit"), SubResource("Resource_v2842"), SubResource("Resource_f1t5j")])
+mass = 1.5
+placement_tags = Array[StringName]([&"ground", &"part"])

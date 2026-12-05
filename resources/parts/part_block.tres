@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/part_connector.gd" id="1_paf50"]
+[ext_resource type="PackedScene" path="res://scenes/parts/part_block.tscn" id="2_ut5e6"]
+[ext_resource type="Script" path="res://scripts/construction/part_definition.gd" id="3_xh3mf"]
+
+[sub_resource type="Resource" id="Resource_stcmq"]
+script = ExtResource("1_paf50")
+position = Vector3(0.5, 0, 0)
+normal = Vector3(1, 0, 0)
+
+[sub_resource type="Resource" id="Resource_5vyw1"]
+script = ExtResource("1_paf50")
+position = Vector3(-0.5, 0, 0)
+normal = Vector3(-1, 0, 0)
+
+[sub_resource type="Resource" id="Resource_xdkkh"]
+script = ExtResource("1_paf50")
+position = Vector3(0, 0.5, 0)
+
+[sub_resource type="Resource" id="Resource_r5a6w"]
+script = ExtResource("1_paf50")
+position = Vector3(0, -0.5, 0)
+normal = Vector3(0, -1, 0)
+
+[sub_resource type="Resource" id="Resource_froyv"]
+script = ExtResource("1_paf50")
+position = Vector3(0, 0, 0.5)
+normal = Vector3(0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_rte5r"]
+script = ExtResource("1_paf50")
+position = Vector3(0, 0, -0.5)
+normal = Vector3(0, 0, -1)
+
+[resource]
+script = ExtResource("3_xh3mf")
+part_id = &"block"
+display_name = "Block"
+scene = ExtResource("2_ut5e6")
+connectors = Array[ExtResource("1_paf50")]([SubResource("Resource_stcmq"), SubResource("Resource_5vyw1"), SubResource("Resource_xdkkh"), SubResource("Resource_r5a6w"), SubResource("Resource_froyv"), SubResource("Resource_rte5r")])
+mass = 2.0
+placement_tags = Array[StringName]([&"ground", &"part"])

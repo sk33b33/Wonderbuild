@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/construction/part_connector.gd" id="1_7cx6e"]
+[ext_resource type="PackedScene" path="res://scenes/parts/part_pillar.tscn" id="2_ru7fe"]
+[ext_resource type="Script" path="res://scripts/construction/part_definition.gd" id="3_3qnhi"]
+
+[sub_resource type="Resource" id="Resource_q4h2c"]
+script = ExtResource("1_7cx6e")
+position = Vector3(0, 1, 0)
+
+[sub_resource type="Resource" id="Resource_p0h1y"]
+script = ExtResource("1_7cx6e")
+position = Vector3(0, -1, 0)
+normal = Vector3(0, -1, 0)
+
+[sub_resource type="Resource" id="Resource_nokfw"]
+script = ExtResource("1_7cx6e")
+position = Vector3(0.25, -0.5, 0)
+normal = Vector3(1, 0, 0)
+
+[sub_resource type="Resource" id="Resource_s4dil"]
+script = ExtResource("1_7cx6e")
+position = Vector3(-0.25, -0.5, 0)
+normal = Vector3(-1, 0, 0)
+
+[sub_resource type="Resource" id="Resource_yq65t"]
+script = ExtResource("1_7cx6e")
+position = Vector3(0, -0.5, 0.25)
+normal = Vector3(0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_mtv18"]
+script = ExtResource("1_7cx6e")
+position = Vector3(0, -0.5, -0.25)
+normal = Vector3(0, 0, -1)
+
+[sub_resource type="Resource" id="Resource_a7egb"]
+script = ExtResource("1_7cx6e")
+position = Vector3(0.25, 0.5, 0)
+normal = Vector3(1, 0, 0)
+
+[sub_resource type="Resource" id="Resource_kaxuc"]
+script = ExtResource("1_7cx6e")
+position = Vector3(-0.25, 0.5, 0)
+normal = Vector3(-1, 0, 0)
+
+[sub_resource type="Resource" id="Resource_6ned7"]
+script = ExtResource("1_7cx6e")
+position = Vector3(0, 0.5, 0.25)
+normal = Vector3(0, 0, 1)
+
+[sub_resource type="Resource" id="Resource_4x163"]
+script = ExtResource("1_7cx6e")
+position = Vector3(0, 0.5, -0.25)
+normal = Vector3(0, 0, -1)
+
+[resource]
+script = ExtResource("3_3qnhi")
+part_id = &"pillar"
+display_name = "Pillar"
+scene = ExtResource("2_ru7fe")
+size = Vector3(0.5, 2, 0.5)
+connectors = Array[ExtResource("1_7cx6e")]([SubResource("Resource_q4h2c"), SubResource("Resource_p0h1y"), SubResource("Resource_nokfw"), SubResource("Resource_s4dil"), SubResource("Resource_yq65t"), SubResource("Resource_mtv18"), SubResource("Resource_a7egb"), SubResource("Resource_kaxuc"), SubResource("Resource_6ned7"), SubResource("Resource_4x163")])
+mass = 1.5
+placement_tags = Array[StringName]([&"ground", &"part"])
