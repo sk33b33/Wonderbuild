@@ -1,10 +1,10 @@
 # Progress Log
 
 ## Current milestone
-Vertical slice 0.1.0 packaged (M0–M3 done); device pass next
+M4 expansion (WB-022 to WB-028) done on top of slice 0.1.0; owner review next
 
 ## Current task
-Device pass on Android, Windows and a controller (owner), then fixes; M4 waits for that
+None in progress. Waiting for the owner: try the new build, review the co-op and sharing designs
 
 ## Completed
 - Initial design/production kit generated.
@@ -16,9 +16,12 @@ Device pass on Android, Windows and a controller (owner), then fixes; M4 waits f
 - WB-017, WB-018 (M3 part 1): first-build tutorial (skip, hide, replay; worded for touch, keyboard or controller), game menu and controls help, settings (interface size, high contrast, reduced motion, camera, volumes) and control remapping. 54 headless tests pass.
 - WB-019, WB-020 (M3 part 2): bug bash with edge-case tests and random play sessions (1 serious bug fixed: Build during a test), bug log, CPU and draw-call profile with budget, shadows tuned for mobile. 67 headless tests pass.
 - WB-021 (M3 done): export presets, `tools/export.sh`, Windows .exe and Android APK built and checked, build docs, changelog, known issues, licence notes.
+- Owner played 0.1.0 on Android and in the Godot editor: "it seems fine" (2026-12-06). Asked for sound, more challenges, the open bugs, then WB-022 to WB-025.
+- WB-026 sound and captions; WB-027 three new challenges and a challenge picker; WB-028 BUG-006 to BUG-008 fixed; WB-022 visitors; WB-023 themed zones; WB-024 co-op proposal and WB-025 sharing design (documents only).
 
 ## Blockers
-- The next step needs the owner: install the APK on a phone and run the .exe on Windows (no devices in the dev container). On-device checks (Android phone, real touch, controller, Windows, Mobile-renderer look) cannot run in the Linux dev container and need the owner's devices with Godot 4.5.1.
+- On-device numbers (frame time, draw calls, heat) and Windows / controller checks still need the owner's devices: `docs/MANUAL_QA.md`, `docs/PERFORMANCE.md` → Device checks. Sound levels need someone to listen on a phone.
+- WB-024 and WB-025 are designs only: building co-op or sharing needs the owner's decisions (questions at the end of each document) and, for anything online, a legal review.
 
 ## Log
 ### 2026-12-05 — Kit created
@@ -68,5 +71,14 @@ Device pass on Android, Windows and a controller (owner), then fixes; M4 waits f
 - `docs/BUILDING.md`, `CHANGELOG.md`, `docs/KNOWN_ISSUES.md`, `docs/THIRD_PARTY.md`; Godot licence notice in the game.
 - Not yet run on Windows or a phone.
 
+### 2026-12-06 — M4: sound, challenges, bug fixes, visitors, themes, co-op and sharing designs
+- Sounds made for the game (place, snap, undo, test, success, gentle try-again, cart purr and more) with captions you can turn on.
+- Three new challenges (The long crossing, Up to the lookout, Delivery run) and Menu → Challenges to pick any of them; finished ones are remembered.
+- Fixed BUG-006 (parts placed inside you), BUG-007 (camera now follows the cart during tests), BUG-008 (compact tutorial on crowded screens).
+- Visitors: up to three come to look, say kind things and cheer your tests.
+- Island themes: five decorated areas from the design (Meadowworks from the start; Waterway, Festival Park, SkyFoundry and Geargarden added by finishing challenges), shown or hidden in Menu → Island themes. Nothing in building is locked.
+- Designs for invite-only co-op (`docs/design/COOP_PROPOSAL.md`) and curated sharing (`docs/design/BLUEPRINT_SHARING.md`); nothing built yet.
+- Editor check, launch check and 94 headless tests (1065 checks) pass on Godot 4.5.1; random play sessions clean.
+
 ## Next action
-Owner device pass: install `build/android/WonderBuild.apk` on a mid-range phone and run `build/windows/WonderBuild.exe`, following `docs/MANUAL_QA.md` and `docs/PERFORMANCE.md` → Device checks. Report results; fix what they find before starting M4 (WB-022).
+Owner: rebuild with `tools/export.sh` (or press F5 in Godot 4.5.1) and try the new challenges, visitors, themes and sounds on the phone; say if any sound is too loud or quiet. Then answer the questions at the end of `docs/design/COOP_PROPOSAL.md` and `docs/design/BLUEPRINT_SHARING.md`. Suggested next build task after that: blueprint sharing phase A (local export/import, no server).

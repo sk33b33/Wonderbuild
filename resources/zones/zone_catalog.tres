@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ZoneCatalog" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/zones/zone_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://scripts/zones/zone_definition.gd" id="2_def"]
+[ext_resource type="Resource" path="res://resources/zones/zone_meadowworks.tres" id="3_meadowworks"]
+[ext_resource type="Resource" path="res://resources/zones/zone_waterway.tres" id="4_waterway"]
+[ext_resource type="Resource" path="res://resources/zones/zone_festival_park.tres" id="5_festival_park"]
+[ext_resource type="Resource" path="res://resources/zones/zone_skyfoundry.tres" id="6_skyfoundry"]
+[ext_resource type="Resource" path="res://resources/zones/zone_geargarden.tres" id="7_geargarden"]
+
+[resource]
+script = ExtResource("1_catalog")
+zones = Array[ExtResource("2_def")]([ExtResource("3_meadowworks"), ExtResource("4_waterway"), ExtResource("5_festival_park"), ExtResource("6_skyfoundry"), ExtResource("7_geargarden")])

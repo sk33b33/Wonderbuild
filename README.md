@@ -19,6 +19,8 @@ The kit has been built out into a working Godot 4.5.1 project (milestones M0–M
 - Play it: open the folder in Godot 4.5.1 and press F5, or build it with `tools/export.sh` (`docs/BUILDING.md`).
 - What's in it: `CHANGELOG.md`. What isn't right yet: `docs/KNOWN_ISSUES.md`.
 - Controls: `docs/CONTROLS.md`. Checks for real devices: `docs/MANUAL_QA.md`.
+- Since 0.1.0 (M4): sound and captions, four challenges with a picker, visitors, island themes. Co-op and sharing
+  are designs only: `docs/design/`.
 
 ## Recommended engine
 Godot 4.5.1 stable, GDScript 2.0, Mobile renderer. Android (touch) and Windows PC; touch, keyboard/mouse and controller.

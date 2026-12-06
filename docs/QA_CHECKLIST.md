@@ -40,3 +40,13 @@ names the test. "Device" items still need a person with the device: see `docs/MA
 ## Robustness
 - [x] Random play sessions stay consistent — `test_soak` (400 steps in the suite), `tests/soak.gd` for longer runs
 - [x] Bugs found are logged with priority — `docs/BUG_LOG.md`
+
+## M4 additions (2026-12-06)
+- [x] Sounds for build, undo, tests, results and buttons; cart purr loops and pauses — `test_audio` (all)
+- [x] Captions show sounds as text when turned on — `test_audio::test_captions_show_sounds_as_text_when_on`
+- [x] Each new challenge can be solved and fails gently without a build — `test_challenges`
+- [x] Picking a challenge keeps the build; progress survives restarts and damage — `test_challenges`
+- [x] BUG-006 to BUG-008 regressions — `test_bug_bash::test_bug_006_*`, `test_bug_007_*`, `test_bug_008_*`
+- [x] Visitors capped, kind, leave again, can be turned off, respect reduced motion — `test_visitors`
+- [x] Themes are optional; Creative needs no progress; decorations never block building — `test_zones`
+- [ ] Device: sound levels on a phone speaker, follow camera feel, visitors and themes on a mid-range phone

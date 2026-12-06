@@ -1,6 +1,6 @@
 class_name GameMenu
 extends ModalMenu
-## Main menu during play: Resume, Challenges, Saves, Settings, Controls and help, and the
+## Main menu during play: Resume, Challenges, Island themes, Saves, Settings, Controls and help, and the
 ## tutorial (replay, show/hide tips, skip). Opens with the Menu button or
 ## pause_menu (P / Start) when no test is running (during a test those pause).
 
@@ -9,21 +9,24 @@ var _settings_menu: ModalMenu
 var _help_menu: ModalMenu
 var _tutorial: TutorialService
 var _challenge_menu: ModalMenu
+var _zones_menu: ModalMenu
 var _tips_button: Button
 var _skip_button: Button
 
 
 func setup(game_state: GameState, save_menu: SaveMenu, settings_menu: ModalMenu, help_menu: ModalMenu,
-		tutorial: TutorialService, challenge_menu: ModalMenu = null) -> void:
+		tutorial: TutorialService, challenge_menu: ModalMenu = null, zones_menu: ModalMenu = null) -> void:
 	_save_menu = save_menu
 	_settings_menu = settings_menu
 	_help_menu = help_menu
 	_tutorial = tutorial
 	_challenge_menu = challenge_menu
+	_zones_menu = zones_menu
 	setup_menu(game_state, "Menu", 420.0)
 	for button: Button in [
 		_make_button("Resume", "ResumeButton", close),
 		_make_button("Challenges", "ChallengesButton", func() -> void: _challenge_menu.open_from(self)),
+		_make_button("Island themes", "ThemesButton", func() -> void: _zones_menu.open_from(self)),
 		_make_button("Saves", "SavesMenuButton", func() -> void: _save_menu.open_from(self)),
 		_make_button("Settings", "SettingsButton", func() -> void: _settings_menu.open_from(self)),
 		_make_button("Controls and help", "HelpButton", func() -> void: _help_menu.open_from(self)),

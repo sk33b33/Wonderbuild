@@ -36,9 +36,9 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-020 | P1 | DONE | WB-019 | Performance profiling and budget | Profile representative scene; part/physics budget documented |
 | WB-021 | P1 | DONE | WB-019, WB-020 | Package playable vertical slice | Clean launch instructions, known issues, build artifact process |
 | WB-022 | P2 | DONE | WB-021 | Add NPC visitor reactions | Lightweight capped visitor behavior and feedback |
-| WB-023 | P2 | TODO | WB-022 | Add themed zone progression | Optional unlocks; Creative remains unrestricted |
-| WB-024 | P2 | TODO | WB-021 | Explore invite-only co-op design | Separate proposal, abuse controls, replication architecture; no implementation yet |
-| WB-025 | P2 | TODO | WB-021 | Curated blueprint sharing design | Privacy, moderation, reporting and content controls specified |
+| WB-023 | P2 | DONE | WB-022 | Add themed zone progression | Optional unlocks; Creative remains unrestricted |
+| WB-024 | P2 | DONE | WB-021 | Explore invite-only co-op design | Separate proposal, abuse controls, replication architecture; no implementation yet |
+| WB-025 | P2 | DONE | WB-021 | Curated blueprint sharing design | Privacy, moderation, reporting and content controls specified |
 | WB-026 | P1 | DONE | WB-021 | Sound effects and captions | Original sounds for build, undo, test, results and UI; volumes per bus; captions show every meaningful sound as text |
 | WB-027 | P1 | DONE | WB-014 | More challenges and a challenge picker | 2+ new challenges with several solutions each; pick any challenge any time; progress kept |
 | WB-028 | P2 | DONE | WB-019 | Fix open bug-bash items BUG-006 to BUG-008 | Each fixed with a regression test or closed with a reason |
@@ -211,3 +211,24 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Commands:** editor check exit 0, no errors; tests exit 0 (89 tests, 1015 checks, 0 failed); launch check exit 0, no errors. Soak 4 × 1500 steps with challenges in the mix: 0 failures. Screenshot of three visitors at the bridge (Xvfb, Compatibility renderer).
 - **Cost:** 3 visitors add 9 meshes, 3 labels and 3 rays per physics frame at most; nothing runs when nobody is visiting except one Timer.
 - **Limitations:** visitors walk in straight lines and step through parts that stand in their way (they don't path-find); speech bubbles are text only (no voices).
+
+### WB-023 completion log (2026-12-06)
+- **Scope:** themed zones as optional, cosmetic unlocks; Creative stays unrestricted.
+- **Data:** `ZoneDefinition` (id, title, description, `unlock_challenge_id`, decorations scene; `validate()` refuses decorations with collision) and `ZoneCatalog` (`resources/zones/zone_catalog.tres`, checked against the challenge catalog at start).
+- **Zones** (the five GAME_DESIGN themes, decorations along the island edges, made by `tools/make_scenery.py`, meshes only, no shadows): Meadowworks (trees and flowers, from the start), Waterway (dock, boat, reeds, lily pads: finish *Bridge the gap*), Festival Park (bunting, flags, balloons: *The long crossing*), SkyFoundry (beacon tower, clouds, blimp: *Up to the lookout*), Geargarden (big gears: *Delivery run*).
+- **ZoneService:** shows each added zone unless hidden; the first time a challenge is finished it adds its zone with a notice that is always shown ("New island theme: Waterway! (Menu → Island themes)"), the unlock sound and cheering visitors. `ProgressService` now also keeps which themes the player hid.
+- **ZonesMenu** (Menu → Island themes): each theme with its description; added ones have a Showing / Hidden button; locked ones say which challenge adds them and that it is optional.
+- **Creative unrestricted (tested):** with no progress at all every part is in the palette and can be placed, and every challenge can be picked; decorations have no collision and a part fits right where one stands.
+- **Tests:** `tests/test_zones.gd` (5 tests): catalog valid and covering the five design themes; new players have all of Creative; decorations never block building; finishing the bridge adds Waterway with notice, sound and cheers, and a repeat success adds nothing; the themes menu hides and shows, says how locked themes are added, remembers across restarts, and can't force on a locked theme.
+- **Commands:** editor check exit 0, no errors; tests exit 0 (94 tests, 1065 checks, 0 failed, no script errors); launch check exit 0, no errors; soak 3 × 1000 steps, 0 failures.
+- **Limitations:** decorations are simple primitive shapes; themes don't change the ground colours or music yet; there is no "reset progress" button in the menus (progress lives in `user://progress.cfg`).
+
+### WB-024 completion log (2026-12-06)
+- **Deliverable:** `docs/design/COOP_PROPOSAL.md`, a separate proposal with no implementation (as the acceptance criteria ask).
+- **Covers:** scope and non-goals (no public lobbies, no strangers, no free chat); abuse controls (single-use expiring invite codes, fixed quick messages and pings only, host build permissions, per-author undo and checkpoints, remove and block, rate limits, co-op off by default behind a parental gate, no accounts); replication architecture for Godot 4.5 (ENet, host-authoritative edit intents validated with the existing `validate_placement`, ordered broadcast, late join from blueprint JSON, host-only physics with 20 Hz transform sync and a bandwidth estimate); the code changes it would need; phases with gates (LAN first, relay only after legal review); a test plan; questions for the owner.
+- **No code changed.**
+
+### WB-025 completion log (2026-12-06)
+- **Deliverable:** `docs/design/BLUEPRINT_SHARING.md`, a design with no implementation.
+- **Covers:** curated-only principles (no open publishing, no comments or public counts); the shared format (save schema v1 in a wrapper, names from word lists, thumbnails drawn on the device, nothing typed); phases A (share files/codes with people you know, no server), B (team-picked read-only Showcase), C (submissions with human review); privacy (data collected per phase, children's rules to review with a lawyer, withdrawal and deletion); moderation (automatic checks, human review of every submission with guidelines); reporting (two-tap report, hide for the reporter, auto-hide after 3 reports pending review); player and parent content settings with defaults; security (data-only import, signed Showcase list, limits); first build step and questions for the owner.
+- **No code changed.**

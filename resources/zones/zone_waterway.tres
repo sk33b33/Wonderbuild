@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ZoneDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/zones/zone_definition.gd" id="1_zone"]
+[ext_resource type="PackedScene" path="res://scenes/zones/decor_waterway.tscn" id="2_decor"]
+
+[resource]
+script = ExtResource("1_zone")
+zone_id = &"waterway"
+title = "Waterway"
+description = "A little dock, a rowing boat, reeds and lily pads by the shore."
+unlock_challenge_id = &"bridge_cart"
+decor_scene = ExtResource("2_decor")

@@ -11,6 +11,7 @@ extends Node
 @export var sound_set: SoundSet
 @export var visitor_scene: PackedScene
 @export var visitor_lines: VisitorLines
+@export var zone_catalog: ZoneCatalog
 ## Where saves go. Tests point this somewhere else before adding Main to the tree.
 @export var save_directory: String = "user://saves"
 ## Load the autosave on start so the player's last build is waiting for them.
@@ -38,6 +39,8 @@ var ui_theme: Theme = Theme.new()
 @onready var input_prompts: InputPrompts = $InputPrompts
 @onready var audio: AudioService = $AudioService
 @onready var visitors: VisitorService = $VisitorService
+@onready var zones: ZoneService = $ZoneService
+@onready var zones_menu: ZonesMenu = $UI/ZonesMenu
 @onready var captions: CaptionsPanel = $UI/CaptionsPanel
 @onready var progress: ProgressService = $ProgressService
 @onready var challenge_menu: ChallengeMenu = $UI/ChallengeMenu
@@ -55,10 +58,12 @@ func _ready() -> void:
 		push_warning("Part catalog: %s" % problem)
 	for problem: String in challenge_catalog.validate():
 		push_warning("Challenges: %s" % problem)
+	for problem: String in zone_catalog.validate(challenge_catalog):
+		push_warning("Zones: %s" % problem)
 	settings.settings_path = settings_path
 	SettingsService.ensure_audio_buses()
 	UiTheme.apply(ui_theme, false)
-	for ui: Control in [build_hud, tutorial_panel, captions, save_menu, game_menu, settings_menu, help_menu, challenge_menu]:
+	for ui: Control in [build_hud, tutorial_panel, captions, save_menu, game_menu, settings_menu, help_menu, challenge_menu, zones_menu]:
 		ui.theme = ui_theme
 	construction.setup(part_catalog, $BuiltParts)
 	undo_redo.setup(construction)
@@ -77,12 +82,14 @@ func _ready() -> void:
 	help_menu.setup(game_state, input_prompts)
 	challenge_menu.setup(game_state, challenge_catalog, progress, evaluator)
 	challenge_menu.challenge_picked.connect(select_challenge)
-	game_menu.setup(game_state, save_menu, settings_menu, help_menu, tutorial_service, challenge_menu)
+	zones_menu.setup(game_state, zones, challenge_catalog)
+	game_menu.setup(game_state, save_menu, settings_menu, help_menu, tutorial_service, challenge_menu, zones_menu)
 	build_hud.setup(build_controller, game_state, undo_redo, part_catalog, simulation, evaluator, save_menu, game_menu)
 	tutorial_panel.setup(tutorial_service, input_prompts, build_hud, game_state)
 	audio.setup(sound_set, build_controller, undo_redo, simulation, evaluator, $UI)
 	captions.setup(audio, settings, build_hud, game_state)
 	visitors.setup(visitor_scene, visitor_lines, construction, simulation, evaluator, settings, audio, $Visitors)
+	zones.setup(zone_catalog, progress, $World, audio, visitors, captions)
 	game_state.mode_changed.connect(_on_mode_changed)
 	simulation.test_started.connect(_on_test_started)
 	simulation.test_stopped.connect(func() -> void: player.watch(null))

@@ -58,3 +58,18 @@ Clear the game's data first (Android: app info → clear storage; Windows: delet
 
 Phone-only checks: Interface size makes the touch buttons and joystick bigger; the tutorial box never blocks a
 button you need; sliders are easy to drag with a thumb; settings survive closing the app from the app switcher.
+
+## M4 sound, challenges, visitors and themes (WB-022 to WB-028)
+Phone first (sound and touch matter most there), then Windows.
+1. Sound: place a part (knock), place one touching another (snap), undo, start a test (rising tones, cart purr),
+   let it fail (gentle tones, no buzzer), succeed (chime). Nothing should be too loud or harsh; note any that are.
+   Settings → Sound: each slider changes its kind of sound; Captions shows sounds as text at the bottom.
+2. Menu → Challenges: play each challenge. The long crossing (river with a pillar), Up to the lookout (build a way
+   up), Delivery run (build a chassis with four wheels on the lane; the test cart pushes it). Finished ones say Done.
+3. During a test the camera follows the cart and can still be turned; your character waits. Settings → Camera →
+   follow off gives the free camera back.
+4. Build something and wait: visitors walk over (at most three), say something kind, cheer after tests and leave.
+   Settings → World turns them off. Check the phone stays smooth with three visitors and a test running.
+5. Finish *Bridge the gap*: a notice says Waterway was added and decorations appear by the north shore.
+   Menu → Island themes hides and shows them.
+6. Interface size 150% on the phone: the tutorial box is small (one Hide button beside the text).

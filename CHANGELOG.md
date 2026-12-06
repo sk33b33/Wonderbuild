@@ -7,6 +7,9 @@
   pick any challenge at any time. Finished challenges are marked done and remembered.
 - **Visitors:** up to three friendly visitors stroll over to look at your build, say something kind, cheer your
   tests and wander off. Settings → World turns them off; reduced motion stops their hopping.
+- **Island themes:** five decorated areas. Meadowworks is there from the start; finishing challenges adds Waterway,
+  Festival Park, SkyFoundry and Geargarden. Show or hide each in Menu → Island themes. Nothing in building is locked.
+- **Designs (no code):** invite-only co-op proposal and curated blueprint sharing design in `docs/design/`.
 - **Fixes:** parts can't be placed inside your character any more (BUG-006); during tests the camera follows the
   cart and your character waits (BUG-007, can be turned off in Settings); the tutorial box is compact on crowded
   screens (BUG-008).
