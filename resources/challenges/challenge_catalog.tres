@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ChallengeCatalog" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/challenges/challenge_catalog.gd" id="1_catalog"]
+[ext_resource type="Script" path="res://scripts/challenges/challenge_definition.gd" id="2_def"]
+[ext_resource type="Resource" path="res://resources/challenges/challenge_bridge_cart.tres" id="3_bridge"]
+[ext_resource type="Resource" path="res://resources/challenges/challenge_long_crossing.tres" id="4_long"]
+[ext_resource type="Resource" path="res://resources/challenges/challenge_lookout.tres" id="5_lookout"]
+[ext_resource type="Resource" path="res://resources/challenges/challenge_delivery.tres" id="6_delivery"]
+
+[resource]
+script = ExtResource("1_catalog")
+challenges = Array[ExtResource("2_def")]([ExtResource("3_bridge"), ExtResource("4_long"), ExtResource("5_lookout"), ExtResource("6_delivery")])

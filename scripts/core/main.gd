@@ -5,7 +5,7 @@ extends Node
 ## docs/SERVICE_BOUNDARIES.md). No scene reaches into another by node path.
 
 @export var part_catalog: PartCatalog
-@export var challenge: ChallengeDefinition
+@export var challenge_catalog: ChallengeCatalog
 @export var test_cart_scene: PackedScene
 @export var tutorial: TutorialDefinition
 @export var sound_set: SoundSet
@@ -15,6 +15,8 @@ extends Node
 @export var restore_autosave: bool = true
 ## Where settings go. Tests point this somewhere else.
 @export var settings_path: String = "user://settings.cfg"
+## Where challenge progress goes. Tests point this somewhere else.
+@export var progress_path: String = "user://progress.cfg"
 ## Start the tutorial on a first launch (tests turn this off).
 @export var start_tutorial: bool = true
 
@@ -34,6 +36,8 @@ var ui_theme: Theme = Theme.new()
 @onready var input_prompts: InputPrompts = $InputPrompts
 @onready var audio: AudioService = $AudioService
 @onready var captions: CaptionsPanel = $UI/CaptionsPanel
+@onready var progress: ProgressService = $ProgressService
+@onready var challenge_menu: ChallengeMenu = $UI/ChallengeMenu
 @onready var save_menu: SaveMenu = $UI/SaveMenu
 @onready var game_menu: GameMenu = $UI/GameMenu
 @onready var settings_menu: SettingsMenu = $UI/SettingsMenu
@@ -46,15 +50,21 @@ var ui_theme: Theme = Theme.new()
 func _ready() -> void:
 	for problem: String in part_catalog.validate():
 		push_warning("Part catalog: %s" % problem)
+	for problem: String in challenge_catalog.validate():
+		push_warning("Challenges: %s" % problem)
 	settings.settings_path = settings_path
 	SettingsService.ensure_audio_buses()
 	UiTheme.apply(ui_theme, false)
-	for ui: Control in [build_hud, tutorial_panel, captions, save_menu, game_menu, settings_menu, help_menu]:
+	for ui: Control in [build_hud, tutorial_panel, captions, save_menu, game_menu, settings_menu, help_menu, challenge_menu]:
 		ui.theme = ui_theme
 	construction.setup(part_catalog, $BuiltParts)
 	undo_redo.setup(construction)
 	build_controller.setup(game_state, construction, undo_redo, part_catalog, $PlacementGhost, player.get_camera())
-	evaluator.setup(challenge, $World)
+	progress.progress_path = progress_path
+	progress.load_progress()
+	var first: ChallengeDefinition = challenge_catalog.get_challenge(progress.current_challenge)
+	evaluator.setup(first if first != null else challenge_catalog.first(), $World)
+	evaluator.finished.connect(_on_test_finished)
 	simulation.setup(game_state, construction, evaluator, $SimBodies, test_cart_scene)
 	save_service.save_directory = save_directory
 	save_service.setup(construction, game_state, undo_redo)
@@ -62,7 +72,9 @@ func _ready() -> void:
 	save_menu.setup(save_service, game_state)
 	settings_menu.setup(game_state, settings)
 	help_menu.setup(game_state, input_prompts)
-	game_menu.setup(game_state, save_menu, settings_menu, help_menu, tutorial_service)
+	challenge_menu.setup(game_state, challenge_catalog, progress, evaluator)
+	challenge_menu.challenge_picked.connect(select_challenge)
+	game_menu.setup(game_state, save_menu, settings_menu, help_menu, tutorial_service, challenge_menu)
 	build_hud.setup(build_controller, game_state, undo_redo, part_catalog, simulation, evaluator, save_menu, game_menu)
 	tutorial_panel.setup(tutorial_service, input_prompts, build_hud, game_state)
 	audio.setup(sound_set, build_controller, undo_redo, simulation, evaluator, $UI)
@@ -86,6 +98,29 @@ func _ready() -> void:
 		player.set_spawn(spawn.global_transform)
 	else:
 		push_warning("World has no PlayerSpawn marker; player stays at its scene position.")
+
+
+## Switches challenge (from the challenge menu). A running test is stopped
+## first; the build itself is kept. The player goes back to the spawn point
+## so new ground never appears on top of them.
+func select_challenge(challenge_id: StringName) -> bool:
+	var definition: ChallengeDefinition = challenge_catalog.get_challenge(challenge_id)
+	if definition == null:
+		push_warning("No challenge '%s'." % challenge_id)
+		return false
+	if simulation.is_testing():
+		simulation.stop_test()
+	if definition == evaluator.challenge:
+		return true
+	evaluator.set_challenge(definition)
+	progress.set_current_challenge(challenge_id)
+	player.respawn()
+	return true
+
+
+func _on_test_finished(result: ChallengeEvaluator.Result, _text: String, _hint: String) -> void:
+	if result == ChallengeEvaluator.Result.SUCCESS:
+		progress.mark_completed(evaluator.challenge.challenge_id)
 
 
 func _on_mode_changed(_previous: GameState.Mode, current: GameState.Mode) -> void:

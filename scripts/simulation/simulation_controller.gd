@@ -91,7 +91,7 @@ func start_test() -> bool:
 	snapshot = SimulationSnapshot.capture(_construction)
 	_build_physics()
 	_spawn_cart()
-	_evaluator.begin(_cart)
+	_evaluator.begin(_cart, _vehicle_bodies)
 	test_started.emit()
 	return true
 

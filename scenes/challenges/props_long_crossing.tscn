@@ -1,0 +1,71 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_bank"]
+albedo_color = Color(0.78, 0.66, 0.48, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_stone"]
+albedo_color = Color(0.66, 0.66, 0.7, 1)
+roughness = 0.9
+
+[sub_resource type="StandardMaterial3D" id="mat_water"]
+albedo_color = Color(0.26, 0.56, 0.78, 1)
+roughness = 0.15
+
+[sub_resource type="BoxMesh" id="mesh_0"]
+material = SubResource("mat_bank")
+size = Vector3(5, 2, 6)
+
+[sub_resource type="BoxShape3D" id="shape_0"]
+size = Vector3(5, 2, 6)
+
+[sub_resource type="BoxMesh" id="mesh_1"]
+material = SubResource("mat_stone")
+size = Vector3(1.5, 2, 1.5)
+
+[sub_resource type="BoxShape3D" id="shape_1"]
+size = Vector3(1.5, 2, 1.5)
+
+[sub_resource type="BoxMesh" id="mesh_2"]
+material = SubResource("mat_bank")
+size = Vector3(5, 2, 6)
+
+[sub_resource type="BoxShape3D" id="shape_2"]
+size = Vector3(5, 2, 6)
+
+[sub_resource type="BoxMesh" id="mesh_3"]
+material = SubResource("mat_water")
+size = Vector3(10, 0.04, 6)
+
+[node name="LongCrossingProps" type="Node3D"]
+
+[node name="WestShore" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.5, 1, 13)
+
+[node name="Mesh" type="MeshInstance3D" parent="WestShore"]
+mesh = SubResource("mesh_0")
+
+[node name="Collision" type="CollisionShape3D" parent="WestShore"]
+shape = SubResource("shape_0")
+
+[node name="StepPillar" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 1, 13)
+
+[node name="Mesh" type="MeshInstance3D" parent="StepPillar"]
+mesh = SubResource("mesh_1")
+
+[node name="Collision" type="CollisionShape3D" parent="StepPillar"]
+shape = SubResource("shape_1")
+
+[node name="EastShore" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 1, 13)
+
+[node name="Mesh" type="MeshInstance3D" parent="EastShore"]
+mesh = SubResource("mesh_2")
+
+[node name="Collision" type="CollisionShape3D" parent="EastShore"]
+shape = SubResource("shape_2")
+
+[node name="River" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.02, 13)
+mesh = SubResource("mesh_3")

@@ -40,7 +40,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-024 | P2 | TODO | WB-021 | Explore invite-only co-op design | Separate proposal, abuse controls, replication architecture; no implementation yet |
 | WB-025 | P2 | TODO | WB-021 | Curated blueprint sharing design | Privacy, moderation, reporting and content controls specified |
 | WB-026 | P1 | DONE | WB-021 | Sound effects and captions | Original sounds for build, undo, test, results and UI; volumes per bus; captions show every meaningful sound as text |
-| WB-027 | P1 | TODO | WB-014 | More challenges and a challenge picker | 2+ new challenges with several solutions each; pick any challenge any time; progress kept |
+| WB-027 | P1 | DONE | WB-014 | More challenges and a challenge picker | 2+ new challenges with several solutions each; pick any challenge any time; progress kept |
 | WB-028 | P2 | TODO | WB-019 | Fix open bug-bash items BUG-006 to BUG-008 | Each fixed with a regression test or closed with a reason |
 
 ## Task completion format
@@ -177,3 +177,18 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Tests:** `tests/test_audio.gd` (5 tests): every cue loads, has a caption and a real bus, the purr loops; build, undo/redo, test and result events play the right cue; purr plays, pauses and stops with the test; captions off by default, shown when on, capped and fading.
 - **Commands:** editor check exit 0, no errors; tests exit 0 (72 tests, 681 checks, 0 failed); launch check exit 0, no errors. The test runner now waits 0.25 s before quitting so the audio server can let go of the last sounds (otherwise Godot reported one sound still in use at exit).
 - **Limitations:** no music yet (the Music bus and slider exist). Sounds were checked by their waveforms and in tests, not by ear on a phone speaker: the owner should listen and say if anything is too loud or too quiet. The container has no audio device, so playback itself was not heard here.
+
+### WB-027 completion log (2026-12-06)
+- **Scope:** 3 new challenges and a way to pick any of them (owner's request, item 2). Rewards stay empty: progress only marks challenges done (and feeds optional themed decorations in WB-023).
+- **Data:** `ChallengeDefinition` gains `success_message`, `props_scene` (extra ground for the challenge) and `validate()`; new objective `delivery_reaches_goal`. `ChallengeCatalog` resource (`resources/challenges/challenge_catalog.tres`) lists the challenges in order. Main now takes the catalog instead of one challenge.
+- **Challenges:**
+  - *The long crossing* (`long_crossing`): a 10 m river with a stepping pillar in the middle (`scenes/challenges/props_long_crossing.tscn`).
+  - *Up to the lookout* (`lookout`): the flag is on a 2 m high platform; build a way up (ramps on blocks, for example).
+  - *Delivery run* (`delivery`): build your own cart (chassis with wheels); the test cart pushes it down a lane to the flag. Only the player's vehicle counts, and one built inside the goal is refused with a friendly message.
+- **ChallengeEvaluator:** `set_challenge()` swaps the flag and props (one `ChallengeProps` node under the world); it watches the test cart or the player's vehicles; success when any watched body reaches the goal; fell / stuck / too long when all of them did. Messages say "delivery" or "cart" as fits.
+- **SimulationController:** keeps the player-built vehicle bodies of a test (`get_vehicle_bodies()`) and `get_focus_body()` (test cart, else the first vehicle) for the camera and the cart sound.
+- **ProgressService** (`user://progress.cfg`, versioned ConfigFile): finished challenges and the challenge picked last; a damaged or newer file starts fresh with a warning. Main marks a challenge done on success.
+- **ChallengeMenu** (Menu → Challenges): every challenge with its description, "✓ Done" and "(playing now)" in words, and a Play button. Picking stops a running test, keeps the build, swaps the ground and puts the player back at the spawn point (so new ground never appears on top of them). Help gained a tip about it.
+- **Tests:** `tests/test_challenges.gd` (8 tests): catalog valid; each new challenge ends with a try-again result without a build; a reference build solves each one (seven panels over the river; a ramp, four blocks and a ramp up to the lookout; a chassis with four wheels pushed to the flag); a delivery starting in the goal doesn't count; switching keeps the build, swaps the ground, moves the flag, respawns the player; menu picking works by buttons and records progress; progress and the current challenge survive a restart; damaged progress starts fresh.
+- **Commands:** editor check exit 0, no errors; tests exit 0 (80 tests, 728 checks, 0 failed; warnings only from tests that use bad data on purpose).
+- **Limitations:** parts built for one challenge stay when another is picked and can overlap the new ground (nothing breaks; the player can move or delete them). A ramp-jump challenge was left out: jumps depend on exact speeds and would be fiddly with the slow test cart. Player-built carts have no motors yet (GAME_DESIGN: motors come after core stability), which is why the build-your-own-cart challenge is a push.

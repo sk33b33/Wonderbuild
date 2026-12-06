@@ -8,6 +8,7 @@ const TIPS: PackedStringArray = [
 	"Blue preview: the part fits. Orange preview: it doesn't, and the top line says why.",
 	"Parts placed against each other snap together and connect. Wheels only fit the wheel mounts on a cart chassis.",
 	"Your build saves itself. Use Saves to keep different builds in slots.",
+	"Menu → Challenges lets you pick another challenge at any time. Your build stays where it is.",
 ]
 
 var _prompts: InputPrompts

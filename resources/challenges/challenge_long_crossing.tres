@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ChallengeDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/challenges/challenge_definition.gd" id="1_challenge"]
+[ext_resource type="PackedScene" path="res://scenes/challenges/props_long_crossing.tscn" id="2_props"]
+
+[resource]
+script = ExtResource("1_challenge")
+challenge_id = &"long_crossing"
+title = "The long crossing"
+description = "This river is wide! Get the test cart over it to the flag. A stepping pillar stands in the middle."
+success_message = "The cart crossed the river!"
+props_scene = ExtResource("2_props")
+cart_start_position = Vector3(1.5, 2.6, 13)
+cart_start_yaw_degrees = 90.0
+goal_center = Vector3(18, 3.5, 13)
+goal_size = Vector3(4, 3, 6)
+max_seconds = 45.0
+hints = PackedStringArray("Long bridges need support in the middle too: rest part of your road on the pillar.", "Start the road on the near shore and end it on the far shore, so both ends sit on solid ground.", "Join panels edge to edge so they act as one long piece.", "Long beams under the road can help hold it up.")

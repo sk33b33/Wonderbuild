@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ChallengeDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/challenges/challenge_definition.gd" id="1_challenge"]
+[ext_resource type="PackedScene" path="res://scenes/challenges/props_lookout.tscn" id="2_props"]
+
+[resource]
+script = ExtResource("1_challenge")
+challenge_id = &"lookout"
+title = "Up to the lookout"
+description = "The flag is on a high platform. Build a way up so the test cart can drive to the top."
+success_message = "The cart climbed to the lookout!"
+props_scene = ExtResource("2_props")
+cart_start_position = Vector3(2, 0.6, 12)
+cart_start_yaw_degrees = 90.0
+goal_center = Vector3(14, 3.5, 12)
+goal_size = Vector3(5, 3, 5)
+fail_below_height = -1.0
+stall_seconds = 4.0
+max_seconds = 45.0
+hints = PackedStringArray("A ramp turns a drive along into a climb up.", "One ramp climbs one step. Put a ramp on top of blocks to climb the next step.", "Line the ramps up with the cart's path so it drives straight up them.", "The high side of the ramp should touch the platform edge, with no gap or bump.")

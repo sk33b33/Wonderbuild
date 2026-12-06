@@ -5,6 +5,7 @@
 [resource]
 script = ExtResource("1_challenge")
 challenge_id = &"bridge_cart"
+success_message = "The cart made it across!"
 title = "Bridge the gap"
 description = "Build a way across so the test cart can reach the flag."
 cart_start_position = Vector3(-12, 2.6, -8)

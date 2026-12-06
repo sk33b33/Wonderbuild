@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ChallengeDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/challenges/challenge_definition.gd" id="1_challenge"]
+[ext_resource type="PackedScene" path="res://scenes/challenges/props_delivery.tscn" id="2_props"]
+
+[resource]
+script = ExtResource("1_challenge")
+challenge_id = &"delivery"
+title = "Delivery run"
+description = "Build your own cart in front of the test cart. The test cart will push it down the lane to the flag."
+objective_type = &"delivery_reaches_goal"
+success_message = "Delivered! Your cart rolled all the way to the flag."
+props_scene = ExtResource("2_props")
+cart_start_position = Vector3(12, 0.6, 1.5)
+cart_start_yaw_degrees = 0.0
+goal_center = Vector3(12, 1.5, 16)
+goal_size = Vector3(6, 3, 4)
+fail_below_height = -1.0
+settle_seconds = 3.0
+stall_seconds = 5.0
+max_seconds = 45.0
+hints = PackedStringArray("A cart is a chassis with wheels on its wheel mounts. Parts touching the ground without wheels stay put.", "Build your cart on the lane, just past the yellow start line, right in front of the test cart.", "Wheels roll along the long side of the chassis: point the chassis down the lane.", "Keep the load low and in the middle so the cart doesn't tip.")

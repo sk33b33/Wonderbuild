@@ -3,6 +3,7 @@ extends RefCounted
 
 const TEST_SAVE_DIR: String = "user://test_saves"
 const TEST_SETTINGS: String = "user://test_settings.cfg"
+const TEST_PROGRESS: String = "user://test_progress.cfg"
 
 
 ## Main scene with saving pointed at a test folder and no autosave restore,
@@ -13,10 +14,13 @@ static func spawn_main(tree: SceneTree, save_directory: String = TEST_SAVE_DIR, 
 		start_tutorial: bool = false, keep_settings: bool = false) -> Main:
 	if not keep_settings and FileAccess.file_exists(TEST_SETTINGS):
 		DirAccess.remove_absolute(TEST_SETTINGS)
+	if not keep_settings and FileAccess.file_exists(TEST_PROGRESS):
+		DirAccess.remove_absolute(TEST_PROGRESS)
 	var main: Main = (load("res://scenes/main/main.tscn") as PackedScene).instantiate()
 	main.save_directory = save_directory
 	main.restore_autosave = restore_autosave
 	main.settings_path = TEST_SETTINGS
+	main.progress_path = TEST_PROGRESS
 	main.start_tutorial = start_tutorial
 	tree.root.add_child(main)
 	return main

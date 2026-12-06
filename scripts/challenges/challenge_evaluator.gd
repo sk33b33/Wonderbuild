@@ -1,9 +1,16 @@
 class_name ChallengeEvaluator
 extends Node
-## Watches the test cart during a test run and decides how the run ended.
-## Builds the goal flag in the world from the ChallengeDefinition.
+## Watches a test run and decides how it ended. Builds the challenge's goal
+## flag and extra ground (props) in the world, and swaps them when another
+## challenge is picked.
+##
+## What it watches depends on the objective: the test cart itself, or the
+## player-built vehicles the cart pushes (delivery). A run succeeds when any
+## watched body reaches the goal; it fails gently when all of them fell, all
+## stopped, or the run took very long.
 
 signal finished(result: Result, message: String, hint: String)
+signal challenge_changed(definition: ChallengeDefinition)
 
 enum Result { NONE, RUNNING, SUCCESS, FELL, STUCK, TOO_LONG }
 
@@ -13,7 +20,12 @@ var challenge: ChallengeDefinition
 var result: Result = Result.NONE
 var message: String = ""
 
+var _world_root: Node3D
+var _props: Node3D
 var _cart: TestCart
+var _watched: Array[RigidBody3D] = []
+## Said on the first tick when there is nothing to watch ("" = something to watch).
+var _nothing_message: String = ""
 var _goal: AABB
 var _elapsed: float = 0.0
 var _stalled_for: float = 0.0
@@ -21,18 +33,56 @@ var _hint_index: int = 0
 
 
 func setup(definition: ChallengeDefinition, world_root: Node3D) -> void:
-	challenge = definition
-	_goal = AABB(definition.goal_center - definition.goal_size * 0.5, definition.goal_size)
-	world_root.add_child(_make_goal_flag(definition))
+	_world_root = world_root
 	set_physics_process(false)
+	set_challenge(definition)
+
+
+## Switches to another challenge: new goal flag and props. Not during a run.
+func set_challenge(definition: ChallengeDefinition) -> void:
+	if definition == null or result == Result.RUNNING:
+		return
+	if _props != null:
+		_props.get_parent().remove_child(_props)
+		_props.queue_free()
+	challenge = definition
+	_goal = definition.get_goal()
+	_hint_index = 0
+	result = Result.NONE
+	message = ""
+	_props = Node3D.new()
+	_props.name = "ChallengeProps"
+	_props.add_child(_make_goal_flag(definition))
+	if definition.props_scene != null:
+		_props.add_child(definition.props_scene.instantiate())
+	_world_root.add_child(_props)
+	challenge_changed.emit(definition)
+
+
+## The node holding this challenge's flag and extra ground.
+func get_props() -> Node3D:
+	return _props
 
 
 func get_objective_text() -> String:
 	return "%s: %s" % [challenge.title, challenge.description] if challenge else ""
 
 
-func begin(cart: TestCart) -> void:
+## Starts watching a run. vehicles are the player-built vehicle bodies of the test.
+func begin(cart: TestCart, vehicles: Array[RigidBody3D] = []) -> void:
 	_cart = cart
+	_watched.clear()
+	_nothing_message = ""
+	if challenge.objective_type == &"delivery_reaches_goal":
+		for body: RigidBody3D in vehicles:
+			if not _goal.has_point(body.global_position):
+				_watched.append(body)
+		if vehicles.is_empty():
+			_nothing_message = "There's nothing to deliver yet. Build a cart for the test cart to push: a chassis with wheels."
+		elif _watched.is_empty():
+			_nothing_message = "Your cart is already at the flag! Start it further away so the test cart can push it there."
+	elif cart != null:
+		_watched.append(cart)
 	_elapsed = 0.0
 	_stalled_for = 0.0
 	result = Result.RUNNING
@@ -48,33 +98,47 @@ func set_running(running: bool) -> void:
 func end() -> void:
 	set_physics_process(false)
 	_cart = null
+	_watched.clear()
 	if result == Result.RUNNING:
 		result = Result.NONE
 
 
 func _physics_process(delta: float) -> void:
-	if _cart == null or not is_instance_valid(_cart):
+	if _nothing_message != "":
+		_finish(Result.STUCK, _nothing_message)
+		return
+	var alive: Array[RigidBody3D] = []
+	for body: RigidBody3D in _watched:
+		if is_instance_valid(body):
+			alive.append(body)
+	if alive.is_empty():
 		return
 	_elapsed += delta
-	var position: Vector3 = _cart.global_position
-	if _goal.has_point(position):
-		_finish(Result.SUCCESS, "The cart made it across!")
-	elif position.y < challenge.fail_below_height:
-		_finish(Result.FELL, "The cart fell. Try again!")
+	var all_fell: bool = true
+	var any_moving: bool = false
+	for body: RigidBody3D in alive:
+		if _goal.has_point(body.global_position):
+			_finish(Result.SUCCESS, challenge.success_message)
+			return
+		all_fell = all_fell and body.global_position.y < challenge.fail_below_height
+		any_moving = any_moving or body.linear_velocity.length() > STALL_SPEED
+	var delivery: bool = challenge.objective_type == &"delivery_reaches_goal"
+	if all_fell:
+		_finish(Result.FELL, "The delivery fell off. Try again!" if delivery else "The cart fell. Try again!")
 	elif _elapsed > challenge.max_seconds:
-		_finish(Result.TOO_LONG, "The cart didn't reach the flag.")
+		_finish(Result.TOO_LONG, "The delivery didn't reach the flag." if delivery else "The cart didn't reach the flag.")
 	else:
-		var moving: bool = _cart.linear_velocity.length() > STALL_SPEED
-		_stalled_for = 0.0 if moving or _elapsed < challenge.settle_seconds else _stalled_for + delta
+		_stalled_for = 0.0 if any_moving or _elapsed < challenge.settle_seconds else _stalled_for + delta
 		if _stalled_for >= challenge.stall_seconds:
-			_finish(Result.STUCK, "The cart got stuck.")
+			_finish(Result.STUCK, "The delivery stopped before the flag." if delivery else "The cart got stuck.")
 
 
 func _finish(outcome: Result, text: String) -> void:
 	result = outcome
 	message = text
 	set_physics_process(false)
-	_cart.driving = false
+	if _cart != null and is_instance_valid(_cart):
+		_cart.driving = false
 	var hint: String = ""
 	if outcome != Result.SUCCESS and not challenge.hints.is_empty():
 		hint = challenge.hints[_hint_index % challenge.hints.size()]

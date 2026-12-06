@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=31 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/world/world_test_island.tscn" id="2_world"]
@@ -13,7 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/build_hud.tscn" id="11_hud"]
 [ext_resource type="Script" path="res://scripts/simulation/simulation_controller.gd" id="12_sim"]
 [ext_resource type="Script" path="res://scripts/challenges/challenge_evaluator.gd" id="13_eval"]
-[ext_resource type="Resource" path="res://resources/challenges/challenge_bridge_cart.tres" id="14_challenge"]
+[ext_resource type="Resource" path="res://resources/challenges/challenge_catalog.tres" id="14_challenge"]
 [ext_resource type="PackedScene" path="res://scenes/vehicles/test_cart.tscn" id="15_cart"]
 [ext_resource type="Script" path="res://scripts/persistence/save_service.gd" id="16_save"]
 [ext_resource type="Script" path="res://scripts/ui/save_menu.gd" id="17_menu"]
@@ -28,11 +28,13 @@
 [ext_resource type="Script" path="res://scripts/audio/audio_service.gd" id="26_audio"]
 [ext_resource type="Resource" path="res://resources/audio/sound_set.tres" id="27_sounds"]
 [ext_resource type="Script" path="res://scripts/ui/captions_panel.gd" id="28_captions"]
+[ext_resource type="Script" path="res://scripts/progress/progress_service.gd" id="29_progress"]
+[ext_resource type="Script" path="res://scripts/ui/challenge_menu.gd" id="30_challenge_menu"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
 part_catalog = ExtResource("5_catalog")
-challenge = ExtResource("14_challenge")
+challenge_catalog = ExtResource("14_challenge")
 test_cart_scene = ExtResource("15_cart")
 tutorial = ExtResource("25_tutorial")
 sound_set = ExtResource("27_sounds")
@@ -66,6 +68,9 @@ script = ExtResource("19_tutorial")
 
 [node name="InputPrompts" type="Node" parent="."]
 script = ExtResource("20_prompts")
+
+[node name="ProgressService" type="Node" parent="."]
+script = ExtResource("29_progress")
 
 [node name="AudioService" type="Node" parent="."]
 script = ExtResource("26_audio")
@@ -132,6 +137,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("22_settings_menu")
+
+[node name="ChallengeMenu" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("30_challenge_menu")
 
 [node name="HelpMenu" type="Control" parent="UI"]
 layout_mode = 3

@@ -1,0 +1,43 @@
+[gd_scene load_steps=7 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_bank"]
+albedo_color = Color(0.78, 0.66, 0.48, 1)
+roughness = 0.85
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+albedo_color = Color(0.62, 0.44, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="mesh_0"]
+material = SubResource("mat_bank")
+size = Vector3(6, 2, 6)
+
+[sub_resource type="BoxShape3D" id="shape_0"]
+size = Vector3(6, 2, 6)
+
+[sub_resource type="BoxMesh" id="mesh_1"]
+material = SubResource("mat_wood")
+size = Vector3(0.3, 0.7, 6)
+
+[sub_resource type="BoxShape3D" id="shape_1"]
+size = Vector3(0.3, 0.7, 6)
+
+[node name="LookoutProps" type="Node3D"]
+
+[node name="Lookout" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="Lookout"]
+mesh = SubResource("mesh_0")
+
+[node name="Collision" type="CollisionShape3D" parent="Lookout"]
+shape = SubResource("shape_0")
+
+[node name="LookoutRail" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.85, 2.35, 12)
+
+[node name="Mesh" type="MeshInstance3D" parent="LookoutRail"]
+mesh = SubResource("mesh_1")
+
+[node name="Collision" type="CollisionShape3D" parent="LookoutRail"]
+shape = SubResource("shape_1")
