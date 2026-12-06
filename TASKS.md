@@ -232,3 +232,10 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Deliverable:** `docs/design/BLUEPRINT_SHARING.md`, a design with no implementation.
 - **Covers:** curated-only principles (no open publishing, no comments or public counts); the shared format (save schema v1 in a wrapper, names from word lists, thumbnails drawn on the device, nothing typed); phases A (share files/codes with people you know, no server), B (team-picked read-only Showcase), C (submissions with human review); privacy (data collected per phase, children's rules to review with a lawyer, withdrawal and deletion); moderation (automatic checks, human review of every submission with guidelines); reporting (two-tap report, hide for the reporter, auto-hide after 3 reports pending review); player and parent content settings with defaults; security (data-only import, signed Showcase list, limits); first build step and questions for the owner.
 - **No code changed.**
+
+### BUG-009 fix (2026-12-06, owner report from Android)
+- **Report:** "When placing parts the part would glitch and not be centered in the crosshair when moving the crosshair on android."
+- **Checked first:** the screen-to-world mapping is right: a probe at 1152×648 and 2400×1080 with 100% and 150% interface size showed the ray lands exactly under the crosshair.
+- **Fixed:** preview updated every drawn frame instead of every physics tick (`BuildController._process`); connector snap held until the aim is 1 m away (`SnapSolver.CONNECTOR_KEEP_RADIUS`); crosshair kept centred, or at its tapped place, when the screen or interface size changes.
+- **Tests:** two `test_bug_009_*` tests in `tests/test_bug_bash.gd`. Editor check exit 0; tests 96 / 1076 checks / 0 failed; launch check exit 0.
+- **Not verified on the device:** needs the owner to try it on the phone.

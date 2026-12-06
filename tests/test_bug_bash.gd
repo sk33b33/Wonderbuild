@@ -328,3 +328,56 @@ func test_bug_008_tutorial_goes_compact_on_a_crowded_screen() -> void:
 	runner.root.content_scale_factor = 1.0
 	runner.root.size = size_before
 	DirAccess.remove_absolute(Helpers.TEST_SETTINGS)
+
+
+func test_bug_009_preview_follows_every_frame_and_crosshair_stays_on_screen() -> void:
+	var size_before: Vector2i = runner.root.size
+	var main: Main = await _main()
+	main.build_controller.perform(&"build_toggle")
+	await _frames(2)
+	runner.check(main.build_controller.is_processing() and not main.build_controller.is_physics_processing(),
+		"the preview should update every drawn frame, not on physics ticks")
+	# The centred crosshair follows screen and interface size changes.
+	for size: Vector2i in [Vector2i(2400, 1080), Vector2i(1280, 720)]:
+		runner.root.size = size
+		for scale: float in [1.0, 1.5]:
+			main.settings.set_value(&"ui_scale", scale)
+			await _frames(2)
+			var visible: Vector2 = runner.root.get_visible_rect().size
+			var aim: Vector2 = main.build_controller.get_aim_position()
+			runner.check(aim.is_equal_approx(Vector2(visible.x * 0.5, visible.y * BuildController.CROSSHAIR_HEIGHT)),
+				"crosshair not centred at %s / %d%%: %s in %s" % [size, scale * 100, aim, visible])
+	# A tapped crosshair keeps its place relative to the screen.
+	var visible: Vector2 = runner.root.get_visible_rect().size
+	main.build_controller.aim_at_touch(visible * Vector2(0.75, 0.5))
+	main.settings.set_value(&"ui_scale", 1.0)
+	await _frames(2)
+	var now: Vector2 = runner.root.get_visible_rect().size
+	runner.check(main.build_controller.get_aim_position().is_equal_approx(now * Vector2(0.75, 0.5)),
+		"a tapped crosshair should stay at the same place on screen after a resize")
+	main.free()
+	runner.root.content_scale_factor = 1.0
+	runner.root.size = size_before
+	DirAccess.remove_absolute(Helpers.TEST_SETTINGS)
+
+
+func test_bug_009_connector_snap_doesnt_flicker_at_the_edge() -> void:
+	var main: Main = await _main()
+	var id: String = _place(main, &"block", Vector3(0, 0.5, 3))
+	var up: Dictionary = {}
+	for connector: Dictionary in main.construction.get_world_connectors(id):
+		if (connector["normal"] as Vector3).dot(Vector3.UP) > 0.9:
+			up = connector
+	runner.check(not up.is_empty(), "a block should have a connector on top")
+	var block: PartDefinition = main.part_catalog.get_definition(&"block")
+	var collider: Object = main.construction.get_part_node(id)
+	var hit_at := func(offset: float) -> Dictionary:
+		return {"position": (up["position"] as Vector3) + Vector3(offset, 0, 0), "normal": Vector3.UP, "collider": collider}
+	var solver := SnapSolver.new()
+	runner.check(solver.solve(block, 0.0, hit_at.call(0.6), main.construction).snapped_to_connector, "close aim should snap")
+	runner.check(solver.solve(block, 0.0, hit_at.call(0.85), main.construction).snapped_to_connector,
+		"moving a little past the snap range should keep the snap (no flicker)")
+	runner.check(not solver.solve(block, 0.0, hit_at.call(1.2), main.construction).snapped_to_connector, "moving well away lets go")
+	runner.check(not solver.solve(block, 0.0, hit_at.call(0.85), main.construction).snapped_to_connector,
+		"coming back from outside only snaps inside the normal range")
+	main.free()

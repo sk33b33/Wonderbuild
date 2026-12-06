@@ -45,6 +45,7 @@ var _aim_source: AimSource = AimSource.CENTER
 var _preview: PlacementResult
 var _status_text: String = ""
 var _move_from: Transform3D
+var _last_visible_size: Vector2 = Vector2.ZERO
 
 
 func setup(game_state: GameState, construction: ConstructionService, undo_redo: UndoRedoService,
@@ -59,7 +60,8 @@ func setup(game_state: GameState, construction: ConstructionService, undo_redo: 
 		current_definition = catalog.definitions[0]
 	game_state.mode_changed.connect(_on_mode_changed)
 	construction.part_removed.connect(_on_part_removed)
-	set_physics_process(false)
+	set_process(false)
+	camera.get_viewport().size_changed.connect(_on_viewport_resized)
 
 
 # --- Public API (HUD buttons and tests call these too) -----------------------
@@ -225,7 +227,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 
 
-func _physics_process(_delta: float) -> void:
+## Every drawn frame, not every physics tick: on phones that draw at 90/120 Hz
+## (or unevenly at 60) a physics-tick preview lagged behind the camera and
+## juddered while turning it.
+func _process(_delta: float) -> void:
 	_refresh_preview()
 
 
@@ -242,8 +247,9 @@ func _toggle_build_mode() -> void:
 
 func _on_mode_changed(_previous: GameState.Mode, current: GameState.Mode) -> void:
 	var building: bool = current == GameState.Mode.BUILD
-	set_physics_process(building)
+	set_process(building)
 	if building:
+		_last_visible_size = get_viewport().get_visible_rect().size
 		_set_aim(_screen_center() if _aim_source != AimSource.MOUSE else _aim_position, _aim_source)
 		_refresh_preview()
 	else:
@@ -410,6 +416,17 @@ func _set_aim(screen_position: Vector2, source: AimSource) -> void:
 	if screen_position != _aim_position:
 		_aim_position = screen_position
 		aim_changed.emit(screen_position)
+
+
+## Keeps the crosshair on screen when the screen or interface size changes:
+## the centred one stays centred, a tapped one keeps its place relative to the screen.
+func _on_viewport_resized() -> void:
+	var size: Vector2 = get_viewport().get_visible_rect().size
+	if _aim_source == AimSource.CENTER:
+		_set_aim(_screen_center(), AimSource.CENTER)
+	elif _aim_source == AimSource.TOUCH and _last_visible_size.x > 0.0 and _last_visible_size.y > 0.0:
+		_set_aim(_aim_position / _last_visible_size * size, AimSource.TOUCH)
+	_last_visible_size = size
 
 
 ## Where the controller crosshair sits: centred, but above the middle so the

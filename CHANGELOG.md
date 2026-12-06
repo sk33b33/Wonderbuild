@@ -10,7 +10,7 @@
 - **Island themes:** five decorated areas. Meadowworks is there from the start; finishing challenges adds Waterway,
   Festival Park, SkyFoundry and Geargarden. Show or hide each in Menu → Island themes. Nothing in building is locked.
 - **Designs (no code):** invite-only co-op proposal and curated blueprint sharing design in `docs/design/`.
-- **Fixes:** parts can't be placed inside your character any more (BUG-006); during tests the camera follows the
+- **Fixes:** the part preview no longer judders or flickers while aiming on phones (BUG-009); parts can't be placed inside your character any more (BUG-006); during tests the camera follows the
   cart and your character waits (BUG-007, can be turned off in Settings); the tutorial box is compact on crowded
   screens (BUG-008).
 - **Captions:** Settings → Sound → Captions shows every meaningful sound as short text.

@@ -5,22 +5,31 @@ extends RefCounted
 
 ## Target connectors further than this from the aim point are ignored.
 const CONNECTOR_SNAP_RADIUS: float = 0.75
+## Once snapped to a connector, stay on it until the aim is this much further
+## away, so the preview doesn't flip between snapped and loose (or between two
+## connectors) when the aim sits near the edge of the snap range.
+const CONNECTOR_KEEP_RADIUS: float = 1.0
 const OPPOSITE_DOT: float = -0.9
 
 var grid_enabled: bool = true
 var grid_cell: float = 0.5
+## World position of the connector the last preview snapped to (INF = none).
+var _held_target: Vector3 = Vector3.INF
 
 
 ## hit is a PhysicsDirectSpaceState3D.intersect_ray result (empty = nothing hit).
 func solve(definition: PartDefinition, yaw: float, hit: Dictionary, construction: ConstructionService) -> PlacementResult:
 	if hit.is_empty():
+		_held_target = Vector3.INF
 		return PlacementResult.fail(PlacementResult.Reason.NO_SURFACE, "Aim at the ground or a part.")
 	var basis := Basis(Vector3.UP, yaw)
 	var hit_position: Vector3 = hit["position"]
 	var hit_normal: Vector3 = hit["normal"]
 	if construction != null:
 		var target_id: String = construction.find_part_id(hit.get("collider"))
-		if target_id != "":
+		if target_id == "":
+			_held_target = Vector3.INF
+		else:
 			var snapped: PlacementResult = _connector_snap(definition, basis, hit_position, hit_normal, target_id, construction)
 			if snapped != null:
 				return snapped
@@ -53,11 +62,19 @@ func _connector_snap(definition: PartDefinition, basis: Basis, hit_position: Vec
 	for connector: Dictionary in construction.get_world_connectors(target_id):
 		var normal: Vector3 = connector["normal"]
 		var distance: float = (connector["position"] as Vector3).distance_to(hit_position)
-		if normal.dot(hit_normal) > 0.5 and distance < best_distance:
+		if normal.dot(hit_normal) <= 0.5:
+			continue
+		# The connector held last time wins while the aim stays within the keep radius.
+		if (connector["position"] as Vector3).is_equal_approx(_held_target) and distance < CONNECTOR_KEEP_RADIUS:
+			target = connector
+			break
+		if distance < best_distance:
 			best_distance = distance
 			target = connector
 	if target.is_empty():
+		_held_target = Vector3.INF
 		return null
+	_held_target = target["position"]
 
 	var target_position: Vector3 = target["position"]
 	var target_normal: Vector3 = target["normal"]
