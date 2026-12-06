@@ -80,5 +80,10 @@ None in progress. Waiting for the owner: try the new build, review the co-op and
 - Designs for invite-only co-op (`docs/design/COOP_PROPOSAL.md`) and curated sharing (`docs/design/BLUEPRINT_SHARING.md`); nothing built yet.
 - Editor check, launch check and 94 headless tests (1065 checks) pass on Godot 4.5.1; random play sessions clean.
 
+### 2026-12-06 — BUG-009 and BUG-010 (owner reports from Android)
+- BUG-009: the part preview no longer judders or slips off the crosshair while aiming on phones.
+- BUG-010: menus scroll on phone screens (Restart tutorial was off screen); new Clear island (asks first, undoable) and Challenges → Start over.
+- Editor check, launch check and 100 headless tests (1112 checks) pass on Godot 4.5.1.
+
 ## Next action
 Owner: rebuild with `tools/export.sh` (or press F5 in Godot 4.5.1) and try the new challenges, visitors, themes and sounds on the phone; say if any sound is too loud or quiet. Then answer the questions at the end of `docs/design/COOP_PROPOSAL.md` and `docs/design/BLUEPRINT_SHARING.md`. Suggested next build task after that: blueprint sharing phase A (local export/import, no server).

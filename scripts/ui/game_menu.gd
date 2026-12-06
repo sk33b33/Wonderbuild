@@ -1,7 +1,7 @@
 class_name GameMenu
 extends ModalMenu
 ## Main menu during play: Resume, Challenges, Island themes, Saves, Settings, Controls and help, and the
-## tutorial (replay, show/hide tips, skip). Opens with the Menu button or
+## tutorial (restart, show/hide tips, skip), and Clear island. Opens with the Menu button or
 ## pause_menu (P / Start) when no test is running (during a test those pause).
 
 var _save_menu: SaveMenu
@@ -10,6 +10,9 @@ var _help_menu: ModalMenu
 var _tutorial: TutorialService
 var _challenge_menu: ModalMenu
 var _zones_menu: ModalMenu
+## Asked (after a second press) to remove every part; Main does it, undoably.
+signal clear_island_requested
+
 var _tips_button: Button
 var _skip_button: Button
 
@@ -30,7 +33,10 @@ func setup(game_state: GameState, save_menu: SaveMenu, settings_menu: ModalMenu,
 		_make_button("Saves", "SavesMenuButton", func() -> void: _save_menu.open_from(self)),
 		_make_button("Settings", "SettingsButton", func() -> void: _settings_menu.open_from(self)),
 		_make_button("Controls and help", "HelpButton", func() -> void: _help_menu.open_from(self)),
-		_make_button("Replay tutorial", "ReplayTutorialButton", _replay_tutorial),
+		_make_button("Restart tutorial", "ReplayTutorialButton", _replay_tutorial),
+		_make_confirm_button("Clear island", "Press again to clear (Undo brings it back)", "ClearIslandButton", func() -> void:
+			close()
+			clear_island_requested.emit()),
 	]:
 		_box.add_child(button)
 	_tips_button = _make_button("", "TipsButton", func() -> void: _tutorial.set_hidden(not _tutorial.is_hidden()))

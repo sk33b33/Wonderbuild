@@ -31,6 +31,7 @@ names the test. "Device" items still need a person with the device: see `docs/MA
 - [x] App pause/close autosaves the real build, even mid-test — `test_bug_bash::test_app_pause_during_test_saves_the_real_build`
 
 ## UX / performance
+- [x] Menus fit phone screens; Clear island asks first and undoes; Start over clears progress — `tests/test_resets.gd`
 - [x] Tutorial skippable/replayable — `test_tutorial::test_hide_skip_and_replay`, `test_walkthrough_teaches_place_snap_undo_test_reset`
 - [x] UI scale and accessibility settings — `test_settings` (all), including `test_large_interface_still_fits`
 - [x] No colour-only feedback — status text names the problem (`test_invalid_placement_is_explained_in_text`); current part has a "> " marker; results are sentences

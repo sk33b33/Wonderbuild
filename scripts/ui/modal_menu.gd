@@ -17,6 +17,10 @@ var _box: VBoxContainer
 var _title_label: Label
 ## Menu to go back to when this one closes (set by open_from).
 var _parent_menu: ModalMenu
+var _scroll: ScrollContainer
+var _scroll_width: float = 0.0
+var _tall: bool = false
+var _confirm_buttons: Array[Button] = []
 
 
 func setup_menu(game_state: GameState, title: String, width: float = 620.0, scrolling: bool = false) -> void:
@@ -45,17 +49,56 @@ func setup_menu(game_state: GameState, title: String, width: float = 620.0, scro
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 12)
 	_box.custom_minimum_size.x = width
-	if scrolling:
-		var scroll := ScrollContainer.new()
-		scroll.name = "Scroll"
-		scroll.follow_focus = true
-		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-		scroll.custom_minimum_size = Vector2(width + 24.0, 420.0)
-		outer.add_child(scroll)
-		_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		scroll.add_child(_box)
-	else:
-		outer.add_child(_box)
+	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	# Every menu scrolls when it is taller than the screen (phones, big interface sizes).
+	_scroll = ScrollContainer.new()
+	_scroll.name = "Scroll"
+	_scroll.follow_focus = true
+	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_scroll_width = width + 24.0
+	_tall = scrolling
+	outer.add_child(_scroll)
+	_scroll.add_child(_box)
+	_box.minimum_size_changed.connect(_fit_to_screen)
+	get_viewport().size_changed.connect(_fit_to_screen)
+	_fit_to_screen()
+
+
+## Tall menus (scrolling = true) get up to 420 px even if their content is
+## short; every menu is capped at what fits on the screen under the title.
+func _fit_to_screen() -> void:
+	if _scroll == null or not is_inside_tree():
+		return
+	var screen: float = get_viewport().get_visible_rect().size.y
+	var room: float = maxf(screen - _title_label.get_combined_minimum_size().y - 64.0, 120.0)
+	var wanted: float = _box.get_combined_minimum_size().y
+	if _tall:
+		wanted = maxf(wanted, 420.0)
+	_scroll.custom_minimum_size = Vector2(_scroll_width, minf(wanted, room))
+
+
+## Two presses to do something that changes a lot (it can still be undone or
+## is harmless, but shouldn't happen by accident). The first press asks.
+func _make_confirm_button(text: String, confirm_text: String, button_name: String, on_confirmed: Callable) -> Button:
+	var button := Button.new()
+	button.name = button_name
+	button.text = text
+	button.custom_minimum_size = BUTTON_SIZE
+	button.set_meta(&"wb_text", text)
+	button.pressed.connect(func() -> void:
+		if button.get_meta(&"wb_armed", false):
+			_disarm(button)
+			on_confirmed.call()
+		else:
+			button.set_meta(&"wb_armed", true)
+			button.text = confirm_text)
+	_confirm_buttons.append(button)
+	return button
+
+
+func _disarm(button: Button) -> void:
+	button.set_meta(&"wb_armed", false)
+	button.text = button.get_meta(&"wb_text")
 
 
 func is_open() -> bool:
@@ -67,8 +110,12 @@ func open() -> bool:
 		return false
 	_return_mode = _game_state.mode
 	_game_state.request_mode(GameState.Mode.UI_FOCUS)
+	for button: Button in _confirm_buttons:
+		_disarm(button)
 	_on_opening()
 	visible = true
+	_fit_to_screen()
+	_scroll.scroll_vertical = 0
 	var first: Control = _first_focus()
 	if first != null:
 		first.grab_focus()

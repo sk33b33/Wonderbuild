@@ -239,3 +239,10 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Fixed:** preview updated every drawn frame instead of every physics tick (`BuildController._process`); connector snap held until the aim is 1 m away (`SnapSolver.CONNECTOR_KEEP_RADIUS`); crosshair kept centred, or at its tapped place, when the screen or interface size changes.
 - **Tests:** two `test_bug_009_*` tests in `tests/test_bug_bash.gd`. Editor check exit 0; tests 96 / 1076 checks / 0 failed; launch check exit 0.
 - **Not verified on the device:** needs the owner to try it on the phone.
+
+### BUG-010 fix (2026-12-06, owner report from Android)
+- **Report:** "There's no reset button for the stage or tutorial."
+- **Found:** Replay tutorial already existed, but the game menu was taller than a phone screen, so it (and Skip tutorial) was off the bottom edge. There was no way to clear the whole island or reset challenge progress.
+- **Fixed:** `ModalMenu` puts every menu's content in a scroll area sized to the screen and adds a two-press confirm button helper. Game menu: Restart tutorial and Clear island (one undoable step; stops a running test; player goes back to the start). Challenges menu: Start over (`ProgressService.reset()` clears Done marks and hidden themes, keeps the current challenge; themes refresh).
+- **Tests:** `tests/test_resets.gd` (4 tests). Editor check exit 0; tests 100 / 1112 checks / 0 failed; launch check exit 0.
+- **Not verified on the device:** needs the owner to try it on the phone.

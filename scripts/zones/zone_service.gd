@@ -30,6 +30,7 @@ func setup(zone_catalog: ZoneCatalog, progress: ProgressService, world_root: Nod
 	_root.name = "ZoneDecor"
 	world_root.add_child(_root)
 	progress.challenge_completed.connect(_on_challenge_completed)
+	progress.progress_reset.connect(refresh)
 	refresh()
 
 

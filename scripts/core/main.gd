@@ -84,6 +84,7 @@ func _ready() -> void:
 	challenge_menu.challenge_picked.connect(select_challenge)
 	zones_menu.setup(game_state, zones, challenge_catalog)
 	game_menu.setup(game_state, save_menu, settings_menu, help_menu, tutorial_service, challenge_menu, zones_menu)
+	game_menu.clear_island_requested.connect(clear_island)
 	build_hud.setup(build_controller, game_state, undo_redo, part_catalog, simulation, evaluator, save_menu, game_menu)
 	tutorial_panel.setup(tutorial_service, input_prompts, build_hud, game_state)
 	audio.setup(sound_set, build_controller, undo_redo, simulation, evaluator, $UI)
@@ -135,6 +136,19 @@ func select_challenge(challenge_id: StringName) -> bool:
 func _on_test_started() -> void:
 	if settings.get_value(&"follow_cart"):
 		player.watch(simulation.get_focus_body())
+
+
+## Removes every part as one undoable step and puts the player back at the
+## spawn point (Menu → Clear island). A running test is stopped first.
+func clear_island() -> void:
+	if simulation.is_testing():
+		simulation.stop_test()
+	if construction.part_count() == 0:
+		captions.show_notice("The island is already empty.")
+		return
+	undo_redo.replace_build([], "Clear island")
+	player.respawn()
+	captions.show_notice("Island cleared. Changed your mind? Build, then Undo brings it all back.")
 
 
 func _on_test_finished(result: ChallengeEvaluator.Result, _text: String, _hint: String) -> void:

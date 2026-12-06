@@ -48,7 +48,7 @@ Clear the game's data first (Android: app info → clear storage; Windows: delet
    pressing a pad button, and on the phone says "tap".
 2. Follow it: build, place, place a second part touching the first, undo, test, stop the test. Each step moves on.
    The closing message goes away when you carry on.
-3. Restart the game: the tutorial doesn't come back. Menu → Replay tutorial brings it back. Hide tips, Show tips, Skip
+3. Restart the game: the tutorial doesn't come back. Menu → Restart tutorial brings it back. Hide tips, Show tips, Skip
    (on screen, and from the Menu with a controller only).
 4. Menu → Settings: step Interface size up to 150%. Build mode still fits: nothing off screen, columns scroll, the
    status line readable. Turn on High contrast: every panel and button changes. Back to 100%.

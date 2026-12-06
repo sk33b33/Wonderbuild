@@ -25,6 +25,13 @@ func setup(game_state: GameState, catalog: ChallengeCatalog, progress: ProgressS
 	_list = VBoxContainer.new()
 	_list.add_theme_constant_override("separation", 14)
 	_box.add_child(_list)
+	var reset := _make_confirm_button("Start over: clear all Done marks", "Press again: clear Done marks and added themes",
+		"ResetProgressButton", func() -> void:
+			_progress.reset()
+			_on_opening())
+	reset.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_box.add_child(reset)
+	_box.add_child(_make_label("Starting over keeps your build and settings. Themes come back as you finish challenges again."))
 
 
 func _on_opening() -> void:

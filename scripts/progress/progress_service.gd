@@ -8,6 +8,8 @@ extends Node
 ## A damaged or newer file is ignored (fresh progress), never a crash.
 
 signal challenge_completed(challenge_id: StringName, first_time: bool)
+## Everything was forgotten (Challenges → Start over).
+signal progress_reset
 
 const VERSION: int = 1
 
@@ -57,12 +59,13 @@ func set_zone_hidden(zone_id: StringName, hidden: bool) -> void:
 	save()
 
 
-## Forgets everything (tests; a menu option may come later).
+## Forgets finished challenges and hidden themes (Challenges → Start over).
+## Keeps the challenge being played. Builds and settings are not touched.
 func reset() -> void:
 	_completed.clear()
 	_hidden_zones.clear()
-	current_challenge = &""
 	save()
+	progress_reset.emit()
 
 
 func load_progress() -> PackedStringArray:
