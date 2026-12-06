@@ -34,7 +34,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-018 | P1 | DONE | WB-011 | Accessibility and settings | UI scale, remapping, camera/audio options and reduced motion |
 | WB-019 | P1 | DONE | WB-014, WB-016, WB-017 | Vertical-slice QA and bug bash | All critical paths repeatable; issues logged and prioritized |
 | WB-020 | P1 | DONE | WB-019 | Performance profiling and budget | Profile representative scene; part/physics budget documented |
-| WB-021 | P1 | TODO | WB-019, WB-020 | Package playable vertical slice | Clean launch instructions, known issues, build artifact process |
+| WB-021 | P1 | DONE | WB-019, WB-020 | Package playable vertical slice | Clean launch instructions, known issues, build artifact process |
 | WB-022 | P2 | TODO | WB-021 | Add NPC visitor reactions | Lightweight capped visitor behavior and feedback |
 | WB-023 | P2 | TODO | WB-022 | Add themed zone progression | Optional unlocks; Creative remains unrestricted |
 | WB-024 | P2 | TODO | WB-021 | Explore invite-only co-op design | Separate proposal, abuse controls, replication architecture; no implementation yet |
@@ -148,5 +148,19 @@ For each task append:
 - **Acceptance:** critical paths are repeatable by automated tests and a long random session; issues are logged and prioritized (WB-019). A representative scene is profiled and the part and physics budget is documented (WB-020), for CPU and draw-call counts.
 - **Limitations / follow-up:** no GPU time, thermals or battery numbers: those need a phone (steps in `docs/PERFORMANCE.md`). Phone CPU speed is estimated at 2–3× slower than the test machine, not measured. The worst case (200 loose falling parts) may be near the budget on a phone; mitigations are listed in order. Open P2 bugs in `docs/BUG_LOG.md`.
 
+### 2026-12-06 — M3 part 3: WB-021 package the playable vertical slice (Godot 4.5.1)
+- **Export presets** (`export_presets.cfg`, no secrets in it): Android (APK, arm64-v8a, no Gradle build, immersive, package `com.wonderbuild.slice` 0.1.0 / code 1), Windows Desktop (x86_64, data embedded, no rcedit needed), Linux (x86_64, used for the smoke test). `tests/*` left out of exports.
+- **Build process:** `tools/export.sh [debug|release]` checks the Godot version, runs the editor check and the tests, exports all three presets into `build/` (git-ignored) and smoke-tests the Linux build. Android signing only through Godot's keystore environment variables; release refuses to run without a release keystore.
+- **Project:** `application/config/version` 0.1.0 and an app icon (`icon.svg`, drawn for the project).
+- **Docs:** `docs/BUILDING.md` (setup, templates, Android SDK, keystores, export, install, where files are kept, what was verified), `CHANGELOG.md`, `docs/KNOWN_ISSUES.md`, `docs/THIRD_PARTY.md` (Godot MIT; no other assets or plugins), README section. The Godot MIT notice is shown in-game in Controls and help (tested).
+- **Commands run and results (Godot 4.5.1, Linux):**
+  - Official 4.5.1 export templates downloaded; SHA-512 matches the release's `SHA512-SUMS.txt`.
+  - Android SDK command-line tools with platform-tools, build-tools 35.0.1 and platform 35 installed in a scratch folder; debug keystore made with `keytool` (scratch, not in the repo).
+  - `GODOT=... ./tools/export.sh debug`: exit 0. Tests 67 / 603 checks / 0 failed; Windows `WonderBuild.exe` (PE32+ x86-64, 94.8 MB), Android `WonderBuild.apk` (27.8 MB), Linux build; Linux smoke test exit 0 with no errors.
+  - `apksigner verify build/android/WonderBuild.apk`: exit 0. `aapt2 dump badging`: package `com.wonderbuild.slice`, version 0.1.0 (1), target SDK 35, arm64-v8a, label WonderBuild.
+  - Editor check, tests and launch check as above: all exit 0, no errors or warnings.
+- **Acceptance:** clean launch instructions (`docs/BUILDING.md`), known issues (`docs/KNOWN_ISSUES.md`) and a build artifact process (`tools/export.sh`) exist and were run end to end.
+- **Limitations / follow-up:** the Windows .exe and the APK were built but not run: there is no Windows machine or phone here. The APK is debug-signed and arm64 only; the .exe isn't code-signed. Before a public release: device checks, a release keystore, your own package name, and a store listing with privacy details (no data leaves the device today).
+
 ## Current focus
-M3 Vertical slice polish: WB-021 (package the playable vertical slice) is next.
+M3 is done: the vertical slice is packaged. Next is the owner's device pass (`docs/MANUAL_QA.md`, `docs/PERFORMANCE.md` → Device checks) and fixing what it finds. M4 tasks (WB-022+) wait until the slice passes on real devices, per CLAUDE.md.

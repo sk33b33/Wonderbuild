@@ -198,6 +198,8 @@ func test_settings_menu_with_controller_and_rebinding() -> void:
 	runner.check(InputRemap.describe_action(&"jump", InputRemap.Kind.KEYBOARD) == "K", "binding didn't survive a restart")
 	again.help_menu.open()
 	runner.check((again.help_menu.find_child("ControlsList", true, false) as Label).text.contains("Jump: K"), "help doesn't show the new binding")
+	runner.check((again.help_menu.find_child("LicenceText", true, false) as Label).text.contains("Permission is hereby granted"),
+		"Godot's MIT licence notice is missing from the help screen")
 	again.help_menu.close()
 	again.free()
 	runner.root.content_scale_factor = 1.0

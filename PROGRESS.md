@@ -1,10 +1,10 @@
 # Progress Log
 
 ## Current milestone
-M3 — Vertical slice polish (M0, M1, M2 done)
+Vertical slice 0.1.0 packaged (M0–M3 done); device pass next
 
 ## Current task
-WB-021 — Package the playable vertical slice (next)
+Device pass on Android, Windows and a controller (owner), then fixes; M4 waits for that
 
 ## Completed
 - Initial design/production kit generated.
@@ -15,9 +15,10 @@ WB-021 — Package the playable vertical slice (next)
 - WB-012 to WB-016 (M2 done): Build/Test/Pause states, exact reset after tests, test cart and "Bridge the gap" challenge, versioned blueprint saves, 3 slots plus autosave. 44 headless tests pass.
 - WB-017, WB-018 (M3 part 1): first-build tutorial (skip, hide, replay; worded for touch, keyboard or controller), game menu and controls help, settings (interface size, high contrast, reduced motion, camera, volumes) and control remapping. 54 headless tests pass.
 - WB-019, WB-020 (M3 part 2): bug bash with edge-case tests and random play sessions (1 serious bug fixed: Build during a test), bug log, CPU and draw-call profile with budget, shadows tuned for mobile. 67 headless tests pass.
+- WB-021 (M3 done): export presets, `tools/export.sh`, Windows .exe and Android APK built and checked, build docs, changelog, known issues, licence notes.
 
 ## Blockers
-- None blocking. On-device checks (Android phone, real touch, controller, Windows, Mobile-renderer look) cannot run in the Linux dev container and need the owner's devices with Godot 4.5.1.
+- The next step needs the owner: install the APK on a phone and run the .exe on Windows (no devices in the dev container). On-device checks (Android phone, real touch, controller, Windows, Mobile-renderer look) cannot run in the Linux dev container and need the owner's devices with Godot 4.5.1.
 
 ## Log
 ### 2026-12-05 — Kit created
@@ -61,5 +62,11 @@ WB-021 — Package the playable vertical slice (next)
 - Profile in `docs/PERFORMANCE.md`: physics well within budget on the test machine; draw calls halved by using 2 shadow splits (200 parts: 891 → 422). Phone checks still needed.
 - Editor check, launch check and 67 headless tests (602 checks) pass on Godot 4.5.1.
 
+### 2026-12-06 — M3 done: WB-021 vertical slice 0.1.0 packaged
+- `tools/export.sh` checks the project, runs the tests and builds Windows, Android and Linux into `build/`; Linux build smoke-tested.
+- Built with the official Godot 4.5.1 templates (checksum checked): `WonderBuild.exe` (94.8 MB) and `WonderBuild.apk` (27.8 MB, arm64, debug-signed, signature verified).
+- `docs/BUILDING.md`, `CHANGELOG.md`, `docs/KNOWN_ISSUES.md`, `docs/THIRD_PARTY.md`; Godot licence notice in the game.
+- Not yet run on Windows or a phone.
+
 ## Next action
-WB-021: package the vertical slice (export presets, build instructions, known issues, changelog).
+Owner device pass: install `build/android/WonderBuild.apk` on a mid-range phone and run `build/windows/WonderBuild.exe`, following `docs/MANUAL_QA.md` and `docs/PERFORMANCE.md` → Device checks. Report results; fix what they find before starting M4 (WB-022).

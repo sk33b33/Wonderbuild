@@ -26,6 +26,11 @@ func setup(game_state: GameState, prompts: InputPrompts) -> void:
 	_box.add_child(_list)
 	for tip: String in TIPS:
 		_box.add_child(_make_label("• " + tip))
+	_box.add_child(_make_label("Licences", 24))
+	_box.add_child(_make_label("WonderBuild %s is made with the Godot Engine." % ProjectSettings.get_setting("application/config/version", "")))
+	var licence := _make_label(Engine.get_license_text(), 14)
+	licence.name = "LicenceText"
+	_box.add_child(licence)
 
 
 func _on_opening() -> void:

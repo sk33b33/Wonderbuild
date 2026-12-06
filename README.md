@@ -14,6 +14,12 @@ This kit is a task-driven development scaffold for building **WonderBuild**, an 
 - Prompt templates and QA checklists
 - Proposed Godot project folder structure and starter scripts outline
 
+## Current state: playable vertical slice 0.1.0
+The kit has been built out into a working Godot 4.5.1 project (milestones M0–M3 in `TASKS.md`).
+- Play it: open the folder in Godot 4.5.1 and press F5, or build it with `tools/export.sh` (`docs/BUILDING.md`).
+- What's in it: `CHANGELOG.md`. What isn't right yet: `docs/KNOWN_ISSUES.md`.
+- Controls: `docs/CONTROLS.md`. Checks for real devices: `docs/MANUAL_QA.md`.
+
 ## Recommended engine
 Godot 4.5.1 stable, GDScript 2.0, Mobile renderer. Android (touch) and Windows PC; touch, keyboard/mouse and controller.
 
@@ -27,4 +33,4 @@ Godot 4.5.1 stable, GDScript 2.0, Mobile renderer. Android (touch) and Windows P
 ## Scope discipline
 The first playable slice is intentionally small: one test island, player movement, 8 build parts, snapping, selection/edit tools, undo/redo, physics test mode with a cart, reset, and local blueprint save/load. Multiplayer, procedural world generation, public sharing, complex fluid simulation, and user scripting are later-phase ideas.
 
-This is a planning and implementation kit, not a finished game or prebuilt Godot project. It contains starter GDScript templates that Claude can adapt and implement.
+This started as a planning and implementation kit; the vertical slice above is now implemented on top of it.

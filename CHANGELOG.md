@@ -1,0 +1,19 @@
+# Changelog
+
+## 0.1.0 — vertical slice (2026-12-06)
+First playable slice, built with Godot 4.5.1 for Android and Windows.
+
+- **Explore:** third-person character on a test island with a gap between two banks; touch joystick and look
+  drag, keyboard and mouse, or controller.
+- **Build:** 8 parts (block, beam, long beam, panel, ramp, pillar, wheel, cart chassis); preview that says why a
+  part doesn't fit; grid, surface and connector snapping; place, select, move, rotate, copy, delete; automatic
+  connections; undo and redo.
+- **Test:** run physics on a copy of your build. A test cart drives toward the flag in the "Bridge the gap"
+  challenge, with friendly results and hints. Pause and slow motion. Stopping always gives your build back exactly.
+- **Saves:** 3 slots plus autosave, safe writes with a backup, damaged files handled, loading can be undone.
+- **Help:** 7-step first-build tutorial (skip, hide, replay), controls and help screen, game menu.
+- **Settings:** interface size 80–150%, high contrast, reduced motion, camera options, volumes, and rebinding for
+  keyboard/mouse and controller.
+- **Quality:** 67 automated tests, random play sessions, a bug log and a performance budget.
+
+Known issues: `docs/KNOWN_ISSUES.md`.
