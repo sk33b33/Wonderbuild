@@ -228,6 +228,8 @@ func _physics_process(_delta: float) -> void:
 # --- Internals ------------------------------------------------------------------
 
 func _toggle_build_mode() -> void:
+	if _game_state.is_testing() or _game_state.mode == GameState.Mode.UI_FOCUS:
+		return  # only stopping the test leaves a test (BUG-001); menus close first (BUG-002)
 	if _game_state.is_building():
 		_game_state.request_mode(GameState.Mode.EXPLORE)
 	else:

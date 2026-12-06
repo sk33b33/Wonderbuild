@@ -4,7 +4,7 @@
 M3 — Vertical slice polish (M0, M1, M2 done)
 
 ## Current task
-WB-019 — Vertical-slice QA and bug bash (next), then WB-020 and WB-021
+WB-021 — Package the playable vertical slice (next)
 
 ## Completed
 - Initial design/production kit generated.
@@ -14,6 +14,7 @@ WB-019 — Vertical-slice QA and bug bash (next), then WB-020 and WB-021
 - WB-005 to WB-011 (M1 done): 8-part catalog, build mode with preview, grid/surface/connector snapping, place/select/move/rotate/copy/delete, connection graph, undo/redo, touch-friendly build HUD. 32 headless tests pass.
 - WB-012 to WB-016 (M2 done): Build/Test/Pause states, exact reset after tests, test cart and "Bridge the gap" challenge, versioned blueprint saves, 3 slots plus autosave. 44 headless tests pass.
 - WB-017, WB-018 (M3 part 1): first-build tutorial (skip, hide, replay; worded for touch, keyboard or controller), game menu and controls help, settings (interface size, high contrast, reduced motion, camera, volumes) and control remapping. 54 headless tests pass.
+- WB-019, WB-020 (M3 part 2): bug bash with edge-case tests and random play sessions (1 serious bug fixed: Build during a test), bug log, CPU and draw-call profile with budget, shadows tuned for mobile. 67 headless tests pass.
 
 ## Blockers
 - None blocking. On-device checks (Android phone, real touch, controller, Windows, Mobile-renderer look) cannot run in the Linux dev container and need the owner's devices with Godot 4.5.1.
@@ -54,5 +55,11 @@ WB-019 — Vertical-slice QA and bug bash (next), then WB-020 and WB-021
 - Screenshots at 130% and 150% showed the build palette running off screen; the HUD now lays itself out from the screen size and a test covers it.
 - Editor check, launch check and 54 headless tests (562 checks) pass on Godot 4.5.1. Not yet tried on a phone, controller or Windows. Evidence in `TASKS.md`.
 
+### 2026-12-06 — M3 part 2: WB-019 and WB-020 done
+- QA checklist traced test by test; 12 edge-case tests; random play sessions (16,000 actions clean after fixes).
+- Fixed BUG-001 (P0): pressing Build during a test left the test running in build mode with your parts hidden. Fixed BUG-002 (P1): buttons acted behind open menus. Log in `docs/BUG_LOG.md`.
+- Profile in `docs/PERFORMANCE.md`: physics well within budget on the test machine; draw calls halved by using 2 shadow splits (200 parts: 891 → 422). Phone checks still needed.
+- Editor check, launch check and 67 headless tests (602 checks) pass on Godot 4.5.1.
+
 ## Next action
-Begin WB-019 (vertical-slice QA and bug bash), then WB-020 (profiling and budget) and WB-021 (package the slice).
+WB-021: package the vertical slice (export presets, build instructions, known issues, changelog).

@@ -113,6 +113,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed(&"ui_cancel") or event.is_action_pressed(&"pause_menu"):
 		close()
 		get_viewport().set_input_as_handled()
+	elif event is InputEventKey or event is InputEventJoypadButton or event is InputEventMouseButton:
+		# Nothing behind an open menu reacts to buttons (BUG-002).
+		get_viewport().set_input_as_handled()
 
 
 ## Called just before the menu shows; refresh content here.

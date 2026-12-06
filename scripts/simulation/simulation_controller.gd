@@ -32,6 +32,7 @@ var _bodies: Array[RigidBody3D] = []
 var _hidden_parts: Array[Node3D] = []
 var _cart: TestCart
 var _part_material: PhysicsMaterial
+var _stopping: bool = false
 
 
 func setup(game_state: GameState, construction: ConstructionService, evaluator: ChallengeEvaluator,
@@ -43,6 +44,7 @@ func setup(game_state: GameState, construction: ConstructionService, evaluator: 
 	_cart_scene = cart_scene
 	_part_material = PhysicsMaterial.new()
 	_part_material.friction = PART_FRICTION
+	game_state.mode_changed.connect(_on_mode_changed)
 
 
 func is_testing() -> bool:
@@ -80,6 +82,14 @@ func start_test() -> bool:
 func stop_test() -> void:
 	if not is_testing():
 		return
+	_stopping = true
+	_end_test()
+	_game_state.request_mode(_return_mode)
+	_stopping = false
+	test_stopped.emit()
+
+
+func _end_test() -> void:
 	set_slow_motion(false)
 	_evaluator.end()
 	_teardown_physics()
@@ -87,8 +97,6 @@ func stop_test() -> void:
 	if fixes > 0:
 		push_warning("Reset had to repair %d part(s) to match the pre-test snapshot." % fixes)
 	_sim_root.process_mode = Node.PROCESS_MODE_INHERIT
-	_game_state.request_mode(_return_mode)
-	test_stopped.emit()
 
 
 ## Pausing takes the test bodies out of the physics space (they keep their
@@ -102,8 +110,18 @@ func set_paused(paused: bool) -> void:
 	paused_changed.emit(paused)
 
 
+## Safety net (BUG-001): if anything leaves test mode without stop_test(),
+## still remove the test copies and give the build back.
+func _on_mode_changed(previous: GameState.Mode, current: GameState.Mode) -> void:
+	var was_testing: bool = previous == GameState.Mode.SIMULATE or previous == GameState.Mode.PAUSED
+	if was_testing and not _game_state.is_testing() and not _stopping:
+		push_warning("Left a test without stopping it; resetting the build.")
+		_end_test()
+		test_stopped.emit()
+
+
 func set_slow_motion(enabled: bool) -> void:
-	if enabled == slow_motion:
+	if enabled == slow_motion or (enabled and not is_testing()):
 		return
 	slow_motion = enabled
 	Engine.time_scale = SLOW_MOTION_SCALE if enabled else 1.0

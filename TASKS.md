@@ -32,8 +32,8 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-016 | P1 | DONE | WB-015 | Implement local save slots and autosave | Save to user://; recover from missing/corrupt slot gracefully |
 | WB-017 | P1 | DONE | WB-011 | Implement first-time tutorial and help hints | Tutorial can skip/replay; teaches place, snap, undo, test, reset |
 | WB-018 | P1 | DONE | WB-011 | Accessibility and settings | UI scale, remapping, camera/audio options and reduced motion |
-| WB-019 | P1 | TODO | WB-014, WB-016, WB-017 | Vertical-slice QA and bug bash | All critical paths repeatable; issues logged and prioritized |
-| WB-020 | P1 | TODO | WB-019 | Performance profiling and budget | Profile representative scene; part/physics budget documented |
+| WB-019 | P1 | DONE | WB-014, WB-016, WB-017 | Vertical-slice QA and bug bash | All critical paths repeatable; issues logged and prioritized |
+| WB-020 | P1 | DONE | WB-019 | Performance profiling and budget | Profile representative scene; part/physics budget documented |
 | WB-021 | P1 | TODO | WB-019, WB-020 | Package playable vertical slice | Clean launch instructions, known issues, build artifact process |
 | WB-022 | P2 | TODO | WB-021 | Add NPC visitor reactions | Lightweight capped visitor behavior and feedback |
 | WB-023 | P2 | TODO | WB-022 | Add themed zone progression | Optional unlocks; Creative remains unrestricted |
@@ -132,5 +132,21 @@ For each task append:
 - **Acceptance:** tutorial can be skipped, hidden and replayed, and teaches place, snap, undo, test and reset; UI scale, remapping, camera and audio options and reduced motion all work and persist. Covered by automated tests. Not verified on devices: see `docs/MANUAL_QA.md`.
 - **Limitations / follow-up:** there are no sounds yet, so volume sliders have nothing to play and captions/subtitles (spec) come with the first sounds. Reduced motion has little to reduce today (no camera shake or effects yet). The Esc key is kept for cancelling a rebind, so it can only come back to Cancel / back through Reset. On a 16:9 screen at 150% the build columns scroll and the tutorial box sits over part of the view (Hide tips moves it out of the way). Touch controls have no layout options yet beyond interface size. Rebinding is keyboard/mouse and controller only (touch has fixed on-screen buttons).
 
+### 2026-12-06 — M3 part 2: WB-019 QA and bug bash, WB-020 profiling and budget (Godot 4.5.1)
+- **WB-019 method:** every `docs/QA_CHECKLIST.md` item now names the automated test that covers it; `tests/test_bug_bash.gd` (12 off-the-happy-path cases); `tests/test_soak.gd` seeded random play session (400 steps in the suite) and `tests/soak.gd` for longer runs, checking after every step that the game is consistent (no test bodies or hidden parts outside a test, at most one menu and matching mode, player controls match the mode, selection valid, normal time scale, part budget kept).
+- **Bugs found and fixed (details in `docs/BUG_LOG.md`):** BUG-001 (P0) the Build key during a test switched to build mode without stopping the test, leaving test copies running and the real parts hidden: the build key is now ignored during a test and `SimulationController` resets the build if test mode is ever left another way. BUG-002 (P1) the Build key and other buttons still acted behind an open menu: fixed in `BuildController` and `ModalMenu`. BUG-003 (P2) slow motion could be set outside a test from code. BUG-004/005 from M3 part 1 (layout at large interface sizes, key names) recorded. Three P2 items left open with reasons (BUG-006 to BUG-008).
+- **Soak result:** 8 seeds × 2000 random steps (16,000 actions) with `tests/soak.gd`: 0 failures, no errors or warnings.
+- **WB-020:** `tests/profile.gd` measures physics frame time (median / 95th percentile) in build mode and in tests, plus start test, reset, save and load, for 0–200 connected parts, 50–200 loose falling parts and the bridge; with a display it also records draw calls. Results and budget in `docs/PERFORMANCE.md`. Physics medians 0.5–3.7 ms everywhere (budget 16.7 ms); starting a test with 200 parts 37–49 ms; loading 200 parts 89–120 ms.
+- **Optimization made from the profile:** the sun's default 4-split shadows drew each part about 4.4 times; 2 splits with a 45 m distance halves draw calls (200 parts: 891 → 422) with no visible change in screenshots.
+- **Tests added:** `test_bug_bash.gd` (12 tests), `test_soak.gd`; long-run `tests/soak.gd` and `tests/profile.gd` (not part of the suite, documented commands).
+- **Commands run and results (Godot 4.5.1, Linux headless):**
+  - `godot --headless --path . --editor --quit`: exit 0, no errors or warnings.
+  - `godot --headless --path . -s res://tests/run_tests.gd`: exit 0, 67 tests, 602 checks, 0 failed. The only warnings come from tests that feed deliberately bad data or leave a test the wrong way on purpose.
+  - `godot --headless --path . --quit-after 120`: exit 0, no errors or warnings.
+  - `godot --headless --path . -s res://tests/soak.gd -- 8 2000`: exit 0, 0 failed seeds.
+  - `godot --headless --path . -s res://tests/profile.gd` (twice) and the same under Xvfb with the Compatibility renderer for draw calls.
+- **Acceptance:** critical paths are repeatable by automated tests and a long random session; issues are logged and prioritized (WB-019). A representative scene is profiled and the part and physics budget is documented (WB-020), for CPU and draw-call counts.
+- **Limitations / follow-up:** no GPU time, thermals or battery numbers: those need a phone (steps in `docs/PERFORMANCE.md`). Phone CPU speed is estimated at 2–3× slower than the test machine, not measured. The worst case (200 loose falling parts) may be near the budget on a phone; mitigations are listed in order. Open P2 bugs in `docs/BUG_LOG.md`.
+
 ## Current focus
-M3 Vertical slice polish: WB-019 (vertical-slice QA and bug bash) is next, then WB-020 (performance profiling and budget) and WB-021 (package the vertical slice).
+M3 Vertical slice polish: WB-021 (package the playable vertical slice) is next.

@@ -1,32 +1,42 @@
 # Vertical Slice QA Checklist
 
+Ticked = covered by an automated test that passes on Godot 4.5.1 headless (WB-019, 2026-12-06). Every line
+names the test. "Device" items still need a person with the device: see `docs/MANUAL_QA.md`.
+
 ## Build mode
-- [ ] Palette selection and preview
-- [ ] Placement valid/invalid feedback includes symbol/text
-- [ ] Grid/surface snap and rotation
-- [ ] Select/move/duplicate/delete
-- [ ] Connector compatibility
-- [ ] Undo/redo for edits
-- [ ] Controller navigation and actions
+- [x] Palette selection and preview — `test_build_mode::test_enter_and_leave_build_mode`, `test_place_rotate_undo_redo_with_buttons`
+- [x] Placement valid/invalid feedback includes symbol/text — `test_build_mode::test_invalid_placement_is_explained_in_text`, `test_construction::test_validation_reasons`
+- [x] Grid/surface snap and rotation — `test_construction::test_surface_snap_rests_on_ground_and_snaps_to_grid`, `test_rotation_changes_footprint`
+- [x] Select/move/duplicate/delete — `test_build_mode::test_select_move_copy_delete_with_controller_actions`, `test_construction::test_place_move_remove_without_lost_references`
+- [x] Connector compatibility — `test_construction::test_connector_snap_and_structural_links`, `test_wheels_fit_wheel_mounts_only`
+- [x] Undo/redo for edits — `test_undo_redo` (both tests)
+- [x] Controller navigation and actions — `test_build_mode::test_real_input_events_toggle_build_mode`, `test_input_map::test_ui_navigation_works_with_controller`, `test_persistence::test_save_menu_with_controller_focus`, `test_settings::test_settings_menu_with_controller_and_rebinding`
+- [ ] Device: real controller, real touch, Windows — `docs/MANUAL_QA.md`
 
 ## Simulation
-- [ ] Enter test captures state
-- [ ] Build tools locked
-- [ ] Pause and resume
-- [ ] Cart objective succeeds/fails gracefully
-- [ ] Reset restores exact construction
-- [ ] Repeated test runs do not leak actors/constraints
+- [x] Enter test captures state — `test_simulation::test_test_mode_locks_building_and_reset_is_exact`
+- [x] Build tools locked — same, plus `test_bug_bash::test_build_actions_do_nothing_during_a_test`
+- [x] Pause and resume — `test_simulation::test_pause_freezes_and_resume_continues`
+- [x] Cart objective succeeds/fails gracefully — `test_simulation::test_bridge_challenge_success_and_failure_with_hints`
+- [x] Reset restores exact construction — `test_simulation`, `test_bug_bash` (mid-move, after load + undo, full 200-part build, leaving test mode any other way)
+- [x] Repeated test runs do not leak actors/constraints — `test_simulation::test_repeated_runs_do_not_leak`, `test_soak`
+- [ ] Device: physics feel and frame rate on a mid-range phone — `docs/PERFORMANCE.md`
 
 ## Persistence
-- [ ] Save/load round trip
-- [ ] Missing part definition handled
-- [ ] Corrupt file handled
-- [ ] Schema version migration strategy documented
-- [ ] Last good save preserved
+- [x] Save/load round trip — `test_persistence::test_blueprint_round_trip`
+- [x] Missing part definition handled — `test_construction::test_missing_part_id_restores_as_placeholder`, `test_persistence::test_bad_data_is_rejected_or_skipped`
+- [x] Corrupt file handled — `test_persistence::test_save_slots_and_safe_writes`, `test_bug_bash::test_damaged_autosave_on_start_is_survivable`
+- [x] Schema version migration strategy documented — `SYSTEM_SPECS/SAVE_LOAD.md`, `BlueprintSerializer.migrate()`; newer versions refused in `test_bad_data_is_rejected_or_skipped`
+- [x] Last good save preserved — `test_persistence::test_save_slots_and_safe_writes` (`.tmp` + `.bak`)
+- [x] App pause/close autosaves the real build, even mid-test — `test_bug_bash::test_app_pause_during_test_saves_the_real_build`
 
 ## UX / performance
-- [ ] Tutorial skippable/replayable
-- [ ] UI scale and accessibility settings
-- [ ] No colour-only feedback
-- [ ] Reduced motion/camera shake
-- [ ] Profile representative build and physics load
+- [x] Tutorial skippable/replayable — `test_tutorial::test_hide_skip_and_replay`, `test_walkthrough_teaches_place_snap_undo_test_reset`
+- [x] UI scale and accessibility settings — `test_settings` (all), including `test_large_interface_still_fits`
+- [x] No colour-only feedback — status text names the problem (`test_invalid_placement_is_explained_in_text`); current part has a "> " marker; results are sentences
+- [x] Reduced motion/camera shake — `test_settings::test_settings_reach_the_game` (no camera shake exists yet)
+- [x] Profile representative build and physics load — `tests/profile.gd`, results in `docs/PERFORMANCE.md` (CPU only; GPU needs a device)
+
+## Robustness
+- [x] Random play sessions stay consistent — `test_soak` (400 steps in the suite), `tests/soak.gd` for longer runs
+- [x] Bugs found are logged with priority — `docs/BUG_LOG.md`
