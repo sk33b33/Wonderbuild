@@ -39,6 +39,9 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-023 | P2 | TODO | WB-022 | Add themed zone progression | Optional unlocks; Creative remains unrestricted |
 | WB-024 | P2 | TODO | WB-021 | Explore invite-only co-op design | Separate proposal, abuse controls, replication architecture; no implementation yet |
 | WB-025 | P2 | TODO | WB-021 | Curated blueprint sharing design | Privacy, moderation, reporting and content controls specified |
+| WB-026 | P1 | DONE | WB-021 | Sound effects and captions | Original sounds for build, undo, test, results and UI; volumes per bus; captions show every meaningful sound as text |
+| WB-027 | P1 | TODO | WB-014 | More challenges and a challenge picker | 2+ new challenges with several solutions each; pick any challenge any time; progress kept |
+| WB-028 | P2 | TODO | WB-019 | Fix open bug-bash items BUG-006 to BUG-008 | Each fixed with a regression test or closed with a reason |
 
 ## Task completion format
 For each task append:
@@ -164,3 +167,13 @@ For each task append:
 
 ## Current focus
 M3 is done: the vertical slice is packaged. Next is the owner's device pass (`docs/MANUAL_QA.md`, `docs/PERFORMANCE.md` → Device checks) and fixing what it finds. M4 tasks (WB-022+) wait until the slice passes on real devices, per CLAUDE.md.
+
+### WB-026 completion log (2026-12-06)
+- **Scope:** the sound pass recommended after M3: original sounds, an audio service, captions. Asked for by the owner after their device check ("it seems fine").
+- **Sounds:** 14 short sounds made by `tools/make_sounds.py` (sine and noise synthesis, fixed seed, no third-party material): button click, place, snap, remove, can't place, undo, redo, test start, reset, success chime, gentle try-again tones (no buzzer), unlock, visitor cheer, and a 1 s cart purr that loops. Imported as WAV; `cart_loop.wav.import` sets forward looping.
+- **Data:** `SoundCue` (id, sound, bus, volume, pitch variation, caption) and `SoundSet` resources; `resources/audio/sound_set.tres` lists all cues.
+- **AudioService** (`scripts/audio/audio_service.gd`, child of Main): listens to `BuildController.acted` (new signal: placed, snapped, moved, deleted, blocked), undo/redo, test start/stop/pause and the challenge result, and clicks for every button under the UI layer. Pool of 6 players so sounds never cut each other off. The cart purr follows the speed of the cart (or a player-built vehicle) and pauses with the test. Uses the existing Effects / Interface buses, so the volume sliders now do something.
+- **Captions:** Settings → Sound → "Captions: show sounds as text" (off by default). `CaptionsPanel` shows up to 3 lines like "[parts joined: snap]" at the bottom of the free screen area for 2.5 s. Clicks are not captioned.
+- **Tests:** `tests/test_audio.gd` (5 tests): every cue loads, has a caption and a real bus, the purr loops; build, undo/redo, test and result events play the right cue; purr plays, pauses and stops with the test; captions off by default, shown when on, capped and fading.
+- **Commands:** editor check exit 0, no errors; tests exit 0 (72 tests, 681 checks, 0 failed); launch check exit 0, no errors. The test runner now waits 0.25 s before quitting so the audio server can let go of the last sounds (otherwise Godot reported one sound still in use at exit).
+- **Limitations:** no music yet (the Music bus and slider exist). Sounds were checked by their waveforms and in tests, not by ear on a phone speaker: the owner should listen and say if anything is too loud or too quiet. The container has no audio device, so playback itself was not heard here.

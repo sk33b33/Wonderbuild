@@ -28,6 +28,7 @@ const SPEC: Dictionary = {
 	&"volume_music": [0.8, 0.0, 1.0],
 	&"volume_effects": [1.0, 0.0, 1.0],
 	&"volume_interface": [1.0, 0.0, 1.0],
+	&"captions": [false],
 	&"tutorial_done": [false],
 }
 

@@ -81,6 +81,7 @@ func _build_ui() -> void:
 	_add_slider(&"volume_music", "Music", 0.05)
 	_add_slider(&"volume_effects", "Effects", 0.05)
 	_add_slider(&"volume_interface", "Interface sounds", 0.05)
+	_add_toggle(&"captions", "Captions: show sounds as text")
 
 	_box.add_child(_make_label("Controls", 24))
 	_box.add_child(_make_label("Pick a binding, then press the new key or button. Menus always use the arrow keys / D-pad, Enter / A and Esc / B."))

@@ -8,6 +8,9 @@ signal status_changed(text: String, can_place: bool)
 ## Tool, part, rotation step, grid or selection changed.
 signal state_changed
 signal aim_changed(screen_position: Vector2)
+## Something the player did that deserves feedback (sound, visitors):
+## placed, snapped (placed and joined to another part), moved, deleted, blocked.
+signal acted(kind: StringName, instance_id: String)
 
 enum Tool { PLACE, SELECT }
 enum AimSource { MOUSE, CENTER, TOUCH }
@@ -187,6 +190,7 @@ func delete_selected() -> void:
 	_set_selected("")
 	_undo_redo.remove(id)
 	_set_status("Deleted. Undo brings it back.", true)
+	acted.emit(&"deleted", id)
 
 
 # --- Input --------------------------------------------------------------------
@@ -268,12 +272,19 @@ func _confirm() -> void:
 			_end_move(false)
 			_undo_redo.move(id, _move_from, to)
 			_set_status("Moved.", true)
+			acted.emit(&"moved", id)
+		else:
+			acted.emit(&"blocked", "")
 		return
 	if tool == Tool.PLACE:
 		_refresh_preview()
 		if _preview != null and _preview.is_valid():
-			_undo_redo.place(current_definition.part_id, _preview.transform, "Place %s" % current_definition.display_name)
+			var id: String = _undo_redo.place(current_definition.part_id, _preview.transform, "Place %s" % current_definition.display_name)
 			_refresh_preview()
+			if id != "":
+				acted.emit(&"snapped" if not _construction.graph.links_of(id).is_empty() else &"placed", id)
+		else:
+			acted.emit(&"blocked", "")
 		return
 	# Select tool: pick the part under the aim; picking it again starts a move.
 	var hit_id: String = _construction.find_part_id(_raycast().get("collider"))

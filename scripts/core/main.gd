@@ -8,6 +8,7 @@ extends Node
 @export var challenge: ChallengeDefinition
 @export var test_cart_scene: PackedScene
 @export var tutorial: TutorialDefinition
+@export var sound_set: SoundSet
 ## Where saves go. Tests point this somewhere else before adding Main to the tree.
 @export var save_directory: String = "user://saves"
 ## Load the autosave on start so the player's last build is waiting for them.
@@ -31,6 +32,8 @@ var ui_theme: Theme = Theme.new()
 @onready var settings: SettingsService = $SettingsService
 @onready var tutorial_service: TutorialService = $TutorialService
 @onready var input_prompts: InputPrompts = $InputPrompts
+@onready var audio: AudioService = $AudioService
+@onready var captions: CaptionsPanel = $UI/CaptionsPanel
 @onready var save_menu: SaveMenu = $UI/SaveMenu
 @onready var game_menu: GameMenu = $UI/GameMenu
 @onready var settings_menu: SettingsMenu = $UI/SettingsMenu
@@ -46,7 +49,7 @@ func _ready() -> void:
 	settings.settings_path = settings_path
 	SettingsService.ensure_audio_buses()
 	UiTheme.apply(ui_theme, false)
-	for ui: Control in [build_hud, tutorial_panel, save_menu, game_menu, settings_menu, help_menu]:
+	for ui: Control in [build_hud, tutorial_panel, captions, save_menu, game_menu, settings_menu, help_menu]:
 		ui.theme = ui_theme
 	construction.setup(part_catalog, $BuiltParts)
 	undo_redo.setup(construction)
@@ -62,6 +65,8 @@ func _ready() -> void:
 	game_menu.setup(game_state, save_menu, settings_menu, help_menu, tutorial_service)
 	build_hud.setup(build_controller, game_state, undo_redo, part_catalog, simulation, evaluator, save_menu, game_menu)
 	tutorial_panel.setup(tutorial_service, input_prompts, build_hud, game_state)
+	audio.setup(sound_set, build_controller, undo_redo, simulation, evaluator, $UI)
+	captions.setup(audio, settings, build_hud, game_state)
 	game_state.mode_changed.connect(_on_mode_changed)
 	settings.changed.connect(_apply_setting)
 	settings.load_settings()

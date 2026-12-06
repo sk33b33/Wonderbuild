@@ -29,6 +29,8 @@ var _sim_root: Node3D
 var _cart_scene: PackedScene
 var _return_mode: GameState.Mode = GameState.Mode.BUILD
 var _bodies: Array[RigidBody3D] = []
+## Test bodies of player-built vehicles (a group with wheels mounted on it, not the wheels).
+var _vehicle_bodies: Array[RigidBody3D] = []
 var _hidden_parts: Array[Node3D] = []
 var _cart: TestCart
 var _part_material: PhysicsMaterial
@@ -57,6 +59,22 @@ func is_paused() -> bool:
 
 func get_cart() -> TestCart:
 	return _cart
+
+
+## Player-built vehicles in the current test (chassis bodies, not their wheels).
+func get_vehicle_bodies() -> Array[RigidBody3D]:
+	return _vehicle_bodies
+
+
+## What the camera and sounds follow during a test: the test cart, or else
+## the first player-built vehicle. Null outside a test.
+func get_focus_body() -> RigidBody3D:
+	if _cart != null and is_instance_valid(_cart):
+		return _cart
+	for body: RigidBody3D in _vehicle_bodies:
+		if is_instance_valid(body):
+			return body
+	return null
 
 
 ## Temporary physics bodies of the current test (for tests and debugging).
@@ -180,6 +198,8 @@ func _build_physics() -> void:
 		body.freeze = anchored
 		body.set_meta(&"wb_anchored", anchored)
 		body_of_group[root] = body
+		if vehicle_groups.has(root) and not _only_wheels(members):
+			_vehicle_bodies.append(body)
 
 	for link: Dictionary in wheel_links:
 		var a: RigidBody3D = body_of_group[group_of[link["from_id"]]]
@@ -199,6 +219,7 @@ func _teardown_physics() -> void:
 		_sim_root.remove_child(child)
 		child.queue_free()
 	_bodies.clear()
+	_vehicle_bodies.clear()
 	_cart = null
 	for node: Node3D in _hidden_parts:
 		if is_instance_valid(node):
@@ -257,6 +278,13 @@ func _make_group_body(members: Array) -> RigidBody3D:
 				body.add_child(copy)
 	_bodies.append(body)
 	return body
+
+
+func _only_wheels(members: Array) -> bool:
+	for id: String in members:
+		if _construction.get_definition(id).part_id != &"wheel":
+			return false
+	return true
 
 
 func _group_is_vehicle(members: Array) -> bool:

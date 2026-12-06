@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=29 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/world/world_test_island.tscn" id="2_world"]
@@ -25,6 +25,9 @@
 [ext_resource type="Script" path="res://scripts/ui/help_menu.gd" id="23_help_menu"]
 [ext_resource type="Script" path="res://scripts/ui/tutorial_panel.gd" id="24_tutorial_panel"]
 [ext_resource type="Resource" path="res://resources/tutorial/tutorial_first_build.tres" id="25_tutorial"]
+[ext_resource type="Script" path="res://scripts/audio/audio_service.gd" id="26_audio"]
+[ext_resource type="Resource" path="res://resources/audio/sound_set.tres" id="27_sounds"]
+[ext_resource type="Script" path="res://scripts/ui/captions_panel.gd" id="28_captions"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -32,6 +35,7 @@ part_catalog = ExtResource("5_catalog")
 challenge = ExtResource("14_challenge")
 test_cart_scene = ExtResource("15_cart")
 tutorial = ExtResource("25_tutorial")
+sound_set = ExtResource("27_sounds")
 
 [node name="GameState" type="Node" parent="."]
 script = ExtResource("6_state")
@@ -63,6 +67,9 @@ script = ExtResource("19_tutorial")
 [node name="InputPrompts" type="Node" parent="."]
 script = ExtResource("20_prompts")
 
+[node name="AudioService" type="Node" parent="."]
+script = ExtResource("26_audio")
+
 [node name="World" parent="." instance=ExtResource("2_world")]
 
 [node name="BuiltParts" type="Node3D" parent="."]
@@ -88,6 +95,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("24_tutorial_panel")
+
+[node name="CaptionsPanel" type="Control" parent="UI"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("28_captions")
 
 [node name="SaveMenu" type="Control" parent="UI"]
 layout_mode = 3

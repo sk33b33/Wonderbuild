@@ -1,0 +1,148 @@
+[gd_resource type="Resource" script_class="SoundSet" load_steps=31 format=3]
+
+[ext_resource type="Script" path="res://scripts/audio/sound_set.gd" id="1_set"]
+[ext_resource type="Script" path="res://scripts/audio/sound_cue.gd" id="2_cue"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/ui_click.wav" id="s0"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/place.wav" id="s1"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/snap.wav" id="s2"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/remove.wav" id="s3"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/blocked.wav" id="s4"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/undo.wav" id="s5"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/redo.wav" id="s6"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/test_start.wav" id="s7"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/test_stop.wav" id="s8"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/success.wav" id="s9"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/try_again.wav" id="s10"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/unlock.wav" id="s11"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/visitor_cheer.wav" id="s12"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/cart_loop.wav" id="s13"]
+
+[sub_resource type="Resource" id="c0"]
+script = ExtResource("2_cue")
+cue_id = &"ui_click"
+stream = ExtResource("s0")
+bus = "Interface"
+volume_db = -6.0
+pitch_variation = 0.05
+caption = ""
+
+[sub_resource type="Resource" id="c1"]
+script = ExtResource("2_cue")
+cue_id = &"place"
+stream = ExtResource("s1")
+bus = "Effects"
+volume_db = 0.0
+pitch_variation = 0.08
+caption = "[part placed: knock]"
+
+[sub_resource type="Resource" id="c2"]
+script = ExtResource("2_cue")
+cue_id = &"snap"
+stream = ExtResource("s2")
+bus = "Effects"
+volume_db = 0.0
+pitch_variation = 0.05
+caption = "[parts joined: snap]"
+
+[sub_resource type="Resource" id="c3"]
+script = ExtResource("2_cue")
+cue_id = &"remove"
+stream = ExtResource("s3")
+bus = "Effects"
+volume_db = -2.0
+pitch_variation = 0.05
+caption = "[part removed: pop]"
+
+[sub_resource type="Resource" id="c4"]
+script = ExtResource("2_cue")
+cue_id = &"blocked"
+stream = ExtResource("s4")
+bus = "Interface"
+volume_db = -4.0
+pitch_variation = 0.0
+caption = "[can't place here: soft tones]"
+
+[sub_resource type="Resource" id="c5"]
+script = ExtResource("2_cue")
+cue_id = &"undo"
+stream = ExtResource("s5")
+bus = "Interface"
+volume_db = -2.0
+pitch_variation = 0.0
+caption = "[undo: whoosh]"
+
+[sub_resource type="Resource" id="c6"]
+script = ExtResource("2_cue")
+cue_id = &"redo"
+stream = ExtResource("s6")
+bus = "Interface"
+volume_db = -2.0
+pitch_variation = 0.0
+caption = "[redo: whoosh]"
+
+[sub_resource type="Resource" id="c7"]
+script = ExtResource("2_cue")
+cue_id = &"test_start"
+stream = ExtResource("s7")
+bus = "Effects"
+volume_db = 0.0
+pitch_variation = 0.0
+caption = "[test starts: rising tones]"
+
+[sub_resource type="Resource" id="c8"]
+script = ExtResource("2_cue")
+cue_id = &"test_stop"
+stream = ExtResource("s8")
+bus = "Effects"
+volume_db = -2.0
+pitch_variation = 0.0
+caption = "[test reset: falling tones]"
+
+[sub_resource type="Resource" id="c9"]
+script = ExtResource("2_cue")
+cue_id = &"success"
+stream = ExtResource("s9")
+bus = "Effects"
+volume_db = 0.0
+pitch_variation = 0.0
+caption = "[success: cheerful chime]"
+
+[sub_resource type="Resource" id="c10"]
+script = ExtResource("2_cue")
+cue_id = &"try_again"
+stream = ExtResource("s10")
+bus = "Effects"
+volume_db = -2.0
+pitch_variation = 0.0
+caption = "[try again: gentle tones]"
+
+[sub_resource type="Resource" id="c11"]
+script = ExtResource("2_cue")
+cue_id = &"unlock"
+stream = ExtResource("s11")
+bus = "Effects"
+volume_db = 0.0
+pitch_variation = 0.0
+caption = "[something new unlocked: sparkle]"
+
+[sub_resource type="Resource" id="c12"]
+script = ExtResource("2_cue")
+cue_id = &"visitor_cheer"
+stream = ExtResource("s12")
+bus = "Effects"
+volume_db = -3.0
+pitch_variation = 0.1
+caption = "[visitors cheer]"
+
+[sub_resource type="Resource" id="c13"]
+script = ExtResource("2_cue")
+cue_id = &"cart_loop"
+stream = ExtResource("s13")
+bus = "Effects"
+volume_db = -6.0
+pitch_variation = 0.0
+caption = "[cart rolling: purr]"
+
+[resource]
+script = ExtResource("1_set")
+cues = Array[ExtResource("2_cue")]([SubResource("c0"), SubResource("c1"), SubResource("c2"), SubResource("c3"), SubResource("c4"), SubResource("c5"), SubResource("c6"), SubResource("c7"), SubResource("c8"), SubResource("c9"), SubResource("c10"), SubResource("c11"), SubResource("c12"), SubResource("c13")])

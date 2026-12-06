@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+- **Sound:** original sound effects for building, undo/redo, tests, results and buttons, made for this project;
+  the cart purrs while it drives. Try-again sounds are gentle. Volume sliders work per kind of sound.
+- **Captions:** Settings → Sound → Captions shows every meaningful sound as short text.
+
 ## 0.1.0 — vertical slice (2026-12-06)
 First playable slice, built with Godot 4.5.1 for Android and Windows.
 

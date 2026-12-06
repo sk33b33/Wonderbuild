@@ -45,4 +45,6 @@ func _run_all() -> void:
 		if suite is Node:
 			(suite as Node).free()
 	print("\n%d tests, %d checks, %d failed checks" % [test_count, _checks, _failures])
+	# Let the audio server let go of sounds stopped by the last test.
+	await create_timer(0.25).timeout
 	quit(1 if _failures > 0 or test_count == 0 else 0)
