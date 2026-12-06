@@ -33,7 +33,7 @@ static func problems(main: Main) -> PackedStringArray:
 	if not testing and Engine.time_scale != 1.0:
 		found.append("slow motion outside a test")
 	var menus_open: int = 0
-	for menu: ModalMenu in [main.save_menu, main.game_menu, main.settings_menu, main.help_menu]:
+	for menu: ModalMenu in [main.save_menu, main.game_menu, main.settings_menu, main.help_menu, main.challenge_menu]:
 		if menu.is_open():
 			menus_open += 1
 	if menus_open > 1:
@@ -42,6 +42,10 @@ static func problems(main: Main) -> PackedStringArray:
 		found.append("menu open = %d but mode is %s" % [menus_open, GameState.Mode.keys()[state.mode]])
 	if main.player.controls_enabled == (state.mode == GameState.Mode.UI_FOCUS):
 		found.append("player controls wrong for mode %s" % GameState.Mode.keys()[state.mode])
+	if main.player.is_watching() and not testing:
+		found.append("camera still watching the cart outside a test")
+	if main.get_node(^"World").find_children("ChallengeProps", "", true, false).size() != 1:
+		found.append("challenge ground missing or doubled")
 	var selected: String = main.build_controller.selected_id
 	if selected != "" and not main.construction.has_part(selected):
 		found.append("selection points at a removed part")
@@ -75,7 +79,7 @@ static func random_step(main: Main, rng: RandomNumberGenerator) -> String:
 		main.simulation.set_slow_motion(not main.simulation.slow_motion)
 		return "slow_motion"
 	if roll < 79:
-		var menus: Array[ModalMenu] = [main.save_menu, main.game_menu, main.settings_menu, main.help_menu]
+		var menus: Array[ModalMenu] = [main.save_menu, main.game_menu, main.settings_menu, main.help_menu, main.challenge_menu]
 		for menu: ModalMenu in menus:
 			if menu.is_open():
 				menu.close()
@@ -97,9 +101,14 @@ static func random_step(main: Main, rng: RandomNumberGenerator) -> String:
 		var spec: Array = SettingsService.SPEC[key]
 		main.settings.set_value(key, (rng.randf() < 0.5) if spec[0] is bool else rng.randf_range(spec[1], spec[2]), false)
 		return "setting " + String(key)
-	if roll < 94:
+	if roll < 92:
 		main.save_service.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
 		return "app paused"
+	if roll < 94:
+		var challenges: Array[ChallengeDefinition] = main.challenge_catalog.challenges
+		var picked: StringName = challenges[rng.randi_range(0, challenges.size() - 1)].challenge_id
+		main.select_challenge(picked)
+		return "challenge " + String(picked)
 	if main.game_state.is_testing():
 		return "place skipped"  # players can't edit during a test
 	main.undo_redo.place(&"block", Transform3D(Basis.IDENTITY,

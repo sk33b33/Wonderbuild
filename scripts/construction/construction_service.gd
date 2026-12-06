@@ -12,6 +12,8 @@ const WORLD_LAYER: int = 1
 const PARTS_LAYER: int = 2
 ## Physics mask for build rays and overlap checks: world + parts, not the player.
 const BUILD_MASK: int = WORLD_LAYER | PARTS_LAYER
+## The player's layer (3, bit value 4): parts may not be placed inside them (BUG-006).
+const PLAYER_LAYER: int = 4
 const INSTANCE_META: StringName = &"wb_instance_id"
 const LINK_DISTANCE: float = 0.05
 
@@ -224,7 +226,7 @@ func _find_overlap(definition: PartDefinition, at: Transform3D, ignore_id: Strin
 	var query := PhysicsShapeQueryParameters3D.new()
 	query.shape = shape
 	query.transform = at * definition.get_shape_transform()
-	query.collision_mask = BUILD_MASK
+	query.collision_mask = BUILD_MASK | PLAYER_LAYER
 	if _parts.has(ignore_id):
 		var body := (_parts[ignore_id] as PlacedPart).node as CollisionObject3D
 		if body:
@@ -232,7 +234,10 @@ func _find_overlap(definition: PartDefinition, at: Transform3D, ignore_id: Strin
 	var hits: Array[Dictionary] = _parts_root.get_world_3d().direct_space_state.intersect_shape(query, 1)
 	if hits.is_empty():
 		return ""
-	var other: String = find_part_id(hits[0].get("collider"))
+	var collider: Variant = hits[0].get("collider")
+	if collider is CharacterBody3D:
+		return "That's where you are standing. Step aside first."
+	var other: String = find_part_id(collider)
 	if other != "":
 		return "Overlaps the %s." % get_definition(other).display_name.to_lower()
 	return "Something is in the way."

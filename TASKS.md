@@ -35,13 +35,13 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-019 | P1 | DONE | WB-014, WB-016, WB-017 | Vertical-slice QA and bug bash | All critical paths repeatable; issues logged and prioritized |
 | WB-020 | P1 | DONE | WB-019 | Performance profiling and budget | Profile representative scene; part/physics budget documented |
 | WB-021 | P1 | DONE | WB-019, WB-020 | Package playable vertical slice | Clean launch instructions, known issues, build artifact process |
-| WB-022 | P2 | TODO | WB-021 | Add NPC visitor reactions | Lightweight capped visitor behavior and feedback |
+| WB-022 | P2 | DONE | WB-021 | Add NPC visitor reactions | Lightweight capped visitor behavior and feedback |
 | WB-023 | P2 | TODO | WB-022 | Add themed zone progression | Optional unlocks; Creative remains unrestricted |
 | WB-024 | P2 | TODO | WB-021 | Explore invite-only co-op design | Separate proposal, abuse controls, replication architecture; no implementation yet |
 | WB-025 | P2 | TODO | WB-021 | Curated blueprint sharing design | Privacy, moderation, reporting and content controls specified |
 | WB-026 | P1 | DONE | WB-021 | Sound effects and captions | Original sounds for build, undo, test, results and UI; volumes per bus; captions show every meaningful sound as text |
 | WB-027 | P1 | DONE | WB-014 | More challenges and a challenge picker | 2+ new challenges with several solutions each; pick any challenge any time; progress kept |
-| WB-028 | P2 | TODO | WB-019 | Fix open bug-bash items BUG-006 to BUG-008 | Each fixed with a regression test or closed with a reason |
+| WB-028 | P2 | DONE | WB-019 | Fix open bug-bash items BUG-006 to BUG-008 | Each fixed with a regression test or closed with a reason |
 
 ## Task completion format
 For each task append:
@@ -192,3 +192,22 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Tests:** `tests/test_challenges.gd` (8 tests): catalog valid; each new challenge ends with a try-again result without a build; a reference build solves each one (seven panels over the river; a ramp, four blocks and a ramp up to the lookout; a chassis with four wheels pushed to the flag); a delivery starting in the goal doesn't count; switching keeps the build, swaps the ground, moves the flag, respawns the player; menu picking works by buttons and records progress; progress and the current challenge survive a restart; damaged progress starts fresh.
 - **Commands:** editor check exit 0, no errors; tests exit 0 (80 tests, 728 checks, 0 failed; warnings only from tests that use bad data on purpose).
 - **Limitations:** parts built for one challenge stay when another is picked and can overlap the new ground (nothing breaks; the player can move or delete them). A ramp-jump challenge was left out: jumps depend on exact speeds and would be fiddly with the slow test cart. Player-built carts have no motors yet (GAME_DESIGN: motors come after core stability), which is why the build-your-own-cart challenge is a push.
+
+### WB-028 completion log (2026-12-06)
+- **BUG-006** (part placed inside the player): `ConstructionService._find_overlap` also checks the player's layer (3, bit value 4) and says "That's where you are standing. Step aside first." Only new placements and moves are checked; loading, undo and redo never are, so saved builds always come back.
+- **BUG-007** (cart drives through the player during a test): decided on a follow-the-cart camera, on by default. `Player.watch(target)` makes the camera pivot follow the target smoothly (still turnable by mouse, stick and touch), stops walking and jumping, and hides the character. Main starts it on `test_started` with `SimulationController.get_focus_body()` and ends it on `test_stopped`. Settings → Camera → "Camera follows the cart during tests" (`follow_cart`) gives the old free camera back.
+- **BUG-008** (tutorial covers the view at 150%): `TutorialPanel` goes compact when the box would take more than 30% of the free height (see the bug log for numbers).
+- **Tests:** three regression tests in `tests/test_bug_bash.gd`; the soak test now also picks challenges, opens the challenge menu, and checks that the camera isn't watching outside a test and that the challenge ground is there exactly once.
+- **Screenshots** (Xvfb, Compatibility renderer, 1280×720): compact tutorial at 150% with touch prompts, follow camera on the long crossing with captions on, lookout climb, delivery push, challenge menu.
+
+### WB-022 completion log (2026-12-06)
+- **Scope:** lightweight, capped visitors that give friendly feedback on builds and tests. Started at the owner's request after their device check ("Do 1 to 3 then start with WB-022 till WB-025").
+- **Visitor** (`scenes/visitors/visitor.tscn`, `scripts/visitors/visitor.gd`): a small toy figure (capsule body in one of five colours, round head, speech bubble). No physics body, so it never blocks building or a test. Explicit states: ARRIVING (walk to a spot 2.5–3.5 m from the thing it came to see) → WATCHING (face it for 7 s) → LEAVING (walk to the island edge, then removed); REACTING (cheer, 2 s) can interrupt and then carries on. Walks over the ground and parts with one downward ray per physics frame.
+- **VisitorService** (`scripts/visitors/visitor_service.gd`): at most 3 visitors; one Timer brings one every 20 s if there is something built; nobody comes to an empty island. The first line depends on the build (a cart, a big build of 30+ parts, joined parts, or something general). After a test everyone reacts: cheers for a success (and one more visitor comes), encouragement otherwise. Never criticism.
+- **Lines:** `resources/visitors/visitor_lines.tres` (`VisitorLines` resource), short and kind; a test checks length and a list of unkind words.
+- **Settings:** World → "Visitors come to see your builds" (on by default): off sends everyone home and stops arrivals. Reduced motion stops the cheering hop.
+- **Sound:** the existing `visitor_cheer` cue plays (and is captioned) when visitors cheer.
+- **Tests:** `tests/test_visitors.gd` (6 tests): lines kind and present; nobody visits an empty island; the cap of 3 holds; visitors have no physics bodies and say something on arrival; a visitor goes ARRIVING → WATCHING → LEAVING and is removed; cheering after a successful bridge test plays the cheer and brings another visitor; turning visitors off removes them and stops the timer; reduced motion means no hop.
+- **Commands:** editor check exit 0, no errors; tests exit 0 (89 tests, 1015 checks, 0 failed); launch check exit 0, no errors. Soak 4 × 1500 steps with challenges in the mix: 0 failures. Screenshot of three visitors at the bridge (Xvfb, Compatibility renderer).
+- **Cost:** 3 visitors add 9 meshes, 3 labels and 3 rays per physics frame at most; nothing runs when nobody is visiting except one Timer.
+- **Limitations:** visitors walk in straight lines and step through parts that stand in their way (they don't path-find); speech bubbles are text only (no voices).

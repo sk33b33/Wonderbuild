@@ -1,0 +1,44 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/visitors/visitor.gd" id="1_visitor"]
+
+[sub_resource type="CapsuleMesh" id="torso_mesh"]
+radius = 0.22
+height = 0.8
+radial_segments = 12
+rings = 3
+
+[sub_resource type="StandardMaterial3D" id="head_mat"]
+albedo_color = Color(1, 0.86, 0.72, 1)
+roughness = 0.7
+
+[sub_resource type="SphereMesh" id="head_mesh"]
+material = SubResource("head_mat")
+radius = 0.2
+height = 0.4
+radial_segments = 12
+rings = 6
+
+[node name="Visitor" type="Node3D"]
+script = ExtResource("1_visitor")
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Torso" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("torso_mesh")
+
+[node name="Head" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
+mesh = SubResource("head_mesh")
+
+[node name="Bubble" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+visible = false
+billboard = 1
+no_depth_test = true
+font_size = 64
+outline_size = 14
+modulate = Color(1, 1, 1, 1)
+outline_modulate = Color(0.15, 0.2, 0.3, 1)
+text = ""

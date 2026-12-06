@@ -70,11 +70,15 @@ func _build_ui() -> void:
 	_add_toggle(&"high_contrast", "High contrast")
 	_add_toggle(&"reduced_motion", "Reduced motion")
 
+	_box.add_child(_make_label("World", 24))
+	_add_toggle(&"visitors", "Visitors come to see your builds")
+
 	_box.add_child(_make_label("Camera", 24))
 	_add_slider(&"look_sensitivity", "Look speed", 0.05)
 	_add_toggle(&"invert_y", "Invert up/down")
 	_add_toggle(&"mouse_orbit_toggle", "Mouse look: click to start/stop (no holding)")
 	_add_slider(&"camera_distance", "Camera distance", 0.25)
+	_add_toggle(&"follow_cart", "Camera follows the cart during tests")
 
 	_box.add_child(_make_label("Sound", 24))
 	_add_slider(&"volume_master", "Main volume", 0.05)

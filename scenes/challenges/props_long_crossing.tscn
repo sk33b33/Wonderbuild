@@ -2,11 +2,11 @@
 
 [sub_resource type="StandardMaterial3D" id="mat_bank"]
 albedo_color = Color(0.78, 0.66, 0.48, 1)
-roughness = 0.85
+roughness = 0.8
 
 [sub_resource type="StandardMaterial3D" id="mat_stone"]
 albedo_color = Color(0.66, 0.66, 0.7, 1)
-roughness = 0.9
+roughness = 0.8
 
 [sub_resource type="StandardMaterial3D" id="mat_water"]
 albedo_color = Color(0.26, 0.56, 0.78, 1)
@@ -68,4 +68,5 @@ shape = SubResource("shape_2")
 
 [node name="River" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0.02, 13)
+cast_shadow = 0
 mesh = SubResource("mesh_3")

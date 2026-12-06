@@ -1,0 +1,128 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_lily"]
+albedo_color = Color(0.36, 0.7, 0.4, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_red"]
+albedo_color = Color(0.92, 0.36, 0.32, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_reed"]
+albedo_color = Color(0.55, 0.68, 0.32, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+albedo_color = Color(0.62, 0.44, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="BoxMesh" id="mesh_0"]
+material = SubResource("mat_wood")
+size = Vector3(3, 0.3, 2)
+
+[sub_resource type="CylinderMesh" id="mesh_1"]
+material = SubResource("mat_wood")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.8
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_2"]
+material = SubResource("mat_wood")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.8
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="mesh_3"]
+material = SubResource("mat_red")
+size = Vector3(1.2, 0.4, 2.4)
+
+[sub_resource type="CylinderMesh" id="mesh_4"]
+material = SubResource("mat_reed")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 1.0
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_5"]
+material = SubResource("mat_reed")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 1.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_6"]
+material = SubResource("mat_reed")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 0.9
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_7"]
+material = SubResource("mat_lily")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 0.04
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_8"]
+material = SubResource("mat_lily")
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.04
+radial_segments = 12
+rings = 1
+
+[node name="WaterwayDecor" type="Node3D"]
+
+[node name="Dock" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0.15, -18.5)
+cast_shadow = 0
+mesh = SubResource("mesh_0")
+
+[node name="DockPostA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.8, 0.4, -17.6)
+cast_shadow = 0
+mesh = SubResource("mesh_1")
+
+[node name="DockPostB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.4, -17.6)
+cast_shadow = 0
+mesh = SubResource("mesh_2")
+
+[node name="Boat" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.25, -18.8)
+cast_shadow = 0
+mesh = SubResource("mesh_3")
+
+[node name="ReedA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0.5, -18.5)
+cast_shadow = 0
+mesh = SubResource("mesh_4")
+
+[node name="ReedB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.8, 0.6, -18.2)
+cast_shadow = 0
+mesh = SubResource("mesh_5")
+
+[node name="ReedC" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 0.45, -18.7)
+cast_shadow = 0
+mesh = SubResource("mesh_6")
+
+[node name="LilyA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0.03, -18.6)
+cast_shadow = 0
+mesh = SubResource("mesh_7")
+
+[node name="LilyB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0.03, -18.1)
+cast_shadow = 0
+mesh = SubResource("mesh_8")

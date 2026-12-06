@@ -2,11 +2,11 @@
 
 [sub_resource type="StandardMaterial3D" id="mat_stone"]
 albedo_color = Color(0.66, 0.66, 0.7, 1)
-roughness = 0.9
+roughness = 0.8
 
 [sub_resource type="StandardMaterial3D" id="mat_stripe"]
 albedo_color = Color(0.98, 0.85, 0.3, 1)
-roughness = 0.6
+roughness = 0.8
 
 [sub_resource type="BoxMesh" id="mesh_0"]
 material = SubResource("mat_stripe")
@@ -20,8 +20,10 @@ size = Vector3(6.2, 0.01, 18)
 
 [node name="StartLine" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.01, 4)
+cast_shadow = 0
 mesh = SubResource("mesh_0")
 
 [node name="Lane" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.005, 9)
+cast_shadow = 0
 mesh = SubResource("mesh_1")

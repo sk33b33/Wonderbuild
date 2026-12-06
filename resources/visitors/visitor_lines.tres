@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="VisitorLines" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/visitors/visitor_lines.gd" id="1_lines"]
+
+[resource]
+script = ExtResource("1_lines")
+arrive_generic = PackedStringArray("Ooh, what are you making?", "I like it!", "What a fun idea!", "Can I watch?", "That looks clever!")
+arrive_vehicle = PackedStringArray("A cart! Does it roll?", "Ooh, wheels!", "I want a ride!")
+arrive_big_build = PackedStringArray("Wow, that's a big build!", "Look at all those parts!", "That's amazing!")
+arrive_connected = PackedStringArray("It all fits together!", "Nice and sturdy!", "Great joins!")
+test_success = PackedStringArray("Hooray!", "It worked!", "Yay! Again!", "Woohoo!")
+test_try_again = PackedStringArray("Ooh, nearly!", "So close!", "Try again, you've got this!", "Fun to watch!")
+unlock = PackedStringArray("Ooh, decorations!", "It looks so pretty now!")

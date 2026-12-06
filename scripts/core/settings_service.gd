@@ -24,11 +24,13 @@ const SPEC: Dictionary = {
 	&"invert_y": [false],
 	&"mouse_orbit_toggle": [false],
 	&"camera_distance": [5.0, 3.0, 8.0],
+	&"follow_cart": [true],
 	&"volume_master": [1.0, 0.0, 1.0],
 	&"volume_music": [0.8, 0.0, 1.0],
 	&"volume_effects": [1.0, 0.0, 1.0],
 	&"volume_interface": [1.0, 0.0, 1.0],
 	&"captions": [false],
+	&"visitors": [true],
 	&"tutorial_done": [false],
 }
 

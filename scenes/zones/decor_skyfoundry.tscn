@@ -1,0 +1,89 @@
+[gd_scene load_steps=11 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_blue"]
+albedo_color = Color(0.36, 0.56, 0.95, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_cloud"]
+albedo_color = Color(0.97, 0.97, 1.0, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_steel"]
+albedo_color = Color(0.62, 0.66, 0.72, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_yellow"]
+albedo_color = Color(0.98, 0.82, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="mesh_0"]
+material = SubResource("mat_steel")
+top_radius = 0.25
+bottom_radius = 0.25
+height = 5
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="mesh_1"]
+material = SubResource("mat_steel")
+size = Vector3(1.6, 0.2, 1.6)
+
+[sub_resource type="SphereMesh" id="mesh_2"]
+material = SubResource("mat_yellow")
+radius = 0.3
+height = 0.6
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="mesh_3"]
+material = SubResource("mat_cloud")
+radius = 1.2
+height = 2.4
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="mesh_4"]
+material = SubResource("mat_cloud")
+radius = 0.9
+height = 1.8
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="mesh_5"]
+material = SubResource("mat_blue")
+radius = 1.0
+height = 2.0
+radial_segments = 12
+rings = 6
+
+[node name="SkyFoundryDecor" type="Node3D"]
+
+[node name="TowerLeg" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 2.5, 4)
+cast_shadow = 0
+mesh = SubResource("mesh_0")
+
+[node name="TowerTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 5.1, 4)
+cast_shadow = 0
+mesh = SubResource("mesh_1")
+
+[node name="Beacon" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 5.5, 4)
+cast_shadow = 0
+mesh = SubResource("mesh_2")
+
+[node name="CloudA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 9, -6)
+cast_shadow = 0
+mesh = SubResource("mesh_3")
+
+[node name="CloudB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.2, 9.3, -5.2)
+cast_shadow = 0
+mesh = SubResource("mesh_4")
+
+[node name="Blimp" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 11, 16)
+cast_shadow = 0
+mesh = SubResource("mesh_5")

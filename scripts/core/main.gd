@@ -9,6 +9,8 @@ extends Node
 @export var test_cart_scene: PackedScene
 @export var tutorial: TutorialDefinition
 @export var sound_set: SoundSet
+@export var visitor_scene: PackedScene
+@export var visitor_lines: VisitorLines
 ## Where saves go. Tests point this somewhere else before adding Main to the tree.
 @export var save_directory: String = "user://saves"
 ## Load the autosave on start so the player's last build is waiting for them.
@@ -35,6 +37,7 @@ var ui_theme: Theme = Theme.new()
 @onready var tutorial_service: TutorialService = $TutorialService
 @onready var input_prompts: InputPrompts = $InputPrompts
 @onready var audio: AudioService = $AudioService
+@onready var visitors: VisitorService = $VisitorService
 @onready var captions: CaptionsPanel = $UI/CaptionsPanel
 @onready var progress: ProgressService = $ProgressService
 @onready var challenge_menu: ChallengeMenu = $UI/ChallengeMenu
@@ -79,7 +82,10 @@ func _ready() -> void:
 	tutorial_panel.setup(tutorial_service, input_prompts, build_hud, game_state)
 	audio.setup(sound_set, build_controller, undo_redo, simulation, evaluator, $UI)
 	captions.setup(audio, settings, build_hud, game_state)
+	visitors.setup(visitor_scene, visitor_lines, construction, simulation, evaluator, settings, audio, $Visitors)
 	game_state.mode_changed.connect(_on_mode_changed)
+	simulation.test_started.connect(_on_test_started)
+	simulation.test_stopped.connect(func() -> void: player.watch(null))
 	settings.changed.connect(_apply_setting)
 	settings.load_settings()
 
@@ -116,6 +122,12 @@ func select_challenge(challenge_id: StringName) -> bool:
 	progress.set_current_challenge(challenge_id)
 	player.respawn()
 	return true
+
+
+## BUG-007: during a test the camera follows the cart (unless turned off in Settings).
+func _on_test_started() -> void:
+	if settings.get_value(&"follow_cart"):
+		player.watch(simulation.get_focus_body())
 
 
 func _on_test_finished(result: ChallengeEvaluator.Result, _text: String, _hint: String) -> void:

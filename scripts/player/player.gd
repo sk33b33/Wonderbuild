@@ -44,13 +44,21 @@ var controls_enabled: bool = true:
 		if not value and _orbiting_with_mouse:
 			_set_mouse_orbit(false)
 
+## How quickly the camera catches up with what it is watching (per second).
+const WATCH_FOLLOW_SPEED: float = 6.0
+## The camera looks at this point above the watched body.
+const WATCH_OFFSET: Vector3 = Vector3(0, 0.6, 0)
+
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity", 9.8)
+var _watch_target: Node3D
+var _pivot_home: Vector3
 var _spawn_transform: Transform3D
 var _orbiting_with_mouse: bool = false
 
 
 func _ready() -> void:
 	_spawn_transform = global_transform
+	_pivot_home = _camera_pivot.position
 	# Keep the camera arm from colliding with the player's own capsule.
 	_spring_arm.add_excluded_object(get_rid())
 	_camera.make_current()
@@ -70,6 +78,24 @@ func set_camera_distance(distance: float) -> void:
 
 func get_camera_distance() -> float:
 	return _spring_arm.spring_length
+
+
+## Watch mode for tests (BUG-007): the camera follows target (the cart) and
+## can still be turned, the character stands still and is hidden so the cart
+## never drives through it. Null goes back to the normal camera.
+func watch(target: Node3D) -> void:
+	_watch_target = target
+	var watching: bool = target != null
+	_camera_pivot.top_level = watching
+	_model.visible = not watching
+	if watching:
+		_camera_pivot.global_position = target.global_position + WATCH_OFFSET
+	else:
+		_camera_pivot.position = _pivot_home
+
+
+func is_watching() -> bool:
+	return _watch_target != null
 
 
 func is_orbiting_with_mouse() -> bool:
@@ -117,15 +143,20 @@ func _notification(what: int) -> void:
 func _physics_process(delta: float) -> void:
 	if controls_enabled:
 		_apply_stick_look(delta)
+	var watching: bool = _watch_target != null
+	if watching and is_instance_valid(_watch_target):
+		var goal: Vector3 = _watch_target.global_position + WATCH_OFFSET
+		_camera_pivot.global_position = _camera_pivot.global_position.lerp(goal, clampf(WATCH_FOLLOW_SPEED * delta, 0.0, 1.0))
+	var can_move: bool = controls_enabled and not watching
 
 	if is_on_floor():
-		if controls_enabled and Input.is_action_just_pressed("jump"):
+		if can_move and Input.is_action_just_pressed("jump"):
 			velocity.y = jump_velocity
 	else:
 		velocity.y -= _gravity * delta
 
 	var input_dir: Vector2 = Vector2.ZERO
-	if controls_enabled:
+	if can_move:
 		input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var direction: Vector3 = Basis(Vector3.UP, get_camera_yaw()) * Vector3(input_dir.x, 0.0, input_dir.y)
 	var target: Vector3 = direction * move_speed

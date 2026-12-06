@@ -1,0 +1,168 @@
+[gd_scene load_steps=17 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_blue"]
+albedo_color = Color(0.36, 0.56, 0.95, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_red"]
+albedo_color = Color(0.92, 0.36, 0.32, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_white"]
+albedo_color = Color(0.95, 0.95, 0.92, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_yellow"]
+albedo_color = Color(0.98, 0.82, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="mesh_0"]
+material = SubResource("mat_white")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 3
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_1"]
+material = SubResource("mat_white")
+top_radius = 0.08
+bottom_radius = 0.08
+height = 3
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="mesh_2"]
+material = SubResource("mat_white")
+size = Vector3(0.04, 0.04, 12)
+
+[sub_resource type="CylinderMesh" id="mesh_3"]
+material = SubResource("mat_red")
+top_radius = 0.0
+bottom_radius = 0.25
+height = 0.45
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_4"]
+material = SubResource("mat_yellow")
+top_radius = 0.0
+bottom_radius = 0.25
+height = 0.45
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_5"]
+material = SubResource("mat_blue")
+top_radius = 0.0
+bottom_radius = 0.25
+height = 0.45
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_6"]
+material = SubResource("mat_red")
+top_radius = 0.0
+bottom_radius = 0.25
+height = 0.45
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_7"]
+material = SubResource("mat_yellow")
+top_radius = 0.0
+bottom_radius = 0.25
+height = 0.45
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_8"]
+material = SubResource("mat_blue")
+top_radius = 0.0
+bottom_radius = 0.25
+height = 0.45
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="mesh_9"]
+material = SubResource("mat_red")
+radius = 0.45
+height = 0.9
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="mesh_10"]
+material = SubResource("mat_blue")
+radius = 0.45
+height = 0.9
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="mesh_11"]
+material = SubResource("mat_yellow")
+radius = 0.45
+height = 0.9
+radial_segments = 12
+rings = 6
+
+[node name="FestivalParkDecor" type="Node3D"]
+
+[node name="PoleA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 1.5, -6)
+cast_shadow = 0
+mesh = SubResource("mesh_0")
+
+[node name="PoleB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 1.5, 6)
+cast_shadow = 0
+mesh = SubResource("mesh_1")
+
+[node name="Bunting" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18.5, 2.9, 0)
+cast_shadow = 0
+mesh = SubResource("mesh_2")
+
+[node name="Flag0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1.0, 0.0, 0, -0.0, -1.0, -18.5, 2.65, -5)
+cast_shadow = 0
+mesh = SubResource("mesh_3")
+
+[node name="Flag1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1.0, 0.0, 0, -0.0, -1.0, -18.5, 2.65, -3)
+cast_shadow = 0
+mesh = SubResource("mesh_4")
+
+[node name="Flag2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1.0, 0.0, 0, -0.0, -1.0, -18.5, 2.65, -1)
+cast_shadow = 0
+mesh = SubResource("mesh_5")
+
+[node name="Flag3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1.0, 0.0, 0, -0.0, -1.0, -18.5, 2.65, 1)
+cast_shadow = 0
+mesh = SubResource("mesh_6")
+
+[node name="Flag4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1.0, 0.0, 0, -0.0, -1.0, -18.5, 2.65, 3)
+cast_shadow = 0
+mesh = SubResource("mesh_7")
+
+[node name="Flag5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1.0, 0.0, 0, -0.0, -1.0, -18.5, 2.65, 5)
+cast_shadow = 0
+mesh = SubResource("mesh_8")
+
+[node name="BalloonA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 3.6, -3)
+cast_shadow = 0
+mesh = SubResource("mesh_9")
+
+[node name="BalloonB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.8, 3.9, 2.5)
+cast_shadow = 0
+mesh = SubResource("mesh_10")
+
+[node name="BalloonC" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.2, 3.4, 4)
+cast_shadow = 0
+mesh = SubResource("mesh_11")

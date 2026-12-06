@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3]
+[gd_scene load_steps=34 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/world/world_test_island.tscn" id="2_world"]
@@ -30,6 +30,9 @@
 [ext_resource type="Script" path="res://scripts/ui/captions_panel.gd" id="28_captions"]
 [ext_resource type="Script" path="res://scripts/progress/progress_service.gd" id="29_progress"]
 [ext_resource type="Script" path="res://scripts/ui/challenge_menu.gd" id="30_challenge_menu"]
+[ext_resource type="Script" path="res://scripts/visitors/visitor_service.gd" id="31_visitors"]
+[ext_resource type="PackedScene" path="res://scenes/visitors/visitor.tscn" id="32_visitor"]
+[ext_resource type="Resource" path="res://resources/visitors/visitor_lines.tres" id="33_lines"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -38,6 +41,8 @@ challenge_catalog = ExtResource("14_challenge")
 test_cart_scene = ExtResource("15_cart")
 tutorial = ExtResource("25_tutorial")
 sound_set = ExtResource("27_sounds")
+visitor_scene = ExtResource("32_visitor")
+visitor_lines = ExtResource("33_lines")
 
 [node name="GameState" type="Node" parent="."]
 script = ExtResource("6_state")
@@ -75,11 +80,16 @@ script = ExtResource("29_progress")
 [node name="AudioService" type="Node" parent="."]
 script = ExtResource("26_audio")
 
+[node name="VisitorService" type="Node" parent="."]
+script = ExtResource("31_visitors")
+
 [node name="World" parent="." instance=ExtResource("2_world")]
 
 [node name="BuiltParts" type="Node3D" parent="."]
 
 [node name="SimBodies" type="Node3D" parent="."]
+
+[node name="Visitors" type="Node3D" parent="."]
 
 [node name="PlacementGhost" type="Node3D" parent="."]
 script = ExtResource("10_ghost")

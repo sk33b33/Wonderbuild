@@ -266,3 +266,65 @@ func test_build_key_does_nothing_behind_a_menu() -> void:
 		"pad Y or T acted behind the open menu")
 	main.game_menu.close()
 	main.free()
+
+
+func test_bug_006_placing_inside_the_player_is_refused_with_a_reason() -> void:
+	var main: Main = await _main()
+	await _frames(10)
+	var feet: Vector3 = main.player.global_position
+	var block: PartDefinition = main.part_catalog.get_definition(&"block")
+	var here: PlacementResult = main.construction.validate_placement(block, Transform3D(Basis.IDENTITY, Vector3(feet.x, 0.5, feet.z)))
+	runner.check(not here.is_valid() and here.message.contains("standing"), "placing inside the player should be refused with a reason: '%s'" % here.message)
+	var beside: PlacementResult = main.construction.validate_placement(block, Transform3D(Basis.IDENTITY, Vector3(feet.x + 2.0, 0.5, feet.z)))
+	runner.check(beside.is_valid(), "a part next to the player should still fit: '%s'" % beside.message)
+	main.free()
+
+
+func test_bug_007_camera_follows_the_cart_and_the_player_waits() -> void:
+	var main: Main = await _main()
+	var start: Vector3 = main.player.global_position
+	var model: Node3D = main.player.get_node(^"Model")
+	var pivot: Node3D = main.player.get_node(^"CameraPivot")
+	var home: Vector3 = pivot.position
+	main.simulation.start_test()
+	runner.check(main.player.is_watching() and not model.visible, "during a test the camera should watch the cart")
+	Input.action_press(&"move_forward")
+	await _frames(45)
+	Input.action_release(&"move_forward")
+	var cart: TestCart = main.simulation.get_cart()
+	runner.check(pivot.global_position.distance_to(cart.global_position) < 2.5, "the camera should be near the cart (%s vs %s)" % [pivot.global_position, cart.global_position])
+	var moved: Vector3 = main.player.global_position - start
+	runner.check(Vector2(moved.x, moved.z).length() < 0.1, "the player shouldn't walk while watching (moved %s)" % moved)
+	main.simulation.stop_test()
+	runner.check(not main.player.is_watching() and model.visible and pivot.position.is_equal_approx(home), "stopping should bring the normal camera back")
+	main.settings.set_value(&"follow_cart", false)
+	main.simulation.start_test()
+	runner.check(not main.player.is_watching(), "with follow turned off the old free camera stays")
+	main.simulation.stop_test()
+	runner.check(main.settings_menu.find_child("Toggle_follow_cart", true, false) != null, "the setting needs a toggle")
+	main.free()
+
+
+func test_bug_008_tutorial_goes_compact_on_a_crowded_screen() -> void:
+	var size_before: Vector2i = runner.root.size
+	runner.root.size = Vector2i(1280, 720)
+	var main: Main = Helpers.spawn_main(runner, DIR, false, true)
+	await _frames(5)
+	main.build_controller.perform(&"build_toggle")
+	await _frames(2)
+	for scale: float in [1.0, 1.5]:
+		main.settings.set_value(&"ui_scale", scale)
+		await _frames(3)
+		var area: Rect2 = main.build_hud.get_free_area()
+		var box: Rect2 = (main.tutorial_panel.find_child("TutorialBox", true, false) as Control).get_rect()
+		# Before the fix the box took about half the free height at 150%.
+		runner.check(box.size.y <= area.size.y * 0.35,
+			"at %d%% the tutorial takes %.0f of %.0f px of free height" % [scale * 100, box.size.y, area.size.y])
+		runner.check(area.encloses(box.grow(-0.5)), "at %d%% the tutorial leaves the free area" % [scale * 100])
+		if scale == 1.0:
+			runner.check(not main.tutorial_panel.is_compact(), "at 100% the normal layout should fit")
+	runner.check(main.tutorial_panel.is_compact(), "at 150% on 16:9 the tutorial should be compact")
+	main.free()
+	runner.root.content_scale_factor = 1.0
+	runner.root.size = size_before
+	DirAccess.remove_absolute(Helpers.TEST_SETTINGS)

@@ -1,0 +1,130 @@
+[gd_scene load_steps=14 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_leaf"]
+albedo_color = Color(0.3, 0.62, 0.32, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_petal"]
+albedo_color = Color(0.98, 0.62, 0.72, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_wood"]
+albedo_color = Color(0.62, 0.44, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_yellow"]
+albedo_color = Color(0.98, 0.82, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="mesh_0"]
+material = SubResource("mat_wood")
+top_radius = 0.18
+bottom_radius = 0.18
+height = 1.32
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="mesh_1"]
+material = SubResource("mat_leaf")
+radius = 0.8
+height = 1.6
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="mesh_2"]
+material = SubResource("mat_wood")
+top_radius = 0.18
+bottom_radius = 0.18
+height = 1.08
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="mesh_3"]
+material = SubResource("mat_leaf")
+radius = 0.8
+height = 1.6
+radial_segments = 12
+rings = 6
+
+[sub_resource type="CylinderMesh" id="mesh_4"]
+material = SubResource("mat_wood")
+top_radius = 0.18
+bottom_radius = 0.18
+height = 1.44
+radial_segments = 12
+rings = 1
+
+[sub_resource type="SphereMesh" id="mesh_5"]
+material = SubResource("mat_leaf")
+radius = 0.8
+height = 1.6
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="mesh_6"]
+material = SubResource("mat_petal")
+radius = 0.2
+height = 0.4
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="mesh_7"]
+material = SubResource("mat_yellow")
+radius = 0.2
+height = 0.4
+radial_segments = 12
+rings = 6
+
+[sub_resource type="SphereMesh" id="mesh_8"]
+material = SubResource("mat_petal")
+radius = 0.2
+height = 0.4
+radial_segments = 12
+rings = 6
+
+[node name="MeadowworksDecor" type="Node3D"]
+
+[node name="TreeATrunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0.66, 18)
+cast_shadow = 0
+mesh = SubResource("mesh_0")
+
+[node name="TreeATop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 1.6500000000000001, 18)
+cast_shadow = 0
+mesh = SubResource("mesh_1")
+
+[node name="TreeBTrunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 0.54, 18.5)
+cast_shadow = 0
+mesh = SubResource("mesh_2")
+
+[node name="TreeBTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15.5, 1.35, 18.5)
+cast_shadow = 0
+mesh = SubResource("mesh_3")
+
+[node name="TreeCTrunk" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0.72, -18)
+cast_shadow = 0
+mesh = SubResource("mesh_4")
+
+[node name="TreeCTop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.7999999999999998, -18)
+cast_shadow = 0
+mesh = SubResource("mesh_5")
+
+[node name="FlowerA" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 0.15, 18.5)
+cast_shadow = 0
+mesh = SubResource("mesh_6")
+
+[node name="FlowerB" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.2, 0.15, 18.8)
+cast_shadow = 0
+mesh = SubResource("mesh_7")
+
+[node name="FlowerC" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -17.5, 0.15, 15.5)
+cast_shadow = 0
+mesh = SubResource("mesh_8")

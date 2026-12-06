@@ -109,7 +109,7 @@ func test_delivery_can_be_solved_and_only_counts_the_delivery() -> void:
 	build_delivery(main)
 	main.simulation.start_test()
 	runner.check(main.simulation.get_vehicle_bodies().size() == 1, "the chassis should be the one vehicle (got %d)" % main.simulation.get_vehicle_bodies().size())
-	runner.check(main.simulation.get_focus_body() == main.simulation.get_cart(), "the camera should follow the test cart")
+	runner.check(main.simulation.get_focus_body() == main.simulation.get_vehicle_bodies()[0], "in a delivery the camera should follow the player's cart")
 	main.simulation.stop_test()
 	var result: ChallengeEvaluator.Result = await _run(main)
 	runner.check(result == ChallengeEvaluator.Result.SUCCESS, "the delivery wasn't pushed to the flag (got %s: %s)" % [_name(result), main.evaluator.message])

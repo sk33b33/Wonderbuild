@@ -66,15 +66,18 @@ func get_vehicle_bodies() -> Array[RigidBody3D]:
 	return _vehicle_bodies
 
 
-## What the camera and sounds follow during a test: the test cart, or else
-## the first player-built vehicle. Null outside a test.
+## What the camera and sounds follow during a test: the player's own cart in
+## a delivery challenge, otherwise the test cart (or else the first player-built
+## vehicle). Null outside a test.
 func get_focus_body() -> RigidBody3D:
-	if _cart != null and is_instance_valid(_cart):
-		return _cart
+	var delivery: bool = _evaluator.challenge != null and _evaluator.challenge.objective_type == &"delivery_reaches_goal"
+	var cart: RigidBody3D = _cart if _cart != null and is_instance_valid(_cart) else null
+	if cart != null and not delivery:
+		return cart
 	for body: RigidBody3D in _vehicle_bodies:
 		if is_instance_valid(body):
 			return body
-	return null
+	return cart
 
 
 ## Temporary physics bodies of the current test (for tests and debugging).

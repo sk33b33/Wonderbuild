@@ -1,0 +1,158 @@
+[gd_scene load_steps=18 format=3]
+
+[sub_resource type="StandardMaterial3D" id="mat_brass"]
+albedo_color = Color(0.82, 0.64, 0.3, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="mat_steel"]
+albedo_color = Color(0.62, 0.66, 0.72, 1)
+roughness = 0.8
+
+[sub_resource type="CylinderMesh" id="mesh_0"]
+material = SubResource("mat_steel")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 3
+radial_segments = 12
+rings = 1
+
+[sub_resource type="CylinderMesh" id="mesh_1"]
+material = SubResource("mat_brass")
+top_radius = 1.0
+bottom_radius = 1.0
+height = 0.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="mesh_2"]
+material = SubResource("mat_brass")
+size = Vector3(0.2, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_3"]
+material = SubResource("mat_brass")
+size = Vector3(0.2, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_4"]
+material = SubResource("mat_brass")
+size = Vector3(0.2, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_5"]
+material = SubResource("mat_brass")
+size = Vector3(0.2, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_6"]
+material = SubResource("mat_brass")
+size = Vector3(0.2, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_7"]
+material = SubResource("mat_brass")
+size = Vector3(0.2, 0.25, 0.25)
+
+[sub_resource type="CylinderMesh" id="mesh_8"]
+material = SubResource("mat_steel")
+top_radius = 0.6
+bottom_radius = 0.6
+height = 0.2
+radial_segments = 12
+rings = 1
+
+[sub_resource type="BoxMesh" id="mesh_9"]
+material = SubResource("mat_steel")
+size = Vector3(0.2, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_10"]
+material = SubResource("mat_steel")
+size = Vector3(0.2, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_11"]
+material = SubResource("mat_steel")
+size = Vector3(0.2, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_12"]
+material = SubResource("mat_steel")
+size = Vector3(0.2, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_13"]
+material = SubResource("mat_steel")
+size = Vector3(0.2, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="mesh_14"]
+material = SubResource("mat_steel")
+size = Vector3(0.2, 0.25, 0.25)
+
+[node name="GeargardenDecor" type="Node3D"]
+
+[node name="GearPost" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.5, 1.5, -12)
+cast_shadow = 0
+mesh = SubResource("mesh_0")
+
+[node name="Gear0" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0, 1.0, 0, -1.0, 0.0, 0, 0, 0, 1, 18.3, 2.2, -12.0)
+cast_shadow = 0
+mesh = SubResource("mesh_1")
+
+[node name="Gear0Tooth0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 2.2, -11.0)
+cast_shadow = 0
+mesh = SubResource("mesh_2")
+
+[node name="Gear0Tooth1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 3.0660254037844386, -11.5)
+cast_shadow = 0
+mesh = SubResource("mesh_3")
+
+[node name="Gear0Tooth2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 3.066025403784439, -12.5)
+cast_shadow = 0
+mesh = SubResource("mesh_4")
+
+[node name="Gear0Tooth3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 2.2, -13.0)
+cast_shadow = 0
+mesh = SubResource("mesh_5")
+
+[node name="Gear0Tooth4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 1.3339745962155618, -12.5)
+cast_shadow = 0
+mesh = SubResource("mesh_6")
+
+[node name="Gear0Tooth5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 1.3339745962155616, -11.5)
+cast_shadow = 0
+mesh = SubResource("mesh_7")
+
+[node name="Gear1" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0, 1.0, 0, -1.0, 0.0, 0, 0, 0, 1, 18.3, 1.0, -13.4)
+cast_shadow = 0
+mesh = SubResource("mesh_8")
+
+[node name="Gear1Tooth0" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 1.0, -12.8)
+cast_shadow = 0
+mesh = SubResource("mesh_9")
+
+[node name="Gear1Tooth1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 1.519615242270663, -13.1)
+cast_shadow = 0
+mesh = SubResource("mesh_10")
+
+[node name="Gear1Tooth2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 1.5196152422706632, -13.700000000000001)
+cast_shadow = 0
+mesh = SubResource("mesh_11")
+
+[node name="Gear1Tooth3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 1.0, -14.0)
+cast_shadow = 0
+mesh = SubResource("mesh_12")
+
+[node name="Gear1Tooth4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 0.480384757729337, -13.700000000000001)
+cast_shadow = 0
+mesh = SubResource("mesh_13")
+
+[node name="Gear1Tooth5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3, 0.48038475772933686, -13.1)
+cast_shadow = 0
+mesh = SubResource("mesh_14")
