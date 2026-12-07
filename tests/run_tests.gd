@@ -3,7 +3,8 @@ extends SceneTree
 ## Run: godot --headless --path . -s res://tests/run_tests.gd
 ## Loads every tests/test_*.gd, calls each method whose name starts with
 ## "test_" (awaiting it, so tests may wait for frames), and exits with code 1
-## if any check failed.
+## if any check failed. To run only some files, set TEST_ONLY to part of their
+## names (e.g. TEST_ONLY=world_look); the full suite is the default.
 
 const TEST_DIR: String = "res://tests"
 
@@ -27,8 +28,11 @@ func _run_all() -> void:
 	var files: PackedStringArray = DirAccess.get_files_at(TEST_DIR)
 	files.sort()
 	var test_count: int = 0
+	var only: String = OS.get_environment("TEST_ONLY")
 	for file: String in files:
 		if not (file.begins_with("test_") and file.ends_with(".gd")):
+			continue
+		if only != "" and not file.contains(only):
 			continue
 		var script: GDScript = load(TEST_DIR.path_join(file))
 		var suite: Object = script.new()

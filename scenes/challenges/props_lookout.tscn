@@ -1,15 +1,13 @@
 [gd_scene load_steps=7 format=3]
 
-[sub_resource type="StandardMaterial3D" id="mat_bank"]
-albedo_color = Color(0.78, 0.66, 0.48, 1)
-roughness = 0.8
+[ext_resource type="Material" path="res://resources/materials/ground_bank.tres" id="ext_ground2"]
 
 [sub_resource type="StandardMaterial3D" id="mat_wood"]
 albedo_color = Color(0.62, 0.44, 0.3, 1)
 roughness = 0.8
 
 [sub_resource type="BoxMesh" id="mesh_0"]
-material = SubResource("mat_bank")
+material = ExtResource("ext_ground2")
 size = Vector3(6, 2, 6)
 
 [sub_resource type="BoxShape3D" id="shape_0"]

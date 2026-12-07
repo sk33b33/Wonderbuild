@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Look:** brighter, cleaner colours; a soft-edged island with grassy tiles and layered soil, a sandy beach you can
+  walk on, and a turquoise sea with foam and gentle ripples (still with Reduced motion).
 - **Sound:** original sound effects for building, undo/redo, tests, results and buttons, made for this project;
   the cart purrs while it drives. Try-again sounds are gentle. Volume sliders work per kind of sound.
 - **Challenges:** three new ones (The long crossing, Up to the lookout, Delivery run) and Menu → Challenges to

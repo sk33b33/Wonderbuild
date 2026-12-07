@@ -168,6 +168,7 @@ func _apply_setting(key: StringName) -> void:
 			UiTheme.apply(ui_theme, settings.get_value(key))
 		&"reduced_motion":
 			player.reduced_motion = settings.get_value(key)
+			($World as WorldLook).set_reduced_motion(settings.get_value(key))
 		&"look_sensitivity":
 			player.look_sensitivity_scale = settings.get_value(key)
 		&"invert_y":

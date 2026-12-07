@@ -10,7 +10,8 @@ Priority: `P0` critical, `P1` important, `P2` later.
 - **M1 Build loop:** WB-005 to WB-011
 - **M2 Test and persist:** WB-012 to WB-016
 - **M3 Vertical slice polish:** WB-017 to WB-021
-- **M4 Expansion (deferred):** WB-022+
+- **M4 Expansion (deferred):** WB-022 to WB-028
+- **M5 Look and feel:** WB-029 to WB-031 (owner, 2026-12-07: "going forward let's get the game looking better"). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 | ID | Pri | Status | Depends | Task | Acceptance criteria |
 |---|---|---|---|---|---|
@@ -42,6 +43,9 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-026 | P1 | DONE | WB-021 | Sound effects and captions | Original sounds for build, undo, test, results and UI; volumes per bus; captions show every meaningful sound as text |
 | WB-027 | P1 | DONE | WB-014 | More challenges and a challenge picker | 2+ new challenges with several solutions each; pick any challenge any time; progress kept |
 | WB-028 | P2 | DONE | WB-019 | Fix open bug-bash items BUG-006 to BUG-008 | Each fixed with a regression test or closed with a reason |
+| WB-029 | P1 | DONE | WB-021 | Look pass 1: lighting, sky, sea and island | Colours read true on the Mobile renderer (no grey veil); soft-edged island with beach and sea; same look on the Compatibility fallback; nothing new costs more than a few draw calls; reduced motion stills the sea |
+| WB-030 | P1 | TODO | WB-029 | Look pass 2: toy parts, test cart and builder character | Parts have soft edges and toy materials and stay readable (shape and colour) in build and test; a builder character instead of a capsule; collision and snapping unchanged |
+| WB-031 | P1 | TODO | WB-029 | Look pass 3: interface style | One warm, rounded style for HUD and menus; solid readable menus; high contrast and focus outline kept; fits phone screens at 100–150% |
 
 ## Task completion format
 For each task append:
@@ -246,3 +250,16 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Fixed:** `ModalMenu` puts every menu's content in a scroll area sized to the screen and adds a two-press confirm button helper. Game menu: Restart tutorial and Clear island (one undoable step; stops a running test; player goes back to the start). Challenges menu: Start over (`ProgressService.reset()` clears Done marks and hidden themes, keeps the current challenge; themes refresh).
 - **Tests:** `tests/test_resets.gd` (4 tests). Editor check exit 0; tests 100 / 1112 checks / 0 failed; launch check exit 0.
 - **Not verified on the device:** needs the owner to try it on the phone.
+
+### WB-029 completion log (2026-12-07)
+- **Owner request:** no sharing or co-op for now; make the game look better. Split into WB-029 (world), WB-030 (parts, cart, character), WB-031 (interface).
+- **What was wrong (measured, not guessed):** screenshots with the real Mobile renderer (Vulkan, software driver) showed everything dark and murky (orange character brown, sand banks grey, grass teal) because the ACES tonemap and weak sun crushed the colours. The OpenGL fallback was the opposite: washed out to near white. A grey band sat on the horizon where the sky's ground colour met the sea.
+- **Lighting:** filmic tonemap with white point 3, light contrast and saturation lift, warmer and stronger sun from the front-left (shapes show three tones), less ambient, light distance haze. Sky ground colours now match the sea, so the horizon band is gone. Chosen from side-by-side variant renders.
+- **Island:** new `RoundedBox` mesh builder (`scripts/render/rounded_box.gd`) and generator `tools/make_meshes.gd` (meshes saved in `resources/meshes/`, nothing built at run time). The island, banks and ramp have soft edges; `shaders/toy_ground.gdshader` gives grass tops with soft 2 m tiles, a grass lip and layered soil sides (a cut-away toy diorama). A walkable sand beach rings the island, so walking off the edge no longer drops you into the sea to respawn.
+- **Sea:** `shaders/sea.gdshader` on a 1.6 km quad: turquoise shallows fading to deep blue, shore foam and slow ripples moving out, swell only near the camera. Settings → Reduced motion stills it.
+- **Fallback renderer:** `WorldLook` (`scripts/world/world_look.gd`, root of the island scene) gives the Compatibility renderer its own exposure (linear tonemap, dimmer sun and ambient) on a copy of the environment, so both renderers look alike.
+- **Challenge ground:** long crossing and lookout banks use the island's ground material (`tools/make_scenery.py` regenerated); river water is brighter.
+- **Cost:** two extra meshes (beach, sea already existed) and two small shaders without textures; island meshes are 384 vertices each.
+- **Tests:** `tests/test_world_look.gd` (5 tests: rounded boxes face out with the exact surface area, meshes match their collision boxes, walking off the edge lands on the beach, reduced motion stills the sea, the fallback look doesn't change the saved environment). `tests/run_tests.gd` can now run some files only (`TEST_ONLY=name`).
+- **Commands:** `godot --headless --path . --editor --quit` exit 0; `godot --headless --path . -s res://tests/run_tests.gd` exit 0, 105 tests / 1136 checks / 0 failed; `godot --headless --path . --quit-after 120` exit 0.
+- **Limitations:** the software Vulkan driver here breaks lighting whenever sun shadows are on, so Mobile screenshots were taken with shadows off and shadows checked on the OpenGL renderer; the owner should confirm the look on the phone. Mobile GPU cost of the two shaders not measured on a device.

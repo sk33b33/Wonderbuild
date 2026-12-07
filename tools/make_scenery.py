@@ -10,17 +10,20 @@ Everything is made here, so there are no third-party assets.
 import os
 
 MATS = {
-    "bank": (0.78, 0.66, 0.48), "stone": (0.66, 0.66, 0.70), "water": (0.26, 0.56, 0.78),
+    "bank": (0.78, 0.66, 0.48), "stone": (0.66, 0.66, 0.70), "water": (0.24, 0.66, 0.86),
     "wood": (0.62, 0.44, 0.30), "stripe": (0.98, 0.85, 0.30), "leaf": (0.30, 0.62, 0.32),
     "petal": (0.98, 0.62, 0.72), "reed": (0.55, 0.68, 0.32), "lily": (0.36, 0.70, 0.40),
     "red": (0.92, 0.36, 0.32), "blue": (0.36, 0.56, 0.95), "yellow": (0.98, 0.82, 0.30),
     "brass": (0.82, 0.64, 0.30), "steel": (0.62, 0.66, 0.72), "cloud": (0.97, 0.97, 1.0),
     "white": (0.95, 0.95, 0.92),
 }
+# Shared materials saved as resources (WB-029): grass-topped ground whose top is at y = 2,
+# matching the island's banks.
+EXT_MATS = {"ground2": "res://resources/materials/ground_bank.tres"}
 
 
 def mesh_res(i, kind, size, mat):
-    head = f'[sub_resource type="{ {"box": "BoxMesh", "cyl": "CylinderMesh", "cone": "CylinderMesh", "ball": "SphereMesh"}[kind] }" id="mesh_{i}"]\nmaterial = SubResource("mat_{mat}")\n'
+    head = f'[sub_resource type="{ {"box": "BoxMesh", "cyl": "CylinderMesh", "cone": "CylinderMesh", "ball": "SphereMesh"}[kind] }" id="mesh_{i}"]\nmaterial = {f'ExtResource("ext_{mat}")' if mat in EXT_MATS else f'SubResource("mat_{mat}")'}\n'
     if kind == "box":
         return head + f"size = Vector3({size[0]}, {size[1]}, {size[2]})\n"
     if kind in ("cyl", "cone"):
@@ -46,8 +49,10 @@ def basis(rot):
 def scene(path, root, items, solid_default=False):
     """items: (name, kind, center, size, mat[, solid[, rot]])"""
     items = [tuple(it) + (solid_default, None)[len(it) - 5:] if len(it) < 7 else it for it in items]
-    mats = sorted({it[4] for it in items})
+    mats = sorted({it[4] for it in items if it[4] not in EXT_MATS})
+    exts = sorted({it[4] for it in items if it[4] in EXT_MATS})
     subs = [f'[sub_resource type="StandardMaterial3D" id="mat_{m}"]\nalbedo_color = Color({MATS[m][0]}, {MATS[m][1]}, {MATS[m][2]}, 1)\nroughness = {0.15 if m == "water" else 0.8}\n' for m in mats]
+    ext_lines = [f'[ext_resource type="Material" path="{EXT_MATS[m]}" id="ext_{m}"]\n' for m in exts]
     nodes = [f'[node name="{root}" type="Node3D"]\n']
     for i, (name, kind, c, size, mat, solid, rot) in enumerate(items):
         subs.append(mesh_res(i, kind, size, mat))
@@ -61,7 +66,8 @@ def scene(path, root, items, solid_default=False):
             nodes.append(f'[node name="{name}" type="MeshInstance3D" parent="."]\ntransform = {t}\ncast_shadow = 0\nmesh = SubResource("mesh_{i}")\n')
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w") as f:
-        f.write(f"[gd_scene load_steps={len(subs) + 1} format=3]\n\n" + "\n".join(subs) + "\n" + "\n".join(nodes))
+        head = f"[gd_scene load_steps={len(subs) + len(ext_lines) + 1} format=3]\n\n"
+        f.write(head + ("".join(ext_lines) + "\n" if ext_lines else "") + "\n".join(subs) + "\n" + "\n".join(nodes))
     print(path)
 
 
@@ -73,13 +79,13 @@ def tree(name, x, z, h=2.2, leaf="leaf"):
 def main():
     # --- Challenge ground ---------------------------------------------------------
     scene("scenes/challenges/props_long_crossing.tscn", "LongCrossingProps", [
-        ("WestShore", "box", (2.5, 1, 13), (5, 2, 6), "bank", True),
+        ("WestShore", "box", (2.5, 1, 13), (5, 2, 6), "ground2", True),
         ("StepPillar", "box", (10, 1, 13), (1.5, 2, 1.5), "stone", True),
-        ("EastShore", "box", (17.5, 1, 13), (5, 2, 6), "bank", True),
+        ("EastShore", "box", (17.5, 1, 13), (5, 2, 6), "ground2", True),
         ("River", "box", (10, 0.02, 13), (10, 0.04, 6), "water", False),
     ])
     scene("scenes/challenges/props_lookout.tscn", "LookoutProps", [
-        ("Lookout", "box", (14, 1, 12), (6, 2, 6), "bank", True),
+        ("Lookout", "box", (14, 1, 12), (6, 2, 6), "ground2", True),
         ("LookoutRail", "box", (16.85, 2.35, 12), (0.3, 0.7, 6), "wood", True),
     ])
     scene("scenes/challenges/props_delivery.tscn", "DeliveryProps", [

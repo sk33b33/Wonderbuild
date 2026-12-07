@@ -1,9 +1,23 @@
-[gd_scene load_steps=16 format=3]
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world_look.gd" id="0_look"]
+[ext_resource type="ArrayMesh" path="res://resources/meshes/world_island.res" id="1_island"]
+[ext_resource type="ArrayMesh" path="res://resources/meshes/world_beach.res" id="2_beach"]
+[ext_resource type="ArrayMesh" path="res://resources/meshes/world_bank.res" id="3_bank"]
+[ext_resource type="ArrayMesh" path="res://resources/meshes/world_ramp.res" id="4_ramp"]
+[ext_resource type="Material" path="res://resources/materials/ground_island.tres" id="5_ground"]
+[ext_resource type="Material" path="res://resources/materials/ground_bank.tres" id="6_bank"]
+[ext_resource type="Material" path="res://resources/materials/sea.tres" id="7_sea"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
-sky_top_color = Color(0.34, 0.56, 0.86, 1)
-sky_horizon_color = Color(0.74, 0.84, 0.92, 1)
-ground_horizon_color = Color(0.74, 0.84, 0.92, 1)
+sky_top_color = Color(0.22, 0.48, 0.86, 1)
+sky_horizon_color = Color(0.72, 0.86, 0.96, 1)
+sky_curve = 0.12
+ground_bottom_color = Color(0.1, 0.34, 0.52, 1)
+ground_horizon_color = Color(0.5, 0.74, 0.86, 1)
+ground_curve = 0.04
+sun_angle_max = 20.0
+sun_curve = 0.12
 
 [sub_resource type="Sky" id="Sky_main"]
 sky_material = SubResource("ProceduralSkyMaterial_sky")
@@ -12,59 +26,59 @@ sky_material = SubResource("ProceduralSkyMaterial_sky")
 background_mode = 2
 sky = SubResource("Sky_main")
 ambient_light_source = 3
-ambient_light_sky_contribution = 0.6
+ambient_light_color = Color(0.78, 0.84, 0.95, 1)
+ambient_light_sky_contribution = 0.5
+ambient_light_energy = 0.65
 reflected_light_source = 2
-tonemap_mode = 3
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grass"]
-albedo_color = Color(0.45, 0.72, 0.36, 1)
-roughness = 0.9
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bank"]
-albedo_color = Color(0.78, 0.66, 0.48, 1)
-roughness = 0.85
+tonemap_mode = 2
+tonemap_white = 3.0
+fog_enabled = true
+fog_light_color = Color(0.72, 0.84, 0.95, 1)
+fog_density = 0.0015
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_contrast = 1.1
+adjustment_saturation = 1.1
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ramp"]
-albedo_color = Color(0.86, 0.74, 0.55, 1)
-roughness = 0.8
+albedo_color = Color(0.84, 0.62, 0.40, 1)
+roughness = 0.7
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_water"]
-albedo_color = Color(0.26, 0.56, 0.78, 1)
-roughness = 0.15
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sand"]
+albedo_color = Color(0.96, 0.86, 0.62, 1)
+roughness = 0.9
 
-[sub_resource type="BoxMesh" id="BoxMesh_ground"]
-material = SubResource("StandardMaterial3D_grass")
-size = Vector3(40, 1, 40)
+[sub_resource type="BoxShape3D" id="BoxShape3D_beach"]
+size = Vector3(44, 1, 44)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sea"]
+size = Vector2(1600, 1600)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ground"]
 size = Vector3(40, 1, 40)
 
-[sub_resource type="BoxMesh" id="BoxMesh_bank"]
-material = SubResource("StandardMaterial3D_bank")
-size = Vector3(12, 2, 10)
-
 [sub_resource type="BoxShape3D" id="BoxShape3D_bank"]
 size = Vector3(12, 2, 10)
-
-[sub_resource type="BoxMesh" id="BoxMesh_ramp"]
-material = SubResource("StandardMaterial3D_ramp")
-size = Vector3(4, 0.4, 8.25)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ramp"]
 size = Vector3(4, 0.4, 8.25)
 
-[sub_resource type="PlaneMesh" id="PlaneMesh_water"]
-material = SubResource("StandardMaterial3D_water")
-size = Vector2(200, 200)
-
-[node name="WorldTestIsland" type="Node3D"]
+[node name="WorldTestIsland" type="Node3D" node_paths=PackedStringArray("environment", "sun", "sea")]
+script = ExtResource("0_look")
+environment = NodePath("WorldEnvironment")
+sun = NodePath("Sun")
+sea = NodePath("Water")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_main")
 
 [node name="Sun" type="DirectionalLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.6427876, 0.7660444, 0, -0.7660444, 0.6427876, 0, 20, 0)
-light_energy = 0.9
+transform = Transform3D(0.707107, 0.547885, -0.447015, 0, 0.632175, 0.774826, 0.707107, -0.547885, 0.447015, 0, 20, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.5
+shadow_bias = 0.05
+shadow_normal_bias = 1.5
+shadow_blur = 1.5
 shadow_enabled = true
 directional_shadow_mode = 1
 directional_shadow_max_distance = 45.0
@@ -73,7 +87,9 @@ directional_shadow_max_distance = 45.0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 
 [node name="Mesh" type="MeshInstance3D" parent="Ground"]
-mesh = SubResource("BoxMesh_ground")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+mesh = ExtResource("1_island")
+surface_material_override/0 = ExtResource("5_ground")
 
 [node name="Collision" type="CollisionShape3D" parent="Ground"]
 shape = SubResource("BoxShape3D_ground")
@@ -82,7 +98,8 @@ shape = SubResource("BoxShape3D_ground")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9, 1, -8)
 
 [node name="Mesh" type="MeshInstance3D" parent="WestBank"]
-mesh = SubResource("BoxMesh_bank")
+mesh = ExtResource("3_bank")
+surface_material_override/0 = ExtResource("6_bank")
 
 [node name="Collision" type="CollisionShape3D" parent="WestBank"]
 shape = SubResource("BoxShape3D_bank")
@@ -91,7 +108,8 @@ shape = SubResource("BoxShape3D_bank")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1, -8)
 
 [node name="Mesh" type="MeshInstance3D" parent="EastBank"]
-mesh = SubResource("BoxMesh_bank")
+mesh = ExtResource("3_bank")
+surface_material_override/0 = ExtResource("6_bank")
 
 [node name="Collision" type="CollisionShape3D" parent="EastBank"]
 shape = SubResource("BoxShape3D_bank")
@@ -100,14 +118,27 @@ shape = SubResource("BoxShape3D_bank")
 transform = Transform3D(1, 0, 0, 0, 0.9701425, -0.2425356, 0, 0.2425356, 0.9701425, -9, 0.85, 1)
 
 [node name="Mesh" type="MeshInstance3D" parent="WestRamp"]
-mesh = SubResource("BoxMesh_ramp")
+mesh = ExtResource("4_ramp")
+surface_material_override/0 = SubResource("StandardMaterial3D_ramp")
 
 [node name="Collision" type="CollisionShape3D" parent="WestRamp"]
 shape = SubResource("BoxShape3D_ramp")
 
+[node name="Beach" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.85, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Beach"]
+mesh = ExtResource("2_beach")
+surface_material_override/0 = SubResource("StandardMaterial3D_sand")
+
+[node name="Collision" type="CollisionShape3D" parent="Beach"]
+shape = SubResource("BoxShape3D_beach")
+
 [node name="Water" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6, 0)
-mesh = SubResource("PlaneMesh_water")
+cast_shadow = 0
+mesh = SubResource("PlaneMesh_sea")
+surface_material_override/0 = ExtResource("7_sea")
 
 [node name="PlayerSpawn" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 8)

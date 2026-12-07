@@ -1,10 +1,10 @@
 # Progress Log
 
 ## Current milestone
-M4 expansion (WB-022 to WB-028) done on top of slice 0.1.0; owner review next
+M5 look and feel (WB-029 to WB-031). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 ## Current task
-None in progress. Waiting for the owner: try the new build, review the co-op and sharing designs
+WB-030 (toy parts, test cart and builder character) next; WB-029 done
 
 ## Completed
 - Initial design/production kit generated.
@@ -84,6 +84,12 @@ None in progress. Waiting for the owner: try the new build, review the co-op and
 - BUG-009: the part preview no longer judders or slips off the crosshair while aiming on phones.
 - BUG-010: menus scroll on phone screens (Restart tutorial was off screen); new Clear island (asks first, undoable) and Challenges → Start over.
 - Editor check, launch check and 100 headless tests (1112 checks) pass on Godot 4.5.1.
+
+### 2026-12-07 — WB-029 look pass 1: lighting, sky, sea and island
+- Owner: "No share build or co-op for now ... let's get the game looking better." Planned WB-029 to WB-031.
+- Lighting retuned from side-by-side renders on the real Mobile renderer (colours were dark and murky) and the OpenGL fallback (washed out); both now match.
+- Island with soft edges, grass tiles and layered soil sides, a walkable beach ring, and a stylised sea with shore foam and ripples.
+- Editor check, launch check and 105 headless tests (1136 checks) pass on Godot 4.5.1.
 
 ## Next action
 Owner: rebuild with `tools/export.sh` (or press F5 in Godot 4.5.1) and try the new challenges, visitors, themes and sounds on the phone; say if any sound is too loud or quiet. Then answer the questions at the end of `docs/design/COOP_PROPOSAL.md` and `docs/design/BLUEPRINT_SHARING.md`. Suggested next build task after that: blueprint sharing phase A (local export/import, no server).

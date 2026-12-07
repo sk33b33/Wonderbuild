@@ -66,3 +66,15 @@ Saves (`saves/`) and settings (`settings.cfg`) live in Godot's user folder:
   arm64-v8a, target SDK 35.
 - **Not verified:** running the Windows .exe or installing the APK on a phone (no Windows machine or phone in the
   container). Do that first: `docs/MANUAL_QA.md`, `docs/PERFORMANCE.md` "Device checks".
+
+## Screenshots for look changes
+`tools/screenshots.gd` takes the same five views every time (near, build, test, island, menu), so look changes
+can be compared before and after. It needs a display; on a server use `xvfb-run`:
+```
+xvfb-run godot --path . --resolution 1280x720 -s res://tools/screenshots.gd                      # Mobile renderer
+xvfb-run godot --path . --rendering-method gl_compatibility --resolution 1280x720 -s res://tools/screenshots.gd
+```
+Pictures go to `SHOTDIR` (default `user://screenshots`). Without a GPU, the Mobile renderer can run on Mesa's
+software Vulkan driver (`mesa-vulkan-drivers`, `VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/lvp_icd.json`), but that
+driver breaks lighting when sun shadows are on: set `NOSHADOW=1` there and check shadows with the Compatibility
+renderer or on a device.
