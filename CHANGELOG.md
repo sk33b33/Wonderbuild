@@ -3,6 +3,8 @@
 ## Unreleased
 - **Look:** brighter, cleaner colours; a soft-edged island with grassy tiles and layered soil, a sandy beach you can
   walk on, and a turquoise sea with foam and gentle ripples (still with Reduced motion).
+- **Interface:** navy panels with cream buttons that press down, yellow for what's selected, clear on/off switches,
+  and a picture of each part in the palette. High contrast is unchanged.
 - **Toys:** parts have soft rounded edges and a toy finish, wheels have real tyres, the test cart has lights and a
   pennant, and you're now a little builder in a hard hat who walks properly. Visitors got faces and hats.
 - **Sound:** original sound effects for building, undo/redo, tests, results and buttons, made for this project;

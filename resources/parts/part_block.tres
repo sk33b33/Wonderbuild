@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="PartDefinition" load_steps=10 format=3]
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=11 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/icons/part_block.png" id="9_icon"]
 [ext_resource type="Script" path="res://scripts/construction/part_connector.gd" id="1_paf50"]
 [ext_resource type="PackedScene" path="res://scenes/parts/part_block.tscn" id="2_ut5e6"]
 [ext_resource type="Script" path="res://scripts/construction/part_definition.gd" id="3_xh3mf"]
@@ -37,6 +38,7 @@ normal = Vector3(0, 0, -1)
 script = ExtResource("3_xh3mf")
 part_id = &"block"
 display_name = "Block"
+icon = ExtResource("9_icon")
 scene = ExtResource("2_ut5e6")
 connectors = Array[ExtResource("1_paf50")]([SubResource("Resource_stcmq"), SubResource("Resource_5vyw1"), SubResource("Resource_xdkkh"), SubResource("Resource_r5a6w"), SubResource("Resource_froyv"), SubResource("Resource_rte5r")])
 mass = 2.0

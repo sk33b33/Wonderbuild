@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="PartDefinition" load_steps=16 format=3]
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=17 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/icons/part_panel.png" id="9_icon"]
 [ext_resource type="Script" path="res://scripts/construction/part_connector.gd" id="1_lwu83"]
 [ext_resource type="PackedScene" path="res://scenes/parts/part_panel.tscn" id="2_qdnlo"]
 [ext_resource type="Script" path="res://scripts/construction/part_definition.gd" id="3_trfdj"]
@@ -64,6 +65,7 @@ normal = Vector3(0, -1, 0)
 script = ExtResource("3_trfdj")
 part_id = &"panel"
 display_name = "Panel"
+icon = ExtResource("9_icon")
 scene = ExtResource("2_qdnlo")
 size = Vector3(2, 0.2, 2)
 connectors = Array[ExtResource("1_lwu83")]([SubResource("Resource_7b757"), SubResource("Resource_3fuvm"), SubResource("Resource_53kv0"), SubResource("Resource_a73pv"), SubResource("Resource_1hvwo"), SubResource("Resource_eg5vf"), SubResource("Resource_ls040"), SubResource("Resource_va2pp"), SubResource("Resource_c8im4"), SubResource("Resource_6e258"), SubResource("Resource_f6uh7"), SubResource("Resource_v6eqm")])

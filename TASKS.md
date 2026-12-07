@@ -45,7 +45,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-028 | P2 | DONE | WB-019 | Fix open bug-bash items BUG-006 to BUG-008 | Each fixed with a regression test or closed with a reason |
 | WB-029 | P1 | DONE | WB-021 | Look pass 1: lighting, sky, sea and island | Colours read true on the Mobile renderer (no grey veil); soft-edged island with beach and sea; same look on the Compatibility fallback; nothing new costs more than a few draw calls; reduced motion stills the sea |
 | WB-030 | P1 | DONE | WB-029 | Look pass 2: toy parts, test cart and builder character | Parts have soft edges and toy materials and stay readable (shape and colour) in build and test; a builder character instead of a capsule; collision and snapping unchanged |
-| WB-031 | P1 | TODO | WB-029 | Look pass 3: interface style | One warm, rounded style for HUD and menus; solid readable menus; high contrast and focus outline kept; fits phone screens at 100–150% |
+| WB-031 | P1 | DONE | WB-029 | Look pass 3: interface style | One warm, rounded style for HUD and menus; solid readable menus; high contrast and focus outline kept; fits phone screens at 100–150% |
 
 ## Task completion format
 For each task append:
@@ -274,3 +274,15 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Tests:** `tests/test_toy_look.gd` (4 tests: the ramp mesh matches the prism and faces out, every part looks the size it is with the toy material and no inward faces, the placement preview still replaces the toy material, the builder is the right height, swings its legs when walking and not with reduced motion).
 - **Commands:** `godot --headless --path . --editor --quit` exit 0; `godot --headless --path . -s res://tests/run_tests.gd` exit 0, 109 tests / 1168 checks / 0 failed; `godot --headless --path . --quit-after 120` exit 0; `xvfb-run godot --path . --rendering-method gl_compatibility -s res://tests/profile.gd` (table above).
 - **Limitations:** not seen on a phone yet; Mobile screenshots here have shadows off (software Vulkan limit, see WB-029).
+
+### WB-031 completion log (2026-12-07)
+- **Style** (`scripts/ui/ui_theme.gd`): deep navy rounded panels with a soft shadow and white text; cream "toy key" buttons with navy text and a darker bottom edge that flattens when pressed; hard-hat yellow for the selected part, pressed buttons, slider fill and menu titles; the engine font made bolder for buttons (`FontVariation`, no new font). Menus dim the world with a navy tint. All text measured at WCAG AA contrast (4.5:1) or better.
+- **Readability fixes found on the way:** the engine's switch icons vanished on navy, so Settings switches now use drawn icons (yellow with a tick when on, slate when off; faded when disabled). The focus ring was cut off by scroll areas; menus now keep 10 px round their buttons and HUD columns don't clip while everything fits.
+- **Two-press buttons** (Clear island, Start over) turn coral once pressed, back to cream when the menu reopens; in high contrast a thick border shows it instead of colour.
+- **Part palette:** each part has a small picture in its toy colour (`assets/icons/part_*.png`, drawn by `tools/make_icons.py` with Pillow, which isn't shipped); the `> ` marker for the current part stays, so it isn't shown by colour alone.
+- **High contrast** is unchanged (black and white), so players who need it lose nothing.
+- **Test runner:** a test file that fails to parse now counts as a failure and the run carries on; before, the runner hung.
+- **Tests:** `tests/test_ui_look.gd` (5 tests: contrast of button and panel text, pressed keys sit lower, switch icons set, high contrast still replaces the style, every part has a palette picture, armed buttons turn coral and reset, focus ring not cut off). The existing phone-screen test (`test_resets.gd`) still passes at 100% and 150%.
+- **Room for the game:** button and panel padding kept slim; the status line no longer makes the top row taller than its buttons; the tutorial box uses tighter padding (`TipPanel`) so it still goes compact only on crowded screens (`test_bug_008` passes). The high-contrast test now checks the label outline, which only high contrast has.
+- **Checks:** editor check (exit 0), launch check (exit 0) and 114 headless tests (1202 checks, 0 failed) on Godot 4.5.1.
+- **Limitations:** checked in screenshots at 1280×720 and 2400×1080 (tests), not yet on the phone.

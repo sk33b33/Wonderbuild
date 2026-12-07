@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="PartDefinition" load_steps=14 format=3]
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=15 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/icons/part_long_beam.png" id="9_icon"]
 [ext_resource type="Script" path="res://scripts/construction/part_connector.gd" id="1_2lsbu"]
 [ext_resource type="PackedScene" path="res://scenes/parts/part_long_beam.tscn" id="2_17vc8"]
 [ext_resource type="Script" path="res://scripts/construction/part_definition.gd" id="3_101gv"]
@@ -54,6 +55,7 @@ normal = Vector3(0, -1, 0)
 script = ExtResource("3_101gv")
 part_id = &"long_beam"
 display_name = "Long beam"
+icon = ExtResource("9_icon")
 scene = ExtResource("2_17vc8")
 size = Vector3(4, 0.5, 0.5)
 connectors = Array[ExtResource("1_2lsbu")]([SubResource("Resource_fi4sm"), SubResource("Resource_2hv04"), SubResource("Resource_s4lfc"), SubResource("Resource_5vblb"), SubResource("Resource_n7cm6"), SubResource("Resource_k1l47"), SubResource("Resource_powum"), SubResource("Resource_tryxh"), SubResource("Resource_sc0gp"), SubResource("Resource_0mpbw")])

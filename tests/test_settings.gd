@@ -121,7 +121,8 @@ func test_settings_reach_the_game() -> void:
 	var main: Main = Helpers.spawn_main(runner)
 	await _frames()
 	main.settings.set_value(&"high_contrast", true)
-	runner.check(main.ui_theme.has_stylebox(&"normal", &"Button") and main.build_hud.theme == main.ui_theme,
+	# Only the high-contrast style outlines label text (the toy style styles buttons too).
+	runner.check(main.ui_theme.get_constant(&"outline_size", &"Label") > 0 and main.build_hud.theme == main.ui_theme,
 		"high contrast didn't reach the shared theme")
 	main.settings.set_value(&"ui_scale", 1.3)
 	runner.check(is_equal_approx(main.get_tree().root.content_scale_factor, 1.3), "interface size not applied")
@@ -142,7 +143,7 @@ func test_settings_reach_the_game() -> void:
 	await _frames(2)
 	runner.check(not main.player.is_orbiting_with_mouse(), "second click should stop toggle look")
 	main.settings.set_value(&"high_contrast", false)
-	runner.check(not main.ui_theme.has_stylebox(&"normal", &"Button"), "high contrast didn't turn off")
+	runner.check(main.ui_theme.get_constant(&"outline_size", &"Label") == 0, "high contrast didn't turn off")
 	main.free()
 	runner.root.content_scale_factor = 1.0
 

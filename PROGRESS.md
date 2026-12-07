@@ -4,7 +4,7 @@
 M5 look and feel (WB-029 to WB-031). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 ## Current task
-WB-031 (interface style) next; WB-029 and WB-030 done
+None in progress. WB-029 to WB-031 (look pass) done; waiting for the owner to try it on the phone
 
 ## Completed
 - Initial design/production kit generated.
@@ -97,5 +97,11 @@ WB-031 (interface style) next; WB-029 and WB-030 done
 - The capsule is now a little builder in a hard hat with a walk cycle (still with reduced motion).
 - 478 draw calls at 200 parts (budget 500). Editor check, launch check and 109 headless tests (1168 checks) pass.
 
+### 2026-12-07 — WB-031 look pass 3: interface style
+- Navy panels, cream toy-key buttons that press down, yellow for selected and titles; readable switches and sliders.
+- Part palette shows a small picture of each part; two-press buttons turn coral when armed.
+- High contrast unchanged. The test runner no longer hangs on a broken test file.
+- Editor check, launch check and 114 headless tests (1202 checks) pass on Godot 4.5.1.
+
 ## Next action
-Owner: rebuild with `tools/export.sh` (or press F5 in Godot 4.5.1) and try the new challenges, visitors, themes and sounds on the phone; say if any sound is too loud or quiet. Then answer the questions at the end of `docs/design/COOP_PROPOSAL.md` and `docs/design/BLUEPRINT_SHARING.md`. Suggested next build task after that: blueprint sharing phase A (local export/import, no server).
+Owner: rebuild (`tools/export.sh` or F5 in Godot 4.5.1) and look at the game on the phone: `docs/MANUAL_QA.md` → M5. Say what you like and what still looks off (too bright, too busy, too small to tap). Possible next look work: sky clouds and birds, nicer challenge goal flag, part placement "pop" and dust puffs, a title screen.

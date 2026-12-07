@@ -149,7 +149,8 @@ func _build_build_ui() -> void:
 	_status_label = Label.new()
 	_status_label.name = "StatusLabel"
 	_status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_status_label.custom_minimum_size.y = BUTTON_HEIGHT
+	# No minimum height: the panel is sized to the button row in _layout, so the
+	# panel's own padding doesn't make the top row taller than the buttons.
 	_status_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_status_label.clip_text = true
 	_status_panel.add_child(_status_label)
@@ -179,6 +180,9 @@ func _build_build_ui() -> void:
 		var button := _make_button(definition.display_name, "Part_%s" % definition.part_id,
 			_controller.select_definition.bind(definition), PALETTE_WIDTH)
 		button.toggle_mode = true
+		# A picture of the part in its colour beside the name (WB-031).
+		button.icon = definition.icon
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		palette.add_child(button)
 		_part_buttons[definition] = button
 
@@ -253,6 +257,8 @@ func _fit_column(scroll: ScrollContainer, column: Control, x: float, room: float
 	var bar: float = scroll.get_v_scroll_bar().get_combined_minimum_size().x if scrolls else 0.0
 	scroll.position = Vector2(x - bar if x > size.x / 2.0 else x, _content_top)
 	scroll.size = Vector2(content.x + bar, minf(content.y, room))
+	# Unclipped while everything fits, so the focus ring round the edge buttons shows.
+	scroll.clip_contents = scrolls
 
 
 ## Anchors a control to one point of the screen and offsets it from there.

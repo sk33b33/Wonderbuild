@@ -35,6 +35,11 @@ func _run_all() -> void:
 		if only != "" and not file.contains(only):
 			continue
 		var script: GDScript = load(TEST_DIR.path_join(file))
+		if script == null or not script.can_instantiate():
+			# A test file that doesn't parse is a failure, not a hang.
+			_current = file.get_basename()
+			check(false, "could not load %s (see the script error above)" % file)
+			continue
 		var suite: Object = script.new()
 		suite.set("runner", self)
 		for method: Dictionary in script.get_script_method_list():

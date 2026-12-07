@@ -8,6 +8,8 @@ extends Control
 signal opened
 signal closed
 
+## Space kept round scrolled buttons for the focus ring (UiTheme draws it 7 px outside).
+const FOCUS_ROOM: float = 10.0
 const BUTTON_SIZE: Vector2 = Vector2(110, 56)
 
 var _game_state: GameState
@@ -29,7 +31,7 @@ func setup_menu(game_state: GameState, title: String, width: float = 620.0, scro
 	mouse_filter = Control.MOUSE_FILTER_STOP  # blocks clicks to the world while open
 	visible = false
 	var dim := ColorRect.new()
-	dim.color = Color(0, 0, 0, 0.45)
+	dim.color = Color(0.04, 0.07, 0.15, 0.5)
 	dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dim)
 	dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -45,6 +47,7 @@ func setup_menu(game_state: GameState, title: String, width: float = 620.0, scro
 	_title_label = Label.new()
 	_title_label.text = title
 	_title_label.add_theme_font_size_override("font_size", 30)
+	_title_label.theme_type_variation = &"MenuTitle"
 	outer.add_child(_title_label)
 	_box = VBoxContainer.new()
 	_box.add_theme_constant_override("separation", 12)
@@ -55,10 +58,16 @@ func setup_menu(game_state: GameState, title: String, width: float = 620.0, scro
 	_scroll.name = "Scroll"
 	_scroll.follow_focus = true
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	_scroll_width = width + 24.0
+	_scroll_width = width + 24.0 + FOCUS_ROOM * 2.0
 	_tall = scrolling
 	outer.add_child(_scroll)
-	_scroll.add_child(_box)
+	# Room round the buttons so the focus ring isn't cut off by the scroll area.
+	var pad := MarginContainer.new()
+	pad.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	for side: String in ["left", "right", "top", "bottom"]:
+		pad.add_theme_constant_override("margin_" + side, int(FOCUS_ROOM))
+	_scroll.add_child(pad)
+	pad.add_child(_box)
 	_box.minimum_size_changed.connect(_fit_to_screen)
 	get_viewport().size_changed.connect(_fit_to_screen)
 	_fit_to_screen()
@@ -71,7 +80,7 @@ func _fit_to_screen() -> void:
 		return
 	var screen: float = get_viewport().get_visible_rect().size.y
 	var room: float = maxf(screen - _title_label.get_combined_minimum_size().y - 64.0, 120.0)
-	var wanted: float = _box.get_combined_minimum_size().y
+	var wanted: float = _box.get_combined_minimum_size().y + FOCUS_ROOM * 2.0
 	if _tall:
 		wanted = maxf(wanted, 420.0)
 	_scroll.custom_minimum_size = Vector2(_scroll_width, minf(wanted, room))
@@ -91,6 +100,7 @@ func _make_confirm_button(text: String, confirm_text: String, button_name: Strin
 			on_confirmed.call()
 		else:
 			button.set_meta(&"wb_armed", true)
+			button.theme_type_variation = &"ConfirmArmed"
 			button.text = confirm_text)
 	_confirm_buttons.append(button)
 	return button
@@ -98,6 +108,7 @@ func _make_confirm_button(text: String, confirm_text: String, button_name: Strin
 
 func _disarm(button: Button) -> void:
 	button.set_meta(&"wb_armed", false)
+	button.theme_type_variation = &""
 	button.text = button.get_meta(&"wb_text")
 
 

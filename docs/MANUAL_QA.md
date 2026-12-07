@@ -85,4 +85,8 @@ On the phone, and on Windows if you have it:
    hub. The ramp's thin end touches the ground. The preview is still see-through blue/orange.
 5. Walk around: the builder swings arms and legs; with Reduced motion on they stay still. Start a test: the cart
    has headlights and a pennant.
-6. Note anything that looks too bright, too dark, flickers in the distance, or makes the phone warm or slow.
+6. Menus: navy panels, cream buttons that look pressed when tapped, yellow titles. Settings switches are easy to
+   read on and off. With a controller, the yellow focus ring is fully visible on every button, including the top
+   one. Clear island turns coral after the first press. High contrast still turns everything black and white.
+7. Build mode: each part in the palette has a small picture; the chosen one is yellow and starts with ">".
+8. Note anything that looks too bright, too dark, flickers in the distance, or makes the phone warm or slow.

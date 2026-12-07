@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="PartDefinition" load_steps=16 format=3]
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=17 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/icons/part_cart_chassis.png" id="9_icon"]
 [ext_resource type="Script" path="res://scripts/construction/part_connector.gd" id="1_7rqxc"]
 [ext_resource type="PackedScene" path="res://scenes/parts/part_cart_chassis.tscn" id="2_giref"]
 [ext_resource type="Script" path="res://scripts/construction/part_definition.gd" id="3_ynlwn"]
@@ -66,6 +67,7 @@ position = Vector3(0.5, 0.2, 1)
 script = ExtResource("3_ynlwn")
 part_id = &"cart_chassis"
 display_name = "Cart chassis"
+icon = ExtResource("9_icon")
 category = &"vehicle"
 scene = ExtResource("2_giref")
 size = Vector3(2, 0.4, 3)

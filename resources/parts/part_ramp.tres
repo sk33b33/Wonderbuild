@@ -1,5 +1,6 @@
-[gd_resource type="Resource" script_class="PartDefinition" load_steps=6 format=3]
+[gd_resource type="Resource" script_class="PartDefinition" load_steps=7 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/icons/part_ramp.png" id="9_icon"]
 [ext_resource type="Script" path="res://scripts/construction/part_connector.gd" id="1_cjg8h"]
 [ext_resource type="PackedScene" path="res://scenes/parts/part_ramp.tscn" id="2_osiqi"]
 [ext_resource type="Script" path="res://scripts/construction/part_definition.gd" id="3_evwoi"]
@@ -18,6 +19,7 @@ normal = Vector3(-1, 0, 0)
 script = ExtResource("3_evwoi")
 part_id = &"ramp"
 display_name = "Ramp"
+icon = ExtResource("9_icon")
 scene = ExtResource("2_osiqi")
 size = Vector3(2, 1, 2)
 connectors = Array[ExtResource("1_cjg8h")]([SubResource("Resource_xy7bs"), SubResource("Resource_1naju")])

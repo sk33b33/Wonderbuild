@@ -62,11 +62,12 @@ func get_button(button_name: String) -> Button:
 func _build_ui() -> void:
 	_panel = PanelContainer.new()
 	_panel.name = "TutorialBox"
+	_panel.theme_type_variation = &"TipPanel"
 	_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_panel)
 	var box := VBoxContainer.new()
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_theme_constant_override("separation", 6)
+	box.add_theme_constant_override("separation", 4)
 	_panel.add_child(box)
 	_counter = Label.new()
 	_counter.name = "CounterLabel"
@@ -135,8 +136,9 @@ func _layout() -> void:
 
 
 func _fit(width: float) -> void:
-	var beside: float = 80.0 if _compact else 0.0
-	_text.custom_minimum_size.x = maxf(width - 24.0 - beside, 0.0)
+	var beside: float = _mini_hide_button.get_combined_minimum_size().x + 8.0 if _compact else 0.0
+	var padding: float = _panel.get_theme_stylebox(&"panel").get_minimum_size().x
+	_text.custom_minimum_size.x = maxf(width - padding - beside, 0.0)
 	_panel.reset_size()
 
 
@@ -146,8 +148,10 @@ func _set_compact(compact: bool) -> void:
 	_row.visible = not compact
 	if compact:
 		_text.add_theme_font_size_override("font_size", COMPACT_FONT_SIZE)
+		_text.add_theme_constant_override("line_spacing", 0)
 	else:
 		_text.remove_theme_font_size_override("font_size")
+		_text.remove_theme_constant_override("line_spacing")
 	_show_buttons_for_step()
 
 
