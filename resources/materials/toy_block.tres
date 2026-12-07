@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/toy_plastic.gdshader" id="1_bmx60"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_bmx60")
+shader_parameter/albedo = Color(0.98, 0.76, 0.25, 1)
+shader_parameter/roughness = 0.42
+shader_parameter/wood = 0.0
+shader_parameter/rim = null

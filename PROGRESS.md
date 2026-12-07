@@ -4,7 +4,7 @@
 M5 look and feel (WB-029 to WB-031). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 ## Current task
-WB-030 (toy parts, test cart and builder character) next; WB-029 done
+WB-031 (interface style) next; WB-029 and WB-030 done
 
 ## Completed
 - Initial design/production kit generated.
@@ -90,6 +90,12 @@ WB-030 (toy parts, test cart and builder character) next; WB-029 done
 - Lighting retuned from side-by-side renders on the real Mobile renderer (colours were dark and murky) and the OpenGL fallback (washed out); both now match.
 - Island with soft edges, grass tiles and layered soil sides, a walkable beach ring, and a stylised sea with shore foam and ripples.
 - Editor check, launch check and 105 headless tests (1136 checks) pass on Godot 4.5.1.
+
+### 2026-12-07 — WB-030 look pass 2: toy parts, test cart and builder
+- Parts have soft rounded edges and a toy plastic material (beams look like painted wood); wheels have round tyres and hubs.
+- The test cart got a rounded body, bumper, headlights and a pennant; visitors got faces and woolly hats.
+- The capsule is now a little builder in a hard hat with a walk cycle (still with reduced motion).
+- 478 draw calls at 200 parts (budget 500). Editor check, launch check and 109 headless tests (1168 checks) pass.
 
 ## Next action
 Owner: rebuild with `tools/export.sh` (or press F5 in Godot 4.5.1) and try the new challenges, visitors, themes and sounds on the phone; say if any sound is too loud or quiet. Then answer the questions at the end of `docs/design/COOP_PROPOSAL.md` and `docs/design/BLUEPRINT_SHARING.md`. Suggested next build task after that: blueprint sharing phase A (local export/import, no server).

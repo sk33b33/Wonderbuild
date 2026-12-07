@@ -3,6 +3,8 @@
 ## Unreleased
 - **Look:** brighter, cleaner colours; a soft-edged island with grassy tiles and layered soil, a sandy beach you can
   walk on, and a turquoise sea with foam and gentle ripples (still with Reduced motion).
+- **Toys:** parts have soft rounded edges and a toy finish, wheels have real tyres, the test cart has lights and a
+  pennant, and you're now a little builder in a hard hat who walks properly. Visitors got faces and hats.
 - **Sound:** original sound effects for building, undo/redo, tests, results and buttons, made for this project;
   the cart purrs while it drives. Try-again sounds are gentle. Volume sliders work per kind of sound.
 - **Challenges:** three new ones (The long crossing, Up to the lookout, Delivery run) and Menu → Challenges to

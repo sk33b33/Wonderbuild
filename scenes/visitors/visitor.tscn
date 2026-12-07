@@ -1,6 +1,8 @@
-[gd_scene load_steps=5 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/visitors/visitor.gd" id="1_visitor"]
+[ext_resource type="Material" path="res://resources/materials/toy_face.tres" id="2_face"]
+[ext_resource type="Material" path="res://resources/materials/toy_eyes.tres" id="3_eyes"]
 
 [sub_resource type="CapsuleMesh" id="torso_mesh"]
 radius = 0.22
@@ -8,16 +10,24 @@ height = 0.8
 radial_segments = 12
 rings = 3
 
-[sub_resource type="StandardMaterial3D" id="head_mat"]
-albedo_color = Color(1, 0.86, 0.72, 1)
-roughness = 0.7
-
 [sub_resource type="SphereMesh" id="head_mesh"]
-material = SubResource("head_mat")
 radius = 0.2
 height = 0.4
 radial_segments = 12
 rings = 6
+
+[sub_resource type="SphereMesh" id="eye_mesh"]
+radius = 0.032
+height = 0.064
+radial_segments = 8
+rings = 4
+
+[sub_resource type="SphereMesh" id="hat_mesh"]
+radius = 0.215
+height = 0.2
+radial_segments = 12
+rings = 3
+is_hemisphere = true
 
 [node name="Visitor" type="Node3D"]
 script = ExtResource("1_visitor")
@@ -31,6 +41,23 @@ mesh = SubResource("torso_mesh")
 [node name="Head" type="MeshInstance3D" parent="Body"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.98, 0)
 mesh = SubResource("head_mesh")
+surface_material_override/0 = ExtResource("2_face")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 1.0, 0.18)
+cast_shadow = 0
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("3_eyes")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 1.0, 0.18)
+cast_shadow = 0
+mesh = SubResource("eye_mesh")
+surface_material_override/0 = ExtResource("3_eyes")
+
+[node name="Hat" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.03, 0)
+mesh = SubResource("hat_mesh")
 
 [node name="Bubble" type="Label3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)

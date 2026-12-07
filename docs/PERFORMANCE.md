@@ -49,6 +49,24 @@ Across three runs the medians stayed between 0.5 and 3.7 ms in every scenario.
 part up to five times (about 4.4 draw calls per part). For a 40 m island, 2 splits with a 45 m shadow distance
 looks the same in screenshots and halves the draw calls (about 1.7 per part).
 
+## Look pass (WB-029, WB-030), 2026-12-07
+Same profile, same machine, after the island, toy parts and builder character. Primitives are triangles drawn
+(all passes); they weren't recorded before.
+
+| Build | Parts | Draw calls (before) | Draw calls (now) | Primitives (now) |
+|---|---|---|---|---|
+| empty island | 0 | 74 | 89 | 12 392 |
+| connected | 100 | 248 | 299 | 75 392 |
+| connected | 200 | 422 | 476 | 128 538 |
+| loose | 200 | 402 | 478 | 129 138 |
+| bridge | 4 | 82 | 97 | 14 792 |
+
+The builder is 15 small meshes (small ones cast no shadow) and parts use rounded meshes with two steps per
+edge (three steps doubled the triangles for no visible gain at play distance). The island, beach and sea cast no
+shadows. Still under 500 draw calls at the 200-part limit, but with less room: if the phone check shows draw calls
+are the problem, step 2 below (one `MultiMeshInstance3D` per part type) comes first. Physics is unchanged
+(collision shapes didn't change).
+
 ## Budget (vertical slice)
 | Item | Budget | Measured here | Status |
 |---|---|---|---|
@@ -56,7 +74,7 @@ looks the same in screenshots and halves the draw calls (about 1.7 per part).
 | Physics frame, build mode | ≤ 4 ms median on a mid-range phone | ≤ 0.9 ms (≈ 2–3 ms expected on a phone) | OK, check on device |
 | Physics frame, test | ≤ 8 ms median on a mid-range phone | ≤ 3.7 ms worst case, 200 loose bodies (≈ 8–11 ms expected on a phone) | at risk for the worst case only; check on device |
 | Dynamic test bodies | 200 (one per loose part at most) | 149 active / 472 pairs at 200 | kept; lower if the phone check fails |
-| Draw calls, build mode | ≤ 500 | 422 at 200 parts | OK |
+| Draw calls, build mode | ≤ 500 | 478 at 200 parts (after the look pass) | OK, little room left |
 | Start test (one-off) | ≤ 100 ms on a phone | 37–49 ms at 200 parts | OK, check on device |
 | Load a save (one-off) | ≤ 500 ms on a phone | 89–120 ms at 200 parts | OK |
 

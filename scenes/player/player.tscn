@@ -1,25 +1,63 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
+[ext_resource type="Material" path="res://resources/materials/toy_overalls.tres" id="2_overalls"]
+[ext_resource type="Material" path="res://resources/materials/toy_trousers.tres" id="3_trousers"]
+[ext_resource type="Material" path="res://resources/materials/toy_face.tres" id="4_face"]
+[ext_resource type="Material" path="res://resources/materials/toy_hardhat.tres" id="5_hardhat"]
+[ext_resource type="Material" path="res://resources/materials/toy_eyes.tres" id="6_eyes"]
+[ext_resource type="Material" path="res://resources/materials/toy_boots.tres" id="7_boots"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
 radius = 0.4
 height = 1.6
 
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_body"]
-radius = 0.4
-height = 1.6
+[sub_resource type="CapsuleMesh" id="torso"]
+radius = 0.27
+height = 0.72
+radial_segments = 16
+rings = 4
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_body"]
-albedo_color = Color(0.98, 0.62, 0.24, 1)
-roughness = 0.6
+[sub_resource type="SphereMesh" id="head"]
+radius = 0.25
+height = 0.5
+radial_segments = 16
+rings = 8
 
-[sub_resource type="BoxMesh" id="BoxMesh_visor"]
-size = Vector3(0.5, 0.2, 0.2)
+[sub_resource type="SphereMesh" id="eye"]
+radius = 0.042
+height = 0.084
+radial_segments = 8
+rings = 4
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_visor"]
-albedo_color = Color(0.16, 0.2, 0.32, 1)
-roughness = 0.3
+[sub_resource type="SphereMesh" id="hat"]
+radius = 0.27
+height = 0.27
+radial_segments = 16
+rings = 4
+is_hemisphere = true
+
+[sub_resource type="CylinderMesh" id="brim"]
+top_radius = 0.31
+bottom_radius = 0.31
+height = 0.035
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CapsuleMesh" id="arm"]
+radius = 0.085
+height = 0.5
+radial_segments = 8
+rings = 2
+
+[sub_resource type="CapsuleMesh" id="leg"]
+radius = 0.11
+height = 0.46
+radial_segments = 8
+rings = 2
+
+[sub_resource type="BoxMesh" id="boot"]
+size = Vector3(0.21, 0.1, 0.3)
 
 [node name="Player" type="CharacterBody3D"]
 collision_layer = 4
@@ -32,15 +70,86 @@ shape = SubResource("CapsuleShape3D_body")
 
 [node name="Model" type="Node3D" parent="."]
 
-[node name="Body" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-mesh = SubResource("CapsuleMesh_body")
-surface_material_override/0 = SubResource("StandardMaterial3D_body")
+[node name="Body" type="Node3D" parent="Model"]
 
-[node name="Visor" type="MeshInstance3D" parent="Model"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.35)
-mesh = SubResource("BoxMesh_visor")
-surface_material_override/0 = SubResource("StandardMaterial3D_visor")
+[node name="Torso" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.86, 0)
+mesh = SubResource("torso")
+surface_material_override/0 = ExtResource("2_overalls")
+
+[node name="Head" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.36, 0)
+mesh = SubResource("head")
+surface_material_override/0 = ExtResource("4_face")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.085, 1.38, -0.225)
+cast_shadow = 0
+mesh = SubResource("eye")
+surface_material_override/0 = ExtResource("6_eyes")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.085, 1.38, -0.225)
+cast_shadow = 0
+mesh = SubResource("eye")
+surface_material_override/0 = ExtResource("6_eyes")
+
+[node name="HardHat" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.42, 0)
+mesh = SubResource("hat")
+surface_material_override/0 = ExtResource("5_hardhat")
+
+[node name="Brim" type="MeshInstance3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.43, -0.04)
+cast_shadow = 0
+mesh = SubResource("brim")
+surface_material_override/0 = ExtResource("5_hardhat")
+
+[node name="ArmLeft" type="Node3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 1.08, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Body/ArmLeft"]
+transform = Transform3D(0.98, 0.17, 0, -0.17, 0.98, 0, 0, 0, 1, -0.03, -0.2, 0)
+cast_shadow = 0
+mesh = SubResource("arm")
+surface_material_override/0 = ExtResource("2_overalls")
+
+[node name="ArmRight" type="Node3D" parent="Model/Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 1.08, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/Body/ArmRight"]
+transform = Transform3D(0.98, -0.17, 0, 0.17, 0.98, 0, 0, 0, 1, 0.03, -0.2, 0)
+cast_shadow = 0
+mesh = SubResource("arm")
+surface_material_override/0 = ExtResource("2_overalls")
+
+[node name="LegLeft" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.52, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/LegLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("3_trousers")
+
+[node name="Boot" type="MeshInstance3D" parent="Model/LegLeft"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.46, -0.04)
+cast_shadow = 0
+mesh = SubResource("boot")
+surface_material_override/0 = ExtResource("7_boots")
+
+[node name="LegRight" type="Node3D" parent="Model"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.52, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Model/LegRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+mesh = SubResource("leg")
+surface_material_override/0 = ExtResource("3_trousers")
+
+[node name="Boot" type="MeshInstance3D" parent="Model/LegRight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.46, -0.04)
+cast_shadow = 0
+mesh = SubResource("boot")
+surface_material_override/0 = ExtResource("7_boots")
 
 [node name="CameraPivot" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.3420201, 0, -0.3420201, 0.9396926, 0, 1.4, 0)

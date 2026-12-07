@@ -1,30 +1,31 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=8 format=3]
 
-[sub_resource type="StandardMaterial3D" id="mat"]
-albedo_color = Color(0.22, 0.23, 0.27, 1)
-roughness = 0.7
+[ext_resource type="Material" path="res://resources/materials/toy_tyre.tres" id="1_tyre"]
+[ext_resource type="Material" path="res://resources/materials/toy_hub.tres" id="2_hub"]
+[ext_resource type="Material" path="res://resources/materials/toy_trim.tres" id="3_trim"]
 
-[sub_resource type="CylinderMesh" id="mesh"]
-material = SubResource("mat")
-top_radius = 0.5
-bottom_radius = 0.5
-height = 0.3
-radial_segments = 24
-rings = 1
+[sub_resource type="TorusMesh" id="mesh"]
+inner_radius = 0.2
+outer_radius = 0.5
+rings = 24
+ring_segments = 10
 
 [sub_resource type="CylinderShape3D" id="shape"]
 height = 0.3
 radius = 0.5
 
-[sub_resource type="StandardMaterial3D" id="hub_mat"]
-albedo_color = Color(0.95, 0.82, 0.35, 1)
-
 [sub_resource type="CylinderMesh" id="hub"]
-material = SubResource("hub_mat")
-top_radius = 0.18
-bottom_radius = 0.18
-height = 0.34
-radial_segments = 12
+top_radius = 0.24
+bottom_radius = 0.24
+height = 0.22
+radial_segments = 16
+rings = 1
+
+[sub_resource type="CylinderMesh" id="cap"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.3
+radial_segments = 10
 rings = 1
 
 [node name="PartWheel" type="RigidBody3D"]
@@ -36,10 +37,17 @@ freeze = true
 [node name="Mesh" type="MeshInstance3D" parent="."]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("mesh")
+surface_material_override/0 = ExtResource("1_tyre")
 
 [node name="Hub" type="MeshInstance3D" parent="."]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
 mesh = SubResource("hub")
+surface_material_override/0 = ExtResource("2_hub")
+
+[node name="Cap" type="MeshInstance3D" parent="."]
+transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("cap")
+surface_material_override/0 = ExtResource("3_trim")
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(0, -1, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0)

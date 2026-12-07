@@ -31,6 +31,7 @@ names the test. "Device" items still need a person with the device: see `docs/MA
 - [x] App pause/close autosaves the real build, even mid-test — `test_bug_bash::test_app_pause_during_test_saves_the_real_build`
 
 ## UX / performance
+- [x] Toy parts look their size, preview still shows, builder walk cycle and reduced motion — `tests/test_toy_look.gd`
 - [x] Island look: meshes match collision, beach catches the player, sea stills with reduced motion — `tests/test_world_look.gd`
 - [x] Menus fit phone screens; Clear island asks first and undoes; Start over clears progress — `tests/test_resets.gd`
 - [x] Tutorial skippable/replayable — `test_tutorial::test_hide_skip_and_replay`, `test_walkthrough_teaches_place_snap_undo_test_reset`

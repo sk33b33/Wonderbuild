@@ -44,7 +44,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-027 | P1 | DONE | WB-014 | More challenges and a challenge picker | 2+ new challenges with several solutions each; pick any challenge any time; progress kept |
 | WB-028 | P2 | DONE | WB-019 | Fix open bug-bash items BUG-006 to BUG-008 | Each fixed with a regression test or closed with a reason |
 | WB-029 | P1 | DONE | WB-021 | Look pass 1: lighting, sky, sea and island | Colours read true on the Mobile renderer (no grey veil); soft-edged island with beach and sea; same look on the Compatibility fallback; nothing new costs more than a few draw calls; reduced motion stills the sea |
-| WB-030 | P1 | TODO | WB-029 | Look pass 2: toy parts, test cart and builder character | Parts have soft edges and toy materials and stay readable (shape and colour) in build and test; a builder character instead of a capsule; collision and snapping unchanged |
+| WB-030 | P1 | DONE | WB-029 | Look pass 2: toy parts, test cart and builder character | Parts have soft edges and toy materials and stay readable (shape and colour) in build and test; a builder character instead of a capsule; collision and snapping unchanged |
 | WB-031 | P1 | TODO | WB-029 | Look pass 3: interface style | One warm, rounded style for HUD and menus; solid readable menus; high contrast and focus outline kept; fits phone screens at 100–150% |
 
 ## Task completion format
@@ -263,3 +263,14 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Tests:** `tests/test_world_look.gd` (5 tests: rounded boxes face out with the exact surface area, meshes match their collision boxes, walking off the edge lands on the beach, reduced motion stills the sea, the fallback look doesn't change the saved environment). `tests/run_tests.gd` can now run some files only (`TEST_ONLY=name`).
 - **Commands:** `godot --headless --path . --editor --quit` exit 0; `godot --headless --path . -s res://tests/run_tests.gd` exit 0, 105 tests / 1136 checks / 0 failed; `godot --headless --path . --quit-after 120` exit 0.
 - **Limitations:** the software Vulkan driver here breaks lighting whenever sun shadows are on, so Mobile screenshots were taken with shadows off and shadows checked on the OpenGL renderer; the owner should confirm the look on the phone. Mobile GPU cost of the two shaders not measured on a device.
+
+### WB-030 completion log (2026-12-07)
+- **Toy material:** `shaders/toy_plastic.gdshader`: smooth plastic with a soft rim of light, darker undersides (reads as contact shadow even without a shadow map) and an optional painted-wood grain (beams). Every colour is in one table in `tools/make_meshes.gd`, which writes `resources/materials/toy_*.tres`.
+- **Parts:** rounded meshes for block, beam, long beam, panel, pillar and cart chassis; a new rounded wedge (`RoundedBox.build_wedge`) for the ramp, stretched back to the exact prism size so its toe meets the ground. Wheels have round tyres (torus), a yellow hub and a cap. Colours kept close to before so players still recognise parts. Collision shapes, sizes, masses and connectors are unchanged.
+- **Test cart:** rounded blue body, white bumper, round tyres with hubs, headlights and an aerial with a pennant (no new collision).
+- **Builder:** the capsule is replaced by a toy builder (yellow hard hat, orange overalls, blue trousers, boots, eyes) with a walk cycle: legs and arms swing and the body bobs with walking speed, still in the air, when stopped, and with reduced motion. The collision capsule is unchanged.
+- **Visitors:** same toy material, faces with eyes and a woolly hat in their top's colour.
+- **Cost:** `docs/PERFORMANCE.md` → Look pass: 478 draw calls at 200 parts (budget 500), 129k primitives. Three rounding steps per edge doubled triangles for no visible gain, so parts use two; small builder pieces, the island, beach and sea cast no shadows.
+- **Tests:** `tests/test_toy_look.gd` (4 tests: the ramp mesh matches the prism and faces out, every part looks the size it is with the toy material and no inward faces, the placement preview still replaces the toy material, the builder is the right height, swings its legs when walking and not with reduced motion).
+- **Commands:** `godot --headless --path . --editor --quit` exit 0; `godot --headless --path . -s res://tests/run_tests.gd` exit 0, 109 tests / 1168 checks / 0 failed; `godot --headless --path . --quit-after 120` exit 0; `xvfb-run godot --path . --rendering-method gl_compatibility -s res://tests/profile.gd` (table above).
+- **Limitations:** not seen on a phone yet; Mobile screenshots here have shadows off (software Vulkan limit, see WB-029).

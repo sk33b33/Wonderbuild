@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/toy_plastic.gdshader" id="1_s6ca8"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_s6ca8")
+shader_parameter/albedo = Color(0.36, 0.25, 0.18, 1)
+shader_parameter/roughness = 0.6
+shader_parameter/wood = 0.0
+shader_parameter/rim = null

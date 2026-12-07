@@ -33,6 +33,15 @@ signal respawned
 @export var reduced_motion: bool = false
 
 @onready var _model: Node3D = $Model
+@onready var _body_rig: Node3D = $Model/Body
+@onready var _legs: Array[Node3D] = [$Model/LegLeft, $Model/LegRight]
+@onready var _arms: Array[Node3D] = [$Model/Body/ArmLeft, $Model/Body/ArmRight]
+
+## Walk cycle (WB-030): limbs swing up to ±0.6 rad, the body bobs 5 cm.
+const STRIDES_PER_METRE: float = 0.7
+const LIMB_SWING: float = 0.6
+const BODY_BOB: float = 0.05
+var _stride: float = 0.0
 @onready var _camera_pivot: Node3D = $CameraPivot
 @onready var _spring_arm: SpringArm3D = $CameraPivot/SpringArm3D
 @onready var _camera: Camera3D = $CameraPivot/SpringArm3D/Camera3D
@@ -169,9 +178,26 @@ func _physics_process(delta: float) -> void:
 		_model.rotation.y = lerp_angle(_model.rotation.y, facing, weight)
 
 	move_and_slide()
+	_animate_walk(delta)
 
 	if global_position.y < respawn_height:
 		respawn()
+
+
+## Swings legs and arms and bobs the body while walking (WB-030). Stands still
+## in the air, when stopped, and with reduced motion on.
+func _animate_walk(delta: float) -> void:
+	var speed: float = Vector2(velocity.x, velocity.z).length()
+	var amount: float = 0.0
+	if is_on_floor() and not reduced_motion:
+		amount = clampf(speed / move_speed, 0.0, 1.0)
+	_stride = fmod(_stride + delta * speed * STRIDES_PER_METRE * TAU, TAU)
+	var swing: float = sin(_stride) * LIMB_SWING * amount
+	_legs[0].rotation.x = swing
+	_legs[1].rotation.x = -swing
+	_arms[0].rotation.x = -swing * 0.8
+	_arms[1].rotation.x = swing * 0.8
+	_body_rig.position.y = absf(sin(_stride)) * BODY_BOB * amount
 
 
 func _apply_stick_look(delta: float) -> void:

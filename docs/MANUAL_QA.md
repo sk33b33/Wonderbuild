@@ -81,4 +81,8 @@ On the phone, and on Windows if you have it:
    beach with foam and slow ripples. No grey band on the horizon.
 2. Walk off the edge: you land on the beach. Walk into the sea: you come back to the start.
 3. Settings → Reduced motion on: the sea stops moving.
-4. Note anything that looks too bright, too dark, flickers in the distance, or makes the phone warm or slow.
+4. Place one of each part: edges are soft, beams look like painted wood, the wheel has a round tyre and yellow
+   hub. The ramp's thin end touches the ground. The preview is still see-through blue/orange.
+5. Walk around: the builder swings arms and legs; with Reduced motion on they stay still. Start a test: the cart
+   has headlights and a pennant.
+6. Note anything that looks too bright, too dark, flickers in the distance, or makes the phone warm or slow.

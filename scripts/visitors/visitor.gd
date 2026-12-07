@@ -14,6 +14,7 @@ enum State { ARRIVING, WATCHING, REACTING, LEAVING }
 
 const RAY_MASK: int = ConstructionService.BUILD_MASK
 const BUBBLE_SECONDS: float = 3.5
+const TOY_SHADER: Shader = preload("res://shaders/toy_plastic.gdshader")
 
 @export var walk_speed: float = 1.6
 @export var watch_seconds: float = 7.0
@@ -39,9 +40,13 @@ func begin(spot: Vector3, look_at_point: Vector3, exit: Vector3, color: Color) -
 	_target = spot
 	_look_at = look_at_point
 	_exit = exit
-	var material := StandardMaterial3D.new()
-	material.albedo_color = color
+	# Toy material like the builder's (WB-030); top and woolly hat share the colour.
+	var material := ShaderMaterial.new()
+	material.shader = TOY_SHADER
+	material.set_shader_parameter(&"albedo", color)
+	material.set_shader_parameter(&"roughness", 0.6)
 	($Body/Torso as MeshInstance3D).material_override = material
+	($Body/Hat as MeshInstance3D).material_override = material
 	_bubble.visible = false
 	state = State.ARRIVING
 
