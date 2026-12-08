@@ -15,6 +15,7 @@ signal challenge_changed(definition: ChallengeDefinition)
 enum Result { NONE, RUNNING, SUCCESS, FELL, STUCK, TOO_LONG }
 
 const STALL_SPEED: float = 0.15
+const GOAL_FLAG_MESH: Mesh = preload("res://resources/meshes/goal_flag.res")
 
 var challenge: ChallengeDefinition
 var result: Result = Result.NONE
@@ -150,28 +151,16 @@ static func _make_goal_flag(definition: ChallengeDefinition) -> Node3D:
 	var flag := Node3D.new()
 	flag.name = "GoalFlag"
 	flag.position = Vector3(definition.goal_center.x, definition.goal_center.y - definition.goal_size.y * 0.5, definition.goal_center.z)
-	var pole := MeshInstance3D.new()
-	var pole_mesh := CylinderMesh.new()
-	pole_mesh.top_radius = 0.05
-	pole_mesh.bottom_radius = 0.05
-	pole_mesh.height = 2.5
-	pole.mesh = pole_mesh
-	pole.position = Vector3(0, 1.25, 0)
-	flag.add_child(pole)
-	var banner := MeshInstance3D.new()
-	var banner_mesh := BoxMesh.new()
-	banner_mesh.size = Vector3(0.05, 0.6, 0.9)
-	var banner_material := StandardMaterial3D.new()
-	banner_material.albedo_color = Color(1.0, 0.85, 0.2)
-	banner_mesh.material = banner_material
-	banner.mesh = banner_mesh
-	banner.position = Vector3(0, 2.15, 0.45)
-	flag.add_child(banner)
+	# Pole, stone foot and a waving chequered banner in one mesh (tools/make_decor.gd).
+	var mesh := MeshInstance3D.new()
+	mesh.name = "Mesh"
+	mesh.mesh = GOAL_FLAG_MESH
+	flag.add_child(mesh)
 	var label := Label3D.new()
 	label.text = "Goal"
 	label.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	label.font_size = 64
 	label.outline_size = 12
-	label.position = Vector3(0, 2.9, 0)
+	label.position = Vector3(0, 3.15, 0)
 	flag.add_child(label)
 	return flag

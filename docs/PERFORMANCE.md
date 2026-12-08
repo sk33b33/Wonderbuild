@@ -67,6 +67,24 @@ shadows. Still under 500 draw calls at the 200-part limit, but with less room: i
 are the problem, step 2 below (one `MultiMeshInstance3D` per part type) comes first. Physics is unchanged
 (collision shapes didn't change).
 
+## World detail and build effects (WB-032, WB-033), 2026-12-08
+Same profile, same machine (Compatibility renderer), after trees, flowers, far islands, clouds and the new flag.
+
+| Build | Parts | Draw calls (WB-030) | Draw calls (now) | Primitives (WB-030) | Primitives (now) |
+|---|---|---|---|---|---|
+| empty island | 0 | 89 | 100 | 12 392 | 67 362 |
+| connected | 100 | 299 | 310 | 75 392 | 130 362 |
+| connected | 200 | 476 | 487 | 128 538 | 183 504 |
+| loose | 200 | 478 | 489 | 129 138 | 184 104 |
+| bridge | 4 | 97 | 108 | 14 792 | 69 762 |
+
+All decorations are three merged meshes with one material (about 31 000 triangles): trees and rocks cast shadows
+(drawn once per shadow split), flowers, grass, far islands and clouds do not. The first version drew every flower
+into the shadow maps (125 000 triangles on an empty island); splitting the small things out and dropping hidden
+cylinder caps brought it down to 67 000. Build effects add nothing while idle (pooled one-shot particles hide when
+finished). Draw calls at 200 parts are now 11 under the budget: one `MultiMeshInstance3D` per part type (step 2
+below) is the first thing to do if a phone shows draw calls are the limit.
+
 ## Budget (vertical slice)
 | Item | Budget | Measured here | Status |
 |---|---|---|---|

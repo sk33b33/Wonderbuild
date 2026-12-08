@@ -74,7 +74,7 @@ Phone first (sound and touch matter most there), then Windows.
    Menu → Island themes hides and shows them.
 6. Interface size 150% on the phone: the tutorial box is small (one Hide button beside the text).
 
-## M5 look and feel (WB-029 to WB-031)
+## M5 look and feel (WB-029 to WB-033)
 On the phone, and on Windows if you have it:
 1. The island: colours look clean and bright (not grey or washed out), shadows fall to the back-right of things,
    grass has soft tiles, cliffs show layered soil, a sand beach runs round the edge, the sea is turquoise near the
@@ -90,3 +90,9 @@ On the phone, and on Windows if you have it:
    one. Clear island turns coral after the first press. High contrast still turns everything black and white.
 7. Build mode: each part in the palette has a small picture; the chosen one is yellow and starts with ">".
 8. Note anything that looks too bright, too dark, flickers in the distance, or makes the phone warm or slow.
+9. The island: trees and bushes along the edges and behind the banks, flowers and grass in patches, stepping stones
+   from the start, small islands and clouds on the horizon. You can't walk through trees, bushes or big rocks; a part
+   can't be placed into them. Leaves and the goal flag sway gently; with Reduced motion on they stay still.
+10. Place a part: it pops and puffs dust (yellow when it snaps on). Delete one: a small puff. Solve a challenge:
+    confetti over the flag. With Reduced motion on: none of these.
+11. With 200 parts placed (or a big build), turn around slowly: note any stutter or heat compared with before.

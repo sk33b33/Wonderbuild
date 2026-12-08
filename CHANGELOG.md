@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Detail:** trees, bushes, rocks and patches of flowers and grass round the island, stepping stones, small islands
+  and clouds on the horizon, and a chequered goal flag that waves. Placed parts pop with a little puff of dust (yellow
+  when they snap), and solving a challenge throws confetti. Reduced motion stills all of it.
 - **Look:** brighter, cleaner colours; a soft-edged island with grassy tiles and layered soil, a sandy beach you can
   walk on, and a turquoise sea with foam and gentle ripples (still with Reduced motion).
 - **Interface:** navy panels with cream buttons that press down, yellow for what's selected, clear on/off switches,

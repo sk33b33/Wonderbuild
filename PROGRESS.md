@@ -1,10 +1,10 @@
 # Progress Log
 
 ## Current milestone
-M5 look and feel (WB-029 to WB-031). Blueprint sharing and co-op are on hold until the owner asks for them.
+M5 look and feel (WB-029 to WB-033). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 ## Current task
-None in progress. WB-029 to WB-031 (look pass) done; waiting for the owner to try it on the phone
+None in progress. WB-029 to WB-033 (look pass) done; waiting for the owner to try it on the phone
 
 ## Completed
 - Initial design/production kit generated.
@@ -103,5 +103,11 @@ None in progress. WB-029 to WB-031 (look pass) done; waiting for the owner to tr
 - High contrast unchanged. The test runner no longer hangs on a broken test file.
 - Editor check, launch check and 114 headless tests (1202 checks) pass on Godot 4.5.1.
 
+### 2026-12-08 — WB-032 world detail, WB-033 building feedback
+- Owner: "Improve graphics and detail".
+- Trees, bushes, rocks, flower and grass patches, stepping stones, far islands and clouds, a chequered goal flag; three merged meshes, one material, gentle sway (off with Reduced motion).
+- Placed parts pop with a dust puff (yellow on snap), deleting leaves a puff, success throws confetti; all off with Reduced motion.
+- 487–489 draw calls at 200 parts (budget 500). Editor check, launch check and 120 headless tests (1358 checks) pass.
+
 ## Next action
-Owner: rebuild (`tools/export.sh` or F5 in Godot 4.5.1) and look at the game on the phone: `docs/MANUAL_QA.md` → M5. Say what you like and what still looks off (too bright, too busy, too small to tap). Possible next look work: sky clouds and birds, nicer challenge goal flag, part placement "pop" and dust puffs, a title screen.
+Owner: rebuild (`tools/export.sh` or F5 in Godot 4.5.1) and look at the game on the phone: `docs/MANUAL_QA.md` → M5 (items 9–11 are new). Say what you like and what still looks off. Draw calls are close to the 500 budget at 200 parts: if the phone struggles, the next step is one MultiMesh per part type (`docs/PERFORMANCE.md`). Possible next look work: a title screen, birds, a nicer test-cart run (dust behind the wheels), more detail on the banks.

@@ -11,7 +11,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 - **M2 Test and persist:** WB-012 to WB-016
 - **M3 Vertical slice polish:** WB-017 to WB-021
 - **M4 Expansion (deferred):** WB-022 to WB-028
-- **M5 Look and feel:** WB-029 to WB-031 (owner, 2026-12-07: "going forward let's get the game looking better"). Blueprint sharing and co-op are on hold until the owner asks for them.
+- **M5 Look and feel:** WB-029 to WB-033 (owner, 2026-12-07: "going forward let's get the game looking better"; 2026-12-08: "Improve graphics and detail"). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 | ID | Pri | Status | Depends | Task | Acceptance criteria |
 |---|---|---|---|---|---|
@@ -46,6 +46,8 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-029 | P1 | DONE | WB-021 | Look pass 1: lighting, sky, sea and island | Colours read true on the Mobile renderer (no grey veil); soft-edged island with beach and sea; same look on the Compatibility fallback; nothing new costs more than a few draw calls; reduced motion stills the sea |
 | WB-030 | P1 | DONE | WB-029 | Look pass 2: toy parts, test cart and builder character | Parts have soft edges and toy materials and stay readable (shape and colour) in build and test; a builder character instead of a capsule; collision and snapping unchanged |
 | WB-031 | P1 | DONE | WB-029 | Look pass 3: interface style | One warm, rounded style for HUD and menus; solid readable menus; high contrast and focus outline kept; fits phone screens at 100–150% |
+| WB-032 | P1 | DONE | WB-029 | Look pass 4: world detail | Trees, bushes, rocks, flowers and grass round the island, islands and clouds on the horizon, a proper goal flag; never on building or challenge ground or in visitors' way; still under 500 draw calls at 200 parts; Reduced motion stills the sway |
+| WB-033 | P1 | DONE | WB-030 | Look pass 5: building feedback | Placed parts pop with a dust puff (yellow when they snap), deleting leaves a puff, success throws confetti; physics bodies never scaled; nothing draws while idle; all skipped with Reduced motion |
 
 ## Task completion format
 For each task append:
@@ -286,3 +288,21 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Room for the game:** button and panel padding kept slim; the status line no longer makes the top row taller than its buttons; the tutorial box uses tighter padding (`TipPanel`) so it still goes compact only on crowded screens (`test_bug_008` passes). The high-contrast test now checks the label outline, which only high contrast has.
 - **Checks:** editor check (exit 0), launch check (exit 0) and 114 headless tests (1202 checks, 0 failed) on Godot 4.5.1.
 - **Limitations:** checked in screenshots at 1280×720 and 2400×1080 (tests), not yet on the phone.
+
+### WB-032 completion log (2026-12-08)
+- **Owner request:** "Improve graphics and detail". Screenshots showed the island as an empty green table with a bare horizon. Split into WB-032 (world detail) and WB-033 (building feedback).
+- **Decorations** (`tools/make_decor.gd`, fixed seed, Godot primitive meshes only): 17 trees (round and pine), 10 bushes, rocks on the island and the beach, 44 patches of flowers and grass, grass and flowers along the back of the banks, and stepping stones from the start towards the gap and down to the beach. Six small islands on the horizon (hazed towards the sky colour) and 14 puffy clouds.
+- **Cheap by design:** everything is merged into three vertex-coloured meshes sharing one material (`shaders/toy_decor.gdshader`, the toy-plastic look plus a gentle wind sway weighted per vertex): trees/rocks (cast shadows), flowers/grass/stones (no shadows), far islands/clouds (no shadows). About 31 000 triangles in all; hidden cylinder caps dropped.
+- **Out of the way:** trees, bushes and big rocks have simple cylinder collision on the world layer (you can't walk or build through them) and all stand more than 18.5 m from the centre, beyond where visitors start walking in. Nothing is on challenge ground, the delivery lane, the banks or the ramp. Flowers and stones have no collision and sit nearly flush, so a part placed over them hides them.
+- **Goal flag:** one mesh: stone foot, white pole with a yellow ball, and a yellow/navy chequered banner that waves.
+- **Reduced motion:** `WorldLook.set_reduced_motion` also sets the decor material's sway to 0 (trees, flowers and flag hold still).
+- **Cost (Compatibility renderer, `tests/profile.gd`):** draw calls 0 parts 100, 200 parts 487–489 (budget 500); triangles drawn with an empty island 12 k → 67 k, at 200 parts 129 k → 184 k. See `docs/PERFORMANCE.md`.
+- **Tests:** `tests/test_world_detail.gd` (one surface and shared material per decor mesh, triangle budget 40 000, shadow settings, collision on the world layer and outside the visitor circle and building/challenge ground, decor in the world, reduced motion stops sway, flag mesh).
+
+### WB-033 completion log (2026-12-08)
+- **`BuildEffects`** (`scripts/render/build_effects.gd`, a node in Main, wired in `Main` by signals only): placed or moved parts pop (their own meshes grow from 82% to 106% and settle in 0.24 s; the physics body is never scaled, and a second pop mid-way settles to the true rest size). A dust puff at the part's base, pale yellow when it snapped to another part. Deleting leaves a puff where the part stood (`BuildController.last_deleted_position`). A solved challenge throws a burst of confetti in the toy colours over the goal flag; failed tests get none (no "you lost" effect).
+- **Light on the phone:** 4 pooled one-shot `CPUParticles3D` puffs and one confetti emitter, hidden when finished, so nothing draws while idle; no shadows; unshaded.
+- **Reduced motion:** no pop, puffs or confetti.
+- **Tests:** in `tests/test_world_detail.gd`: pop plays and settles exactly, body not scaled, puffs hide when done, delete puff, confetti only on success and over the flag, all skipped with reduced motion.
+- **Checks:** editor check (exit 0), launch check (exit 0) and 120 headless tests (1358 checks, 0 failed) on Godot 4.5.1.
+- **Limitations:** screenshots only (software Vulkan without shadows, and the Compatibility renderer); not yet seen on the phone. Visitors still walk through placed parts, as before.

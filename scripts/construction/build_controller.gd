@@ -32,6 +32,8 @@ var rotation_step_degrees: float = 15.0
 var selected_id: String = ""
 ## Set while the selected part is picked up and following the aim.
 var moving_id: String = ""
+## Where the last deleted part stood (for the puff it leaves behind, WB-033).
+var last_deleted_position: Vector3 = Vector3.ZERO
 
 var _game_state: GameState
 var _construction: ConstructionService
@@ -188,6 +190,7 @@ func delete_selected() -> void:
 	if selected_id == "":
 		return
 	var id: String = selected_id
+	last_deleted_position = _construction.get_part_transform(id).origin
 	_end_move(false)
 	_set_selected("")
 	_undo_redo.remove(id)

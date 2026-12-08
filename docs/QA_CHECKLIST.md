@@ -32,6 +32,7 @@ names the test. "Device" items still need a person with the device: see `docs/MA
 
 ## UX / performance
 - [x] Interface style readable (contrast), switch icons, part pictures, armed buttons, focus ring not cut off — `tests/test_ui_look.gd`
+- [x] World decorations cheap, out of the way, still with Reduced motion; goal flag; build pop, puffs and confetti clean up and respect Reduced motion — `tests/test_world_detail.gd`
 - [x] Toy parts look their size, preview still shows, builder walk cycle and reduced motion — `tests/test_toy_look.gd`
 - [x] Island look: meshes match collision, beach catches the player, sea stills with reduced motion — `tests/test_world_look.gd`
 - [x] Menus fit phone screens; Clear island asks first and undoes; Start over clears progress — `tests/test_resets.gd`

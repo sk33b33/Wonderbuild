@@ -1,0 +1,11 @@
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://shaders/toy_decor.gdshader" id="1_nbue2"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_nbue2")
+shader_parameter/roughness = null
+shader_parameter/rim = null
+shader_parameter/sway = null
+shader_parameter/sway_amount = null
