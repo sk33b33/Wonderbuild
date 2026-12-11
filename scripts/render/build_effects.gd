@@ -62,7 +62,7 @@ func _on_build_acted(kind: StringName, instance_id: String) -> void:
 			if node == null:
 				return
 			var meshes: Array[MeshInstance3D] = _visual_meshes(node)
-			_pop(node, meshes)
+			_pop(instance_id, node, meshes)
 			_puff(_base_of(node, meshes), SNAP_COLOR if kind == &"snapped" else DUST_COLOR)
 		&"deleted":
 			_puff(_build_controller.last_deleted_position, DUST_COLOR)
@@ -89,9 +89,14 @@ static func _visual_meshes(node: Node3D) -> Array[MeshInstance3D]:
 	return meshes
 
 
-func _pop(node: Node3D, meshes: Array[MeshInstance3D]) -> void:
+func _pop(instance_id: String, node: Node3D, meshes: Array[MeshInstance3D]) -> void:
 	if meshes.is_empty():
 		return
+	# Drawn on its own while it pops (PartBatcher would otherwise draw it at rest size).
+	_construction.set_part_animating(instance_id, true)
+	var running: Variant = node.get_meta(&"pop_tween", null)
+	if running is Tween and (running as Tween).is_valid():
+		(running as Tween).kill()
 	var rest: Array[Transform3D] = []
 	for mesh: MeshInstance3D in meshes:
 		# A pop already running: settle from where the meshes rest, not mid-pop.
@@ -102,12 +107,14 @@ func _pop(node: Node3D, meshes: Array[MeshInstance3D]) -> void:
 			if is_instance_valid(meshes[i]):
 				meshes[i].transform = Transform3D(Basis.from_scale(Vector3.ONE * factor), Vector3.ZERO) * rest[i]
 	var tween: Tween = node.create_tween()
+	node.set_meta(&"pop_tween", tween)
 	tween.tween_method(apply, POP_FROM, POP_OVERSHOOT, POP_TIME * 0.55).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	tween.tween_method(apply, POP_OVERSHOOT, 1.0, POP_TIME * 0.45).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_callback(func() -> void:
 		for mesh: MeshInstance3D in meshes:
 			if is_instance_valid(mesh):
-				mesh.remove_meta(&"pop_rest"))
+				mesh.remove_meta(&"pop_rest")
+		_construction.set_part_animating(instance_id, false))
 
 
 ## Bottom centre of the part's meshes, in world space.

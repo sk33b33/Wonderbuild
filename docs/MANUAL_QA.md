@@ -96,3 +96,6 @@ On the phone, and on Windows if you have it:
 10. Place a part: it pops and puffs dust (yellow when it snaps on). Delete one: a small puff. Solve a challenge:
     confetti over the flag. With Reduced motion on: none of these.
 11. With 200 parts placed (or a big build), turn around slowly: note any stutter or heat compared with before.
+12. Parts are now drawn in batches. Build a bridge and a tower, then: select a part (it glows), move it (it follows the
+    aim, the others stay put), delete and undo, run a test and stop it. Nothing should flicker, vanish, appear at the
+    wrong place or keep the wrong colour. Note if a big build still stutters, in build mode and during a test.

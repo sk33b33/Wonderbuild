@@ -279,8 +279,18 @@ func _make_group_body(members: Array) -> RigidBody3D:
 				var copy: Node3D = (child as Node3D).duplicate()
 				copy.transform = relative * (child as Node3D).transform
 				body.add_child(copy)
+				_show_meshes(copy)
 	_bodies.append(body)
 	return body
+
+
+## The originals' meshes are switched off while PartBatcher draws them together
+## (WB-034); the test's copies must draw themselves.
+static func _show_meshes(root: Node) -> void:
+	if root is MeshInstance3D:
+		(root as MeshInstance3D).visible = true
+	for mesh: Node in root.find_children("*", "MeshInstance3D", true, false):
+		(mesh as MeshInstance3D).visible = true
 
 
 func _only_wheels(members: Array) -> bool:

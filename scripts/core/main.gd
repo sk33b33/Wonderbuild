@@ -40,6 +40,7 @@ var ui_theme: Theme = Theme.new()
 @onready var audio: AudioService = $AudioService
 @onready var visitors: VisitorService = $VisitorService
 @onready var build_effects: BuildEffects = $BuildEffects
+@onready var part_batcher: PartBatcher = $PartBatcher
 @onready var zones: ZoneService = $ZoneService
 @onready var zones_menu: ZonesMenu = $UI/ZonesMenu
 @onready var captions: CaptionsPanel = $UI/CaptionsPanel
@@ -91,6 +92,7 @@ func _ready() -> void:
 	audio.setup(sound_set, build_controller, undo_redo, simulation, evaluator, $UI)
 	captions.setup(audio, settings, build_hud, game_state)
 	build_effects.setup(build_controller, construction, evaluator)
+	part_batcher.setup(construction, simulation)
 	visitors.setup(visitor_scene, visitor_lines, construction, simulation, evaluator, settings, audio, $Visitors)
 	zones.setup(zone_catalog, progress, $World, audio, visitors, captions)
 	game_state.mode_changed.connect(_on_mode_changed)

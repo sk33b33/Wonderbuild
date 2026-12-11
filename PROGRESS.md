@@ -1,10 +1,10 @@
 # Progress Log
 
 ## Current milestone
-M5 look and feel (WB-029 to WB-033). Blueprint sharing and co-op are on hold until the owner asks for them.
+M5 look and feel (WB-029 to WB-034). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 ## Current task
-None in progress. WB-029 to WB-033 (look pass) done; waiting for the owner to try it on the phone
+None in progress. WB-029 to WB-034 (look pass and draw-call headroom) done; waiting for the owner to try it on the phone
 
 ## Completed
 - Initial design/production kit generated.
@@ -109,5 +109,10 @@ None in progress. WB-029 to WB-033 (look pass) done; waiting for the owner to tr
 - Placed parts pop with a dust puff (yellow on snap), deleting leaves a puff, success throws confetti; all off with Reduced motion.
 - 487–489 draw calls at 200 parts (budget 500). Editor check, launch check and 120 headless tests (1358 checks) pass.
 
+### 2026-12-11 — WB-034 batch settled parts
+- Placed parts of one kind are drawn together (one MultiMesh per mesh and material): 200 parts went from 487 to 103 draw calls in build mode, looking pixel-identical. Selected, moving and popping parts, and tests, draw on their own as before.
+- During a test the copies are still drawn one by one (about 490 at 200 parts). Triangles drawn rose (184 k to 247 k at 200 parts) because the batch can't be culled per part.
+- Editor check, launch check and 126 headless tests (1430 checks) pass on Godot 4.5.1.
+
 ## Next action
-Owner: rebuild (`tools/export.sh` or F5 in Godot 4.5.1) and look at the game on the phone: `docs/MANUAL_QA.md` → M5 (items 9–11 are new). Say what you like and what still looks off. Draw calls are close to the 500 budget at 200 parts: if the phone struggles, the next step is one MultiMesh per part type (`docs/PERFORMANCE.md`). Possible next look work: a title screen, birds, a nicer test-cart run (dust behind the wheels), more detail on the banks.
+Owner: rebuild (`tools/export.sh` or F5 in Godot 4.5.1) and look at the game on the phone: `docs/MANUAL_QA.md` → M5 (items 9–11 are new). Say what you like and what still looks off. Build mode is now about 103 draw calls at 200 parts (WB-034); tests are still about 490, so watch a big build during a test. Possible next look work: a title screen, birds, a nicer test-cart run (dust behind the wheels), more detail on the banks.

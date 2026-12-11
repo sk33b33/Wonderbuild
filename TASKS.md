@@ -11,7 +11,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 - **M2 Test and persist:** WB-012 to WB-016
 - **M3 Vertical slice polish:** WB-017 to WB-021
 - **M4 Expansion (deferred):** WB-022 to WB-028
-- **M5 Look and feel:** WB-029 to WB-033 (owner, 2026-12-07: "going forward let's get the game looking better"; 2026-12-08: "Improve graphics and detail"). Blueprint sharing and co-op are on hold until the owner asks for them.
+- **M5 Look and feel:** WB-029 to WB-034 (owner, 2026-12-07: "going forward let's get the game looking better"; 2026-12-08: "Improve graphics and detail"). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 | ID | Pri | Status | Depends | Task | Acceptance criteria |
 |---|---|---|---|---|---|
@@ -48,6 +48,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-031 | P1 | DONE | WB-029 | Look pass 3: interface style | One warm, rounded style for HUD and menus; solid readable menus; high contrast and focus outline kept; fits phone screens at 100–150% |
 | WB-032 | P1 | DONE | WB-029 | Look pass 4: world detail | Trees, bushes, rocks, flowers and grass round the island, islands and clouds on the horizon, a proper goal flag; never on building or challenge ground or in visitors' way; still under 500 draw calls at 200 parts; Reduced motion stills the sway |
 | WB-033 | P1 | DONE | WB-030 | Look pass 5: building feedback | Placed parts pop with a dust puff (yellow when they snap), deleting leaves a puff, success throws confetti; physics bodies never scaled; nothing draws while idle; all skipped with Reduced motion |
+| WB-034 | P1 | DONE | WB-032 | Draw-call headroom: batch settled parts | Placed parts of one kind drawn with one MultiMesh per mesh and material in build mode; looks identical; selected, moving and popping parts, tests and saves unchanged; draw calls at 200 parts well under 300 |
 
 ## Task completion format
 For each task append:
@@ -306,3 +307,14 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Tests:** in `tests/test_world_detail.gd`: pop plays and settles exactly, body not scaled, puffs hide when done, delete puff, confetti only on success and over the flag, all skipped with reduced motion.
 - **Checks:** editor check (exit 0), launch check (exit 0) and 120 headless tests (1358 checks, 0 failed) on Godot 4.5.1.
 - **Limitations:** screenshots only (software Vulkan without shadows, and the Compatibility renderer); not yet seen on the phone. Visitors still walk through placed parts, as before.
+
+### WB-034 completion log (2026-12-11)
+- **Why:** every placed part was its own physics body with its own meshes, about 2 draw calls each (picture and shadow): 487 at 200 parts against a budget of 500, so no room for more detail.
+- **`PartBatcher`** (`scripts/render/part_batcher.gd`, a node in Main): switches off the meshes of settled parts and draws them with one `MultiMeshInstance3D` per mesh, material and shadow setting. Only the picture changes: the part nodes, bodies, collision, snapping, undo and saves are untouched. Changes (add, remove, move, look change) are collected and applied once per frame before drawing, so loading 200 parts is one rebuild.
+- **Drawn on their own:** a part is outside the batch while it is highlighted (selected), hidden (being moved) or popping (`ConstructionService.part_look_changed`, `is_part_settled`, `set_part_animating`; `BuildEffects` marks the pop). Meshes with several surfaces or their own override keep their own draw call.
+- **Tests:** the originals are hidden and the test draws copies; the batch hides during a test and rebuilds when it stops. The copies are made by `duplicate()`, which would copy a batched mesh's hidden flag, so `SimulationController` now shows each copy's meshes.
+- **Result (Compatibility renderer, `tests/profile.gd`):** draw calls with 200 parts 487 to 103 (connected) and 489 to 103 (loose); flat at about 103 from 50 parts up. Part regions of screenshots are pixel-identical before and after (largest difference 1 of 255).
+- **Cost:** triangles drawn went up (200 parts: 184 k to 247 k) because one MultiMesh covers the whole island and cannot be culled part by part. Fine for a worst case in view; if a phone is vertex-bound, split the batch into map cells.
+- **Not improved:** during a test the copies move, so they are still drawn one by one (about 490 draw calls with 200 parts, as before). Within budget but with no headroom; frozen (anchored) copies could be batched next.
+- **Tests:** `tests/test_part_batching.gd` (6 tests: shared groups and hidden originals, each mesh drawn where the part is incl. moved, remove/undo/clear, highlight/move/pop draw alone and rejoin, test copies draw and the batch returns, loading 120 parts). The headless renderer can't read MultiMesh data back, so the batcher keeps what it sent and tests read that; the real rendering was checked in screenshots (the ramp's selection glow shows among batched parts).
+- **Checks:** editor check (exit 0), launch check (exit 0) and 126 headless tests (1430 checks, 0 failed) on Godot 4.5.1.

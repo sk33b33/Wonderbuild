@@ -85,6 +85,24 @@ cylinder caps brought it down to 67 000. Build effects add nothing while idle (p
 finished). Draw calls at 200 parts are now 11 under the budget: one `MultiMeshInstance3D` per part type (step 2
 below) is the first thing to do if a phone shows draw calls are the limit.
 
+## Batching settled parts (WB-034), 2026-12-11
+Same profile and machine. `PartBatcher` draws placed parts of one kind with one `MultiMeshInstance3D` per mesh and
+material (see `scripts/render/part_batcher.gd`).
+
+| Build | Parts | Draw calls (before) | Draw calls (now) | Primitives (before) | Primitives (now) |
+|---|---|---|---|---|---|
+| empty island | 0 | 100 | 100 | 67 362 | 67 362 |
+| connected | 50 | 191 | 103 | 94 662 | 112 362 |
+| connected | 100 | 310 | 103 | 130 362 | 157 362 |
+| connected | 200 | 487 | 103 | 183 504 | 247 404 |
+| loose | 200 | 489 | 103 | 184 104 | 247 404 |
+| bridge | 4 | 108 | 102 | 69 762 | 69 762 |
+
+Draw calls no longer grow with the number of parts. Triangles drawn do: one batch can't be culled part by part, so
+every part is drawn (and shadowed) whether or not it is on screen. That is the worst case anyway when you look at
+the whole build; if a phone turns out to be vertex-bound, split the batch into map cells. Selected, moving and popping
+parts and the test's copies are still drawn one by one: a test with 200 parts is still about 490 draw calls.
+
 ## Budget (vertical slice)
 | Item | Budget | Measured here | Status |
 |---|---|---|---|
@@ -92,14 +110,14 @@ below) is the first thing to do if a phone shows draw calls are the limit.
 | Physics frame, build mode | ≤ 4 ms median on a mid-range phone | ≤ 0.9 ms (≈ 2–3 ms expected on a phone) | OK, check on device |
 | Physics frame, test | ≤ 8 ms median on a mid-range phone | ≤ 3.7 ms worst case, 200 loose bodies (≈ 8–11 ms expected on a phone) | at risk for the worst case only; check on device |
 | Dynamic test bodies | 200 (one per loose part at most) | 149 active / 472 pairs at 200 | kept; lower if the phone check fails |
-| Draw calls, build mode | ≤ 500 | 478 at 200 parts (after the look pass) | OK, little room left |
+| Draw calls, build mode | ≤ 500 | 103 at 200 parts (batched, WB-034); tests still about 490 | OK; check tests on device |
 | Start test (one-off) | ≤ 100 ms on a phone | 37–49 ms at 200 parts | OK, check on device |
 | Load a save (one-off) | ≤ 500 ms on a phone | 89–120 ms at 200 parts | OK |
 
 ## If a device check fails, in this order
 1. Physics in tests too slow: cap dynamic test bodies (merge or freeze loose parts after they settle), or run
    physics at 30 ticks per second on low-end phones.
-2. Too many draw calls: draw identical parts with one `MultiMeshInstance3D` per part type.
+2. Too many draw calls: build mode is batched (WB-034). In tests the copies are still one by one; batch the anchored (frozen) ones next.
 3. Hitch when starting a test or loading: the test copies duplicate node trees, and loading recomputes links
    for each part added; both can be batched. Measure on the phone first.
 

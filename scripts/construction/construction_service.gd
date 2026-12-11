@@ -7,6 +7,9 @@ signal part_added(instance_id: String)
 signal part_removed(instance_id: String)
 signal part_moved(instance_id: String)
 signal connections_changed
+## A part was hidden, highlighted or started/stopped animating: how it is drawn
+## changed (WB-034: PartBatcher draws settled parts together).
+signal part_look_changed(instance_id: String)
 
 const WORLD_LAYER: int = 1
 const PARTS_LAYER: int = 2
@@ -36,6 +39,11 @@ class PlacedPart:
 	var part_id: StringName
 	var definition: PartDefinition
 	var node: Node3D
+	## Drawn on its own, not with the batch: selected (highlight), hidden while
+	## being moved, or playing an effect.
+	var highlighted: bool = false
+	var hidden: bool = false
+	var animating: bool = false
 
 
 func setup(catalog: PartCatalog, parts_root: Node3D) -> void:
@@ -206,17 +214,38 @@ func get_world_connectors(instance_id: String) -> Array[Dictionary]:
 
 
 func set_part_hidden(instance_id: String, hidden: bool) -> void:
-	var node: Node3D = get_part_node(instance_id)
-	if node:
-		node.visible = not hidden
+	var part: PlacedPart = _parts.get(instance_id)
+	if part == null:
+		return
+	part.node.visible = not hidden
+	part.hidden = hidden
+	part_look_changed.emit(instance_id)
 
 
 func set_part_highlighted(instance_id: String, highlighted: bool) -> void:
-	var node: Node3D = get_part_node(instance_id)
-	if node == null:
+	var part: PlacedPart = _parts.get(instance_id)
+	if part == null:
 		return
-	for mesh: Node in node.find_children("*", "MeshInstance3D", true, false):
+	part.highlighted = highlighted
+	for mesh: Node in part.node.find_children("*", "MeshInstance3D", true, false):
 		(mesh as MeshInstance3D).material_overlay = _highlight_material if highlighted else null
+	part_look_changed.emit(instance_id)
+
+
+## Effects that move a part's meshes (the placement pop) ask for it to be drawn on its own meanwhile.
+func set_part_animating(instance_id: String, animating: bool) -> void:
+	var part: PlacedPart = _parts.get(instance_id)
+	if part == null or part.animating == animating:
+		return
+	part.animating = animating
+	part_look_changed.emit(instance_id)
+
+
+## True when the part can be drawn together with others of its kind: nothing is
+## highlighting, hiding or animating it right now.
+func is_part_settled(instance_id: String) -> bool:
+	var part: PlacedPart = _parts.get(instance_id)
+	return part != null and not (part.highlighted or part.hidden or part.animating)
 
 
 func _find_overlap(definition: PartDefinition, at: Transform3D, ignore_id: String) -> String:

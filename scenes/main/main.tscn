@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3]
+[gd_scene load_steps=40 format=3]
 
 [ext_resource type="Script" path="res://scripts/core/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/world/world_test_island.tscn" id="2_world"]
@@ -32,6 +32,7 @@
 [ext_resource type="Script" path="res://scripts/ui/challenge_menu.gd" id="30_challenge_menu"]
 [ext_resource type="Script" path="res://scripts/visitors/visitor_service.gd" id="31_visitors"]
 [ext_resource type="Script" path="res://scripts/render/build_effects.gd" id="40_effects"]
+[ext_resource type="Script" path="res://scripts/render/part_batcher.gd" id="41_batcher"]
 [ext_resource type="PackedScene" path="res://scenes/visitors/visitor.tscn" id="32_visitor"]
 [ext_resource type="Resource" path="res://resources/visitors/visitor_lines.tres" id="33_lines"]
 [ext_resource type="Script" path="res://scripts/zones/zone_service.gd" id="34_zones"]
@@ -96,6 +97,9 @@ script = ExtResource("34_zones")
 [node name="BuiltParts" type="Node3D" parent="."]
 
 [node name="SimBodies" type="Node3D" parent="."]
+
+[node name="PartBatcher" type="Node3D" parent="."]
+script = ExtResource("41_batcher")
 
 [node name="BuildEffects" type="Node3D" parent="."]
 script = ExtResource("40_effects")
