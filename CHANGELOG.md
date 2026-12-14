@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased
+- **Life:** clouds drift across the sky, seagulls circle the island, the sea sparkles in the sun, the grass has
+  patches and speckle up close, and the test cart kicks up dust. Reduced motion stills all of it.
 - **Detail:** trees, bushes, rocks and patches of flowers and grass round the island, stepping stones, small islands
   and clouds on the horizon, and a chequered goal flag that waves. Placed parts pop with a little puff of dust (yellow
   when they snap), and solving a challenge throws confetti. Reduced motion stills all of it.

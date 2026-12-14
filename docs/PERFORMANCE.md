@@ -103,6 +103,11 @@ every part is drawn (and shadowed) whether or not it is on screen. That is the w
 the whole build; if a phone turns out to be vertex-bound, split the batch into map cells. Selected, moving and popping
 parts and the test's copies are still drawn one by one: a test with 200 parts is still about 490 draw calls.
 
+## Life and detail (WB-035), 2026-12-14
+Draw calls at 200 parts 103 to 106 (four gulls and the clouds are five small objects, some off screen); triangles
+drawn +1.6 k. Shader detail (grass speckle, sea glints) costs a few more instructions per pixel and fades out with
+distance; check it on a phone with the sea filling the screen. Clouds and gull orbits are looping tweens, not scripts.
+
 ## Budget (vertical slice)
 | Item | Budget | Measured here | Status |
 |---|---|---|---|

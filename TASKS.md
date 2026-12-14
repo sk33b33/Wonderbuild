@@ -11,7 +11,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 - **M2 Test and persist:** WB-012 to WB-016
 - **M3 Vertical slice polish:** WB-017 to WB-021
 - **M4 Expansion (deferred):** WB-022 to WB-028
-- **M5 Look and feel:** WB-029 to WB-034 (owner, 2026-12-07: "going forward let's get the game looking better"; 2026-12-08: "Improve graphics and detail"). Blueprint sharing and co-op are on hold until the owner asks for them.
+- **M5 Look and feel:** WB-029 to WB-035 (owner, 2026-12-07: "going forward let's get the game looking better"; 2026-12-08 and 2026-12-14: "Improve graphics and detail"). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 | ID | Pri | Status | Depends | Task | Acceptance criteria |
 |---|---|---|---|---|---|
@@ -49,6 +49,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-032 | P1 | DONE | WB-029 | Look pass 4: world detail | Trees, bushes, rocks, flowers and grass round the island, islands and clouds on the horizon, a proper goal flag; never on building or challenge ground or in visitors' way; still under 500 draw calls at 200 parts; Reduced motion stills the sway |
 | WB-033 | P1 | DONE | WB-030 | Look pass 5: building feedback | Placed parts pop with a dust puff (yellow when they snap), deleting leaves a puff, success throws confetti; physics bodies never scaled; nothing draws while idle; all skipped with Reduced motion |
 | WB-034 | P1 | DONE | WB-032 | Draw-call headroom: batch settled parts | Placed parts of one kind drawn with one MultiMesh per mesh and material in build mode; looks identical; selected, moving and popping parts, tests and saves unchanged; draw calls at 200 parts well under 300 |
+| WB-035 | P1 | DONE | WB-032 | Look pass 6: life and detail | Drifting clouds, circling seagulls, sea glints, grass patches and speckle, dust behind the test cart; all still with Reduced motion; no per-frame scripts; draw calls stay under 120 at 200 parts |
 
 ## Task completion format
 For each task append:
@@ -318,3 +319,14 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Not improved:** during a test the copies move, so they are still drawn one by one (about 490 draw calls with 200 parts, as before). Within budget but with no headroom; frozen (anchored) copies could be batched next.
 - **Tests:** `tests/test_part_batching.gd` (6 tests: shared groups and hidden originals, each mesh drawn where the part is incl. moved, remove/undo/clear, highlight/move/pop draw alone and rejoin, test copies draw and the batch returns, loading 120 parts). The headless renderer can't read MultiMesh data back, so the batcher keeps what it sent and tests read that; the real rendering was checked in screenshots (the ramp's selection glow shows among batched parts).
 - **Checks:** editor check (exit 0), launch check (exit 0) and 126 headless tests (1430 checks, 0 failed) on Godot 4.5.1.
+
+### WB-035 completion log (2026-12-14)
+- **Owner request:** "Let's improve graphics and detail" (again). The island looked still: nothing moved except the sea, and the ground and sea were flat colour up close.
+- **Clouds** now have their own mesh and node and drift once round the island in 20 minutes. **Four seagulls** (`resources/meshes/world_gull.res`, about 390 triangles, toy colours, `shaders/toy_bird.gdshader`) circle just outside the island at different heights, speeds and wing-beat times; the wings flap in the vertex shader (distance from the body decides how much a vertex moves). Both are driven by one looping tween per node in `WorldLook` (nodes tagged with a `drift_seconds` meta), so there is no per-frame script.
+- **Ground** (`shaders/toy_ground.gdshader`): soft lighter and darker grass patches and fine speckle close up (fades out with distance, so it doesn't flicker far away), and grain in the soil layers. **Sea** (`shaders/sea.gdshader`): small sun glints that twinkle, strongest in the middle distance, none in the foam or far away.
+- **Test cart:** dust puffs behind the rear wheels while it drives faster than 0.8 m/s with a wheel on the ground (`TestCart`, two pooled one-shot emitters, no shadows).
+- **Reduced motion:** clouds hold still, gulls are hidden, no cart dust (`SimulationController.reduced_motion`), sea glints stop twinkling with the rest of the sea.
+- **Cost (Compatibility renderer, `tests/profile.gd`):** draw calls with 200 parts 103 to 106; triangles +1.6 k for the gulls.
+- **Tests:** `tests/test_world_life.gd` (4 tests: clouds and gulls are separate small nodes with different start angles and wing-beat phases, drift runs and reduced motion stills it and brings it back, dust while driving, none with reduced motion).
+- **Checks:** editor check (exit 0), launch check (exit 0) and 130 headless tests (1622 checks, 0 failed) on Godot 4.5.1.
+- **Limitations:** shader detail is checked in screenshots only (software Vulkan, no shadows); the gulls are small from the start view (about 25 px); not yet seen on the phone.

@@ -99,3 +99,7 @@ On the phone, and on Windows if you have it:
 12. Parts are now drawn in batches. Build a bridge and a tower, then: select a part (it glows), move it (it follows the
     aim, the others stay put), delete and undo, run a test and stop it. Nothing should flicker, vanish, appear at the
     wrong place or keep the wrong colour. Note if a big build still stutters, in build mode and during a test.
+13. Look up and around: clouds creep across the sky, a few white seagulls circle beyond the island flapping their
+    wings, the sea has small sparkles, the grass has soft light and dark patches. Start a test: the cart puffs dust
+    from its rear wheels. With Reduced motion on: clouds still, no gulls, no dust, sea still. Note anything that looks
+    noisy, flickers in the distance or makes the phone warm.

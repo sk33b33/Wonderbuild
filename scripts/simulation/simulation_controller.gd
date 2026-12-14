@@ -19,6 +19,13 @@ const SLOW_MOTION_SCALE: float = 0.4
 const SIM_MASK: int = ConstructionService.BUILD_MASK | 8
 const PART_FRICTION: float = 0.9
 
+## Set from Settings → Reduced motion: no dust behind the cart.
+var reduced_motion: bool = false:
+	set(value):
+		reduced_motion = value
+		if _cart != null and is_instance_valid(_cart):
+			_cart.dust_enabled = not value
+
 var snapshot: SimulationSnapshot
 var slow_motion: bool = false
 
@@ -340,6 +347,7 @@ func _spawn_cart() -> void:
 	if _cart_scene == null or _evaluator.challenge == null:
 		return
 	_cart = _cart_scene.instantiate() as TestCart
+	_cart.dust_enabled = not reduced_motion
 	_sim_root.add_child(_cart)
 	var definition: ChallengeDefinition = _evaluator.challenge
 	_cart.global_transform = Transform3D(Basis(Vector3.UP, deg_to_rad(definition.cart_start_yaw_degrees)), definition.cart_start_position)

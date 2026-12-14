@@ -22,6 +22,20 @@ void vertex() {
 	world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+// Smooth value noise in [0, 1].
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(hash21(i), hash21(i + vec2(1, 0)), f.x), mix(hash21(i + vec2(0, 1)), hash21(i + vec2(1, 1)), f.x), f.y);
+}
+
 void fragment() {
 	vec2 cell = floor(world_pos.xz / tile);
 	float checker = mod(cell.x + cell.y, 2.0);
@@ -32,7 +46,16 @@ void fragment() {
 	// Grass on top and on the lip; a slightly darker rim where it turns over the edge.
 	float is_grass = max(step(0.6, world_normal.y), step(depth, lip));
 	float rim = (1.0 - step(0.95, world_normal.y)) * is_grass;
+	// Detail on the grass (WB-035): broad lighter and darker patches, plus fine
+	// speckle close up that fades out with distance (far away it would only flicker).
+	float patches = vnoise(world_pos.xz * 0.35) - 0.5;
+	float speckle = hash21(floor(world_pos.xz * 14.0)) - 0.5;
+	float near = 1.0 - smoothstep(6.0, 22.0, length(VERTEX));
+	float top = step(0.6, world_normal.y) * is_grass;
+	grass *= 1.0 + top * (patches * 0.16 + speckle * 0.07 * near);
 	vec3 col = mix(soil, mix(grass, grass_edge, rim), is_grass);
+	// Soil gets a little grain too, so the cliffs are not flat bands.
+	col *= 1.0 + (1.0 - is_grass) * (hash21(floor(world_pos.xz * 9.0) + floor(world_pos.y * 9.0)) - 0.5) * 0.10;
 	ALBEDO = col;
 	ROUGHNESS = 0.85;
 	SPECULAR = 0.3;

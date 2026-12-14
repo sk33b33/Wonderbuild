@@ -173,6 +173,7 @@ func _apply_setting(key: StringName) -> void:
 		&"reduced_motion":
 			player.reduced_motion = settings.get_value(key)
 			build_effects.reduced_motion = settings.get_value(key)
+			simulation.reduced_motion = settings.get_value(key)
 			($World as WorldLook).set_reduced_motion(settings.get_value(key))
 		&"look_sensitivity":
 			player.look_sensitivity_scale = settings.get_value(key)

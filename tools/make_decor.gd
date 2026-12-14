@@ -5,7 +5,10 @@ extends SceneTree
 ##   and a stepping-stone path round the edge of the island.
 ## - resources/meshes/world_decor_small.res: flowers, grass tufts and stepping
 ##   stones (no shadows: too small to need them).
-## - resources/meshes/world_far.res: small islands on the horizon and clouds.
+## - resources/meshes/world_far.res: small islands on the horizon.
+## - resources/meshes/world_clouds.res: clouds (their own node, so they can drift).
+## - resources/meshes/world_gull.res: one seagull (nose towards -Z, wings flap in
+##   shaders/toy_bird.gdshader); the scene has four circling the island.
 ## - resources/meshes/goal_flag.res: the chequered goal flag.
 ## - scenes/world/island_decor.tscn: both island meshes, plus simple collision for
 ##   trees, bushes and big rocks (so nothing walks or builds through them).
@@ -23,6 +26,8 @@ extends SceneTree
 
 const MATERIAL_PATH := "res://resources/materials/toy_decor.tres"
 const SHADER_PATH := "res://shaders/toy_decor.gdshader"
+const BIRD_SHADER_PATH := "res://shaders/toy_bird.gdshader"
+const BIRD_MATERIAL_PATH := "res://resources/materials/toy_bird.tres"
 const MESH_DIR := "res://resources/meshes/"
 const SCENE_PATH := "res://scenes/world/island_decor.tscn"
 const WORLD_LAYER: int = 1
@@ -41,6 +46,14 @@ const CLOUD := Color(0.99, 0.99, 1.0)
 ## Far things blend this much towards the horizon colour, so they read as distant.
 const HAZE := Color(0.74, 0.86, 0.96)
 const FAR_HAZE: float = 0.35
+## Clouds go once round the island in this many seconds (about 0.3 degrees a second).
+const CLOUD_DRIFT_SECONDS: float = 1200.0
+## Gulls: [orbit radius m, height m, seconds per lap, wing-beat phase, start angle].
+## They circle just outside the island, low enough to sit in the band of sky the
+## camera shows above the horizon.
+const GULLS: Array = [[26.0, 7.0, 70.0, 0.0, 0.0], [32.0, 10.0, 95.0, 2.1, 2.2],
+	[24.0, 12.0, 85.0, 4.0, 3.9], [36.0, 8.0, 110.0, 1.2, 5.3]]
+const GULL_SCALE: float = 1.25
 
 ## Ground heights: island top, bank tops, beach top.
 const GROUND_Y: float = 0.0
@@ -168,16 +181,26 @@ func _initialize() -> void:
 
 	var far := MeshBuilder.new()
 	_far_islands(far)
-	_clouds(far)
 	var far_mesh: ArrayMesh = far.commit(material)
 	_save(far_mesh, MESH_DIR + "world_far.res")
+	var clouds := MeshBuilder.new()
+	_clouds(clouds)
+	_save(clouds.commit(material), MESH_DIR + "world_clouds.res")
+	var bird_material := ShaderMaterial.new()
+	bird_material.shader = load(BIRD_SHADER_PATH)
+	_save(bird_material, BIRD_MATERIAL_PATH)
+	bird_material = load(BIRD_MATERIAL_PATH)
+	var gull := MeshBuilder.new()
+	_gull(gull)
+	_save(gull.commit(bird_material), MESH_DIR + "world_gull.res")
 
 	var flag := MeshBuilder.new()
 	_goal_flag(flag)
 	_save(flag.commit(material), MESH_DIR + "goal_flag.res")
 
 	_save_scene(load(MESH_DIR + "world_decor.res"), load(MESH_DIR + "world_decor_small.res"),
-		load(MESH_DIR + "world_far.res"), bodies)
+		load(MESH_DIR + "world_far.res"), load(MESH_DIR + "world_clouds.res"), load(MESH_DIR + "world_gull.res"),
+		bird_material, bodies)
 	print("decor triangles: %d near, %d small, %d far; %d bodies" % [near.indices.size() / 3,
 		small.indices.size() / 3, far.indices.size() / 3, bodies.size()])
 	quit()
@@ -372,6 +395,31 @@ func _clouds(mb: MeshBuilder) -> void:
 			mb.add(_sphere(r, 10, 5), Transform3D(flat, spot), CLOUD.lerp(HAZE, 0.12))
 
 
+## A seagull, nose towards -Z, wings out along X (they flap in toy_bird.gdshader,
+## which moves vertices by how far they are from the body). About 3 m across once
+## scaled, big for a gull, so it reads from the island.
+func _gull(mb: MeshBuilder) -> void:
+	var white := Color(0.97, 0.97, 0.96)
+	var grey := Color(0.72, 0.75, 0.80)
+	var tip := Color(0.22, 0.25, 0.32)
+	mb.add(_sphere(0.2, 8, 4), Transform3D(Basis.from_scale(Vector3(0.85, 0.8, 1.9)), Vector3.ZERO), white)
+	mb.add(_sphere(0.13, 8, 4), Transform3D(Basis.IDENTITY, Vector3(0, 0.07, -0.42)), white)
+	var beak := _cylinder(0.0, 0.045, 0.2, 6)
+	mb.add(beak, Transform3D(Basis(Vector3.RIGHT, -PI * 0.5), Vector3(0, 0.05, -0.62)), Color(1.0, 0.62, 0.15))
+	mb.add(_box(Vector3(0.3, 0.03, 0.26), 1), Transform3D(Basis.IDENTITY, Vector3(0, 0.0, 0.42)), white)
+	for side: float in [-1.0, 1.0]:
+		mb.add(_box(Vector3(0.62, 0.035, 0.36), 4), Transform3D(Basis.IDENTITY, Vector3(side * 0.43, 0.04, 0.0)), grey)
+		mb.add(_box(Vector3(0.5, 0.03, 0.3), 3), Transform3D(Basis.IDENTITY, Vector3(side * 1.0, 0.04, 0.03)), grey)
+		mb.add(_box(Vector3(0.18, 0.025, 0.24), 1), Transform3D(Basis.IDENTITY, Vector3(side * 1.34, 0.04, 0.05)), tip)
+
+
+func _box(size: Vector3, subdivisions_x: int) -> BoxMesh:
+	var mesh := BoxMesh.new()
+	mesh.size = size
+	mesh.subdivide_width = subdivisions_x
+	return mesh
+
+
 func _far(color: Color) -> Color:
 	return color.lerp(HAZE, FAR_HAZE)
 
@@ -405,7 +453,8 @@ func _add_flat(mb: MeshBuilder, mesh: PrimitiveMesh, xf: Transform3D, color: Col
 
 # --- Output ---------------------------------------------------------------------
 
-func _save_scene(near_mesh: Mesh, small_mesh: Mesh, far_mesh: Mesh, bodies: Array) -> void:
+func _save_scene(near_mesh: Mesh, small_mesh: Mesh, far_mesh: Mesh, clouds_mesh: Mesh, gull_mesh: Mesh,
+		bird_material: ShaderMaterial, bodies: Array) -> void:
 	var root := Node3D.new()
 	root.name = "IslandDecor"
 	var near := MeshInstance3D.new()
@@ -425,6 +474,38 @@ func _save_scene(near_mesh: Mesh, small_mesh: Mesh, far_mesh: Mesh, bodies: Arra
 	far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	root.add_child(far)
 	far.owner = root
+	var clouds := MeshInstance3D.new()
+	clouds.name = "Clouds"
+	clouds.mesh = clouds_mesh
+	clouds.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	clouds.set_meta(&"drift_seconds", CLOUD_DRIFT_SECONDS)  # one slow turn round the island
+	root.add_child(clouds)
+	clouds.owner = root
+	# Gulls: each is a pivot at the island's centre that turns slowly, with the bird out at its radius.
+	var gulls := Node3D.new()
+	gulls.name = "Gulls"
+	root.add_child(gulls)
+	gulls.owner = root
+	for i: int in GULLS.size():
+		var spec: Array = GULLS[i]  # [radius, height, seconds per lap, wing beat phase, start angle]
+		var orbit := Node3D.new()
+		orbit.name = "Orbit%d" % i
+		orbit.rotation.y = spec[4]
+		orbit.set_meta(&"drift_seconds", spec[2])
+		gulls.add_child(orbit)
+		orbit.owner = root
+		var bird := MeshInstance3D.new()
+		bird.name = "Gull"
+		bird.mesh = gull_mesh
+		bird.position = Vector3(spec[0], spec[1], 0)
+		bird.rotation.z = deg_to_rad(10.0)  # leans into the turn
+		bird.scale = Vector3.ONE * GULL_SCALE
+		bird.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var own: ShaderMaterial = bird_material.duplicate()
+		own.set_shader_parameter(&"phase", spec[3])
+		bird.material_override = own
+		orbit.add_child(bird)
+		bird.owner = root
 	var body := StaticBody3D.new()
 	body.name = "Bodies"
 	body.collision_layer = WORLD_LAYER

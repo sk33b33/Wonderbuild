@@ -20,6 +20,12 @@ void vertex() {
 	world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 }
 
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
 float shore_distance(vec2 p) {
 	vec2 d = abs(p) - shore_half + vec2(shore_round);
 	return length(max(d, vec2(0.0))) + min(max(d.x, d.y), 0.0) - shore_round;
@@ -33,6 +39,15 @@ void fragment() {
 	float shore = 1.0 - smoothstep(0.0, 0.8, d);
 	float ring = smoothstep(0.86, 0.98, sin(d * 1.6 - t * 1.2)) * (1.0 - smoothstep(1.0, 7.0, d));
 	col = mix(col, foam, clamp(shore * 0.85 + ring * 0.45, 0.0, 1.0));
+	// Sun glints (WB-035): small bright flecks that twinkle, strongest in the
+	// middle distance and gone far away and in the foam. Static with Reduced motion.
+	vec2 g = world_pos.xz * 1.3;
+	float cell = hash21(floor(g));
+	float twinkle = 0.5 + 0.5 * sin(t * (1.5 + cell * 2.5) + cell * 40.0);
+	vec2 inside = fract(g) - 0.5;
+	float fleck = smoothstep(0.14, 0.04, length(inside)) * step(0.82, cell) * twinkle;
+	float glint_zone = smoothstep(3.0, 12.0, d) * (1.0 - smoothstep(35.0, 90.0, length(VERTEX)));
+	col += vec3(1.0, 0.98, 0.9) * fleck * glint_zone * 0.55;
 	ALBEDO = col;
 	ROUGHNESS = 0.2;
 	SPECULAR = 0.45;
