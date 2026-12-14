@@ -11,7 +11,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 - **M2 Test and persist:** WB-012 to WB-016
 - **M3 Vertical slice polish:** WB-017 to WB-021
 - **M4 Expansion (deferred):** WB-022 to WB-028
-- **M5 Look and feel:** WB-029 to WB-035 (owner, 2026-12-07: "going forward let's get the game looking better"; 2026-12-08 and 2026-12-14: "Improve graphics and detail"). Blueprint sharing and co-op are on hold until the owner asks for them.
+- **M5 Look and feel:** WB-029 to WB-036 (owner, 2026-12-07: "going forward let's get the game looking better"; 2026-12-08 and 2026-12-14: "Improve graphics and detail"). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 | ID | Pri | Status | Depends | Task | Acceptance criteria |
 |---|---|---|---|---|---|
@@ -50,6 +50,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-033 | P1 | DONE | WB-030 | Look pass 5: building feedback | Placed parts pop with a dust puff (yellow when they snap), deleting leaves a puff, success throws confetti; physics bodies never scaled; nothing draws while idle; all skipped with Reduced motion |
 | WB-034 | P1 | DONE | WB-032 | Draw-call headroom: batch settled parts | Placed parts of one kind drawn with one MultiMesh per mesh and material in build mode; looks identical; selected, moving and popping parts, tests and saves unchanged; draw calls at 200 parts well under 300 |
 | WB-035 | P1 | DONE | WB-032 | Look pass 6: life and detail | Drifting clouds, circling seagulls, sea glints, grass patches and speckle, dust behind the test cart; all still with Reduced motion; no per-frame scripts; draw calls stay under 120 at 200 parts |
+| WB-036 | P1 | DONE | WB-031 | Start-up logo slides and tap-to-start title | Studio, Godot and Claude logo slides fade in and out, then the WonderBuild title picture waits for a tap, click, key or button; play is locked until then and the tutorial starts after; Reduced motion shortens fades and stops the prompt pulse; tests and tools skip it with `show_intro = false` |
 
 ## Task completion format
 For each task append:
@@ -330,3 +331,13 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Tests:** `tests/test_world_life.gd` (4 tests: clouds and gulls are separate small nodes with different start angles and wing-beat phases, drift runs and reduced motion stills it and brings it back, dust while driving, none with reduced motion).
 - **Checks:** editor check (exit 0), launch check (exit 0) and 130 headless tests (1622 checks, 0 failed) on Godot 4.5.1.
 - **Limitations:** shader detail is checked in screenshots only (software Vulkan, no shadows); the gulls are small from the start view (about 25 px); not yet seen on the phone.
+
+### WB-036 completion log (2026-12-14)
+- **Owner request:** "Use these as loading screen images that fade in and out and use the wonderbuild as the tap to enter title screen" (four images supplied).
+- **Slides:** `scripts/ui/intro_screen.gd` (`IntroScreen`, built in code, tweens only) shows the studio logo, the Godot logo and the Claude logo in turn (0.7 s fade in, 1.5 s hold, 0.6 s fade out), each on a flat colour that matches its picture. Any tap, click, key or button skips the slide; presses within 0.25 s of a slide starting and the emulated mouse click a touch sends are ignored so one tap never skips two.
+- **Title:** `assets/intro/title_wonderbuild.jpg` fits the screen whole (never cropped, so tall phones keep the logo) over a blurred, dimmed copy of itself (`shaders/intro_backdrop.gdshader`). A navy plate says "Tap to start", "Click or press any key to start" or "Press any button to start" by the last-used input method (`InputPrompts`), and pulses gently. There is no timer: it waits for the player. Entering plays the button click, fades out in 0.5 s and frees the layer.
+- **Game flow:** `Main.show_intro` (default true) adds an `IntroLayer` (CanvasLayer 100) and asks `GameState` for UI focus, which locks the player, HUD, tutorial panel and build controller; when the intro finishes it returns to Explore and then starts the tutorial for new players. `Helpers.spawn_main(..., show_intro)`, `tools/screenshots.gd` and the QA shot scripts default it off.
+- **Assets (`assets/intro/`):** `studio_logo.jpg` (owner's file as supplied), `godot_logo.jpg` (resized to 1280x720), `claude_logo.png` (flattened onto white), `title_wonderbuild.jpg` (PNG re-saved as JPEG q94, 2.3 MB to 0.6 MB). Imported lossy (q 0.88) except the Claude logo; the title has mipmaps for the blur. About 0.7 MB in the pack.
+- **Licences:** see `docs/THIRD_PARTY.md`. The Godot logo is CC BY 4.0 (credit given); the Claude logo is Anthropic's trademark, shown as a "made with" credit at the owner's request, owner to confirm it fits Anthropic's brand guidelines; the studio logo and title art are owner-supplied.
+- **Tests:** `tests/test_intro.gd` (9 tests: images load, off in tests, locks play, walks slides to title to enter and unlocks, title waits with no timer, slides advance on their own, one tap skips one slide, prompt wording per device, tutorial waits for the intro).
+- **Limitations:** checked in screenshots only (software Vulkan); the 0.25 s tap guard and the fade timing need a feel check on the phone. The Godot slide is a full-bleed 16:9 picture, so on very wide screens its purple edge colour is matched by the flat background rather than stretched.

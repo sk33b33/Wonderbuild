@@ -1,6 +1,9 @@
 # Changelog
 
 ## Unreleased
+- **Start-up:** three logo slides (studio, Godot, Claude) fade in and out, then the WonderBuild title picture waits
+  for "Tap to start" (or click, key or button). Any press skips a slide. Reduced motion makes the fades shorter and
+  stops the prompt pulsing.
 - **Life:** clouds drift across the sky, seagulls circle the island, the sea sparkles in the sun, the grass has
   patches and speckle up close, and the test cart kicks up dust. Reduced motion stills all of it.
 - **Detail:** trees, bushes, rocks and patches of flowers and grass round the island, stepping stones, small islands

@@ -27,6 +27,7 @@ func _go() -> void:
 	for path: String in ["user://shot_settings.cfg", "user://shot_progress.cfg"]:
 		DirAccess.remove_absolute(path)
 	var main: Main = (load("res://scenes/main/main.tscn") as PackedScene).instantiate()
+	main.show_intro = false
 	main.save_directory = "user://shot_saves"
 	main.settings_path = "user://shot_settings.cfg"
 	main.progress_path = "user://shot_progress.cfg"

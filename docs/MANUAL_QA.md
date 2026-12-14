@@ -103,3 +103,10 @@ On the phone, and on Windows if you have it:
     wings, the sea has small sparkles, the grass has soft light and dark patches. Start a test: the cart puffs dust
     from its rear wheels. With Reduced motion on: clouds still, no gulls, no dust, sea still. Note anything that looks
     noisy, flickers in the distance or makes the phone warm.
+14. Start the game fresh: the studio, Godot and Claude logos each fade in and out by themselves (about 3 s each),
+    then the WonderBuild picture shows with "Tap to start". Tap during a logo: it skips just that one logo (not two).
+    Tap on the title: a click sounds, the picture fades, and the island appears with the tutorial for new players.
+    Check on a tall phone that the title logo is not cropped and the "Tap to start" plate is easy to see and hit
+    nothing else. With a keyboard ("Click or press any key") and a controller ("Press any button") the wording
+    changes. With Reduced motion on: fades are quicker and the prompt does not pulse. Note any slide that feels too
+    long or too short.

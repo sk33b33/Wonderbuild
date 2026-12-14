@@ -57,3 +57,9 @@ names the test. "Device" items still need a person with the device: see `docs/MA
 - [x] Visitors capped, kind, leave again, can be turned off, respect reduced motion — `test_visitors`
 - [x] Themes are optional; Creative needs no progress; decorations never block building — `test_zones`
 - [ ] Device: sound levels on a phone speaker, follow camera feel, visitors and themes on a mid-range phone
+
+## M5 start-up (2026-12-14)
+- [x] Logo slides fade in and out, then the title waits for a tap with no timer — `test_intro`
+- [x] Play is locked during the intro and unlocked after; the tutorial starts only after — `test_intro`
+- [x] One tap skips one slide (emulated touch click ignored); prompt wording follows the input method — `test_intro`
+- [ ] Device: title not cropped on a tall phone, fade timing and tap guard feel right (`MANUAL_QA.md` M5 item 14)

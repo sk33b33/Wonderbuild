@@ -11,7 +11,7 @@ const TEST_PROGRESS: String = "user://test_progress.cfg"
 ## Settings start from the defaults (the test settings file is removed unless
 ## keep_settings) and the tutorial stays off unless start_tutorial.
 static func spawn_main(tree: SceneTree, save_directory: String = TEST_SAVE_DIR, restore_autosave: bool = false,
-		start_tutorial: bool = false, keep_settings: bool = false) -> Main:
+		start_tutorial: bool = false, keep_settings: bool = false, show_intro: bool = false) -> Main:
 	if not keep_settings and FileAccess.file_exists(TEST_SETTINGS):
 		DirAccess.remove_absolute(TEST_SETTINGS)
 	if not keep_settings and FileAccess.file_exists(TEST_PROGRESS):
@@ -22,6 +22,7 @@ static func spawn_main(tree: SceneTree, save_directory: String = TEST_SAVE_DIR, 
 	main.settings_path = TEST_SETTINGS
 	main.progress_path = TEST_PROGRESS
 	main.start_tutorial = start_tutorial
+	main.show_intro = show_intro
 	tree.root.add_child(main)
 	return main
 

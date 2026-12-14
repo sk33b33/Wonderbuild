@@ -22,6 +22,8 @@ extends Node
 @export var progress_path: String = "user://progress.cfg"
 ## Start the tutorial on a first launch (tests turn this off).
 @export var start_tutorial: bool = true
+## Shows the logo slides and the tap-to-start title before play begins.
+@export var show_intro: bool = true
 
 ## The one Theme every screen shares (UiTheme rebuilds it for high contrast).
 var ui_theme: Theme = Theme.new()
@@ -108,7 +110,9 @@ func _ready() -> void:
 		var outcome: Dictionary = save_service.load_into_build(SaveService.AUTOSAVE_SLOT, false)
 		print("Restored your last build: %s" % outcome["message"])
 
-	if start_tutorial:
+	if show_intro:
+		_start_intro()
+	elif start_tutorial:
 		tutorial_service.start_if_new()
 
 	var spawn: Marker3D = $World.get_node_or_null(^"PlayerSpawn") as Marker3D
@@ -158,6 +162,28 @@ func clear_island() -> void:
 func _on_test_finished(result: ChallengeEvaluator.Result, _text: String, _hint: String) -> void:
 	if result == ChallengeEvaluator.Result.SUCCESS:
 		progress.mark_completed(evaluator.challenge.challenge_id)
+
+
+## The logo slides and title sit above everything. Play is locked (UI focus)
+## until the player taps through; the tutorial starts after that.
+func _start_intro() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "IntroLayer"
+	layer.layer = 100
+	add_child(layer)
+	var intro := IntroScreen.new()
+	intro.name = "Intro"
+	intro.input_prompts = input_prompts
+	intro.reduced_motion = settings.get_value(&"reduced_motion")
+	intro.theme = ui_theme
+	layer.add_child(intro)
+	game_state.request_mode(GameState.Mode.UI_FOCUS)
+	intro.entered.connect(func() -> void: audio.play(&"ui_click"))
+	intro.finished.connect(func() -> void:
+		layer.queue_free()
+		game_state.request_mode(GameState.Mode.EXPLORE)
+		if start_tutorial:
+			tutorial_service.start_if_new())
 
 
 func _on_mode_changed(_previous: GameState.Mode, current: GameState.Mode) -> void:
