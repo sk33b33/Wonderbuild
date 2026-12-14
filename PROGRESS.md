@@ -1,10 +1,10 @@
 # Progress Log
 
 ## Current milestone
-M5 look and feel (WB-029 to WB-036). Blueprint sharing and co-op are on hold until the owner asks for them.
+M5 look and feel (WB-029 to WB-037). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 ## Current task
-None in progress. WB-029 to WB-036 (look pass, draw-call headroom, life and detail, start-up slides and title) done; waiting for the owner to try it on the phone
+None in progress. WB-029 to WB-037 (look pass, draw-call headroom, life and detail, start-up slides and title) done; waiting for the owner to try it on the phone
 
 ## Completed
 - Initial design/production kit generated.
@@ -121,6 +121,9 @@ None in progress. WB-029 to WB-036 (look pass, draw-call headroom, life and deta
 
 ### 2026-12-14 — WB-036 start-up slides and title
 - Owner supplied four pictures: studio logo, Godot logo, Claude logo and the WonderBuild title art. The first three fade in and out as slides; the title waits for a tap, click, key or button. Play is locked until then and the tutorial starts after. Details in the TASKS.md log.
+
+### 2026-12-14 — WB-037 app icon and intro polish
+- Owner: icon for Godot and the APK from the title art; studio logo very small and centred; Claude slide plain white. Done; see the TASKS.md log. Needs an APK build and a look at the launcher icon on the phone.
 
 ## Next action
 Owner: rebuild (`tools/export.sh` or F5 in Godot 4.5.1) and look at the game on the phone: `docs/MANUAL_QA.md` → M5 (items 9–11 are new). Say what you like and what still looks off. Build mode is now about 103 draw calls at 200 parts (WB-034); tests are still about 490, so watch a big build during a test. Possible next look work: a title screen, birds, a nicer test-cart run (dust behind the wheels), more detail on the banks.

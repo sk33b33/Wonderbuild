@@ -11,7 +11,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 - **M2 Test and persist:** WB-012 to WB-016
 - **M3 Vertical slice polish:** WB-017 to WB-021
 - **M4 Expansion (deferred):** WB-022 to WB-028
-- **M5 Look and feel:** WB-029 to WB-036 (owner, 2026-12-07: "going forward let's get the game looking better"; 2026-12-08 and 2026-12-14: "Improve graphics and detail"). Blueprint sharing and co-op are on hold until the owner asks for them.
+- **M5 Look and feel:** WB-029 to WB-037 (owner, 2026-12-07: "going forward let's get the game looking better"; 2026-12-08 and 2026-12-14: "Improve graphics and detail"). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 | ID | Pri | Status | Depends | Task | Acceptance criteria |
 |---|---|---|---|---|---|
@@ -51,6 +51,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-034 | P1 | DONE | WB-032 | Draw-call headroom: batch settled parts | Placed parts of one kind drawn with one MultiMesh per mesh and material in build mode; looks identical; selected, moving and popping parts, tests and saves unchanged; draw calls at 200 parts well under 300 |
 | WB-035 | P1 | DONE | WB-032 | Look pass 6: life and detail | Drifting clouds, circling seagulls, sea glints, grass patches and speckle, dust behind the test cart; all still with Reduced motion; no per-frame scripts; draw calls stay under 120 at 200 parts |
 | WB-036 | P1 | DONE | WB-031 | Start-up logo slides and tap-to-start title | Studio, Godot and Claude logo slides fade in and out, then the WonderBuild title picture waits for a tap, click, key or button; play is locked until then and the tutorial starts after; Reduced motion shortens fades and stops the prompt pulse; tests and tools skip it with `show_intro = false` |
+| WB-037 | P1 | DONE | WB-036 | App icon from the title art; intro polish | Godot project icon and Android launcher icons (legacy and adaptive) made from the title picture; studio logo slide very small and centred; Claude slide pure white with no gradient |
 
 ## Task completion format
 For each task append:
@@ -341,3 +342,10 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Licences:** see `docs/THIRD_PARTY.md`. The Godot logo is CC BY 4.0 (credit given); the Claude logo is Anthropic's trademark, shown as a "made with" credit at the owner's request, owner to confirm it fits Anthropic's brand guidelines; the studio logo and title art are owner-supplied.
 - **Tests:** `tests/test_intro.gd` (9 tests: images load, off in tests, locks play, walks slides to title to enter and unlocks, title waits with no timer, slides advance on their own, one tap skips one slide, prompt wording per device, tutorial waits for the intro).
 - **Limitations:** checked in screenshots only (software Vulkan); the 0.25 s tap guard and the fade timing need a feel check on the phone. The Godot slide is a full-bleed 16:9 picture, so on very wide screens its purple edge colour is matched by the flat background rather than stretched.
+
+### WB-037 completion log (2026-12-14)
+- **Owner request:** make an icon for Godot and the Android APK from the title screen image; studio logo first, very small and centred; Godot second; Claude third, only the black name with the orange mark on plain white with no gradients; then the title.
+- **Icon:** `tools/make_app_icon.py` (Python 3 + Pillow, only needed to remake them) cuts "WONDER" and "BUILD" out of `assets/intro/title_wonderbuild.jpg` and stacks them on a sky-blue gradient. Writes `icon.png` (512, now `config/icon`), `assets/icons/android_main_192.png`, and the adaptive pair `android_foreground_432.png` (artwork inside the middle two thirds, which Android never crops) and `android_background_432.png`. `export_presets.cfg` Android preset points at them (`launcher_icons/*`); the monochrome slot is left empty. `icon.svg` is kept, unused. The Windows build uses the project icon.
+- **Slides:** studio logo now fills 24% of the screen width, centred (`"width"` per slide, `IntroScreen._fit_picture`). The Claude picture had faint off-white haze in its background; near-white pixels are now pure white (only black, orange and anti-aliasing remain) and the slide has no blurred backdrop. Order is unchanged: studio, Godot, Claude, title.
+- **Tests:** 2 more in `tests/test_intro.gd` (studio small and centred, Claude plain white with no haze and no backdrop, icons exist and are wired into the Android preset).
+- **Limitations:** the APK icon is checked as image previews (circle mask and legacy) only, not on a phone launcher; I did not build an APK here. The two words are cut from a flattened picture, so the cut edges are hand-feathered; a clean transparent logo from the owner would look sharper.

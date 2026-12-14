@@ -109,4 +109,6 @@ On the phone, and on Windows if you have it:
     Check on a tall phone that the title logo is not cropped and the "Tap to start" plate is easy to see and hit
     nothing else. With a keyboard ("Click or press any key") and a controller ("Press any button") the wording
     changes. With Reduced motion on: fades are quicker and the prompt does not pulse. Note any slide that feels too
-    long or too short.
+    long or too short. The studio logo should be small and centred on black; the Claude slide plain white.
+15. Build an APK (`tools/export.sh`) and install it: the launcher shows the WONDER / BUILD icon on blue, also with
+    a round or squircle launcher shape (nothing important cut off). Note if it looks blurry or cropped.

@@ -136,3 +136,41 @@ func test_tutorial_waits_for_the_intro() -> void:
 	runner.check(main.tutorial_service.is_active(), "tutorial starts once the player has entered")
 	main.queue_free()
 	await _frames()
+
+
+func test_studio_logo_is_small_and_centred_and_claude_slide_is_plain() -> void:
+	var main: Main = await _main_with_intro()
+	var intro: IntroScreen = main.get_node(^"IntroLayer/Intro")
+	await _frames(2)
+	var studio: Dictionary = IntroScreen.SLIDES[0]
+	var fraction: float = studio["width"]
+	runner.check(fraction <= 0.3 and fraction > 0.0, "studio logo is small (%.2f of the width)" % fraction)
+	runner.check(is_equal_approx(intro._picture.anchor_left + intro._picture.anchor_right, 1.0), "studio logo is centred")
+	var claude: Dictionary = IntroScreen.SLIDES[2]
+	runner.check(claude["back"] == Color(1, 1, 1) and not claude["soft_edges"], "Claude slide is plain white, no soft backdrop")
+	var image: Image = (load(claude["path"]) as Texture2D).get_image()
+	var odd: int = 0
+	for y: int in image.get_height():
+		for x: int in image.get_width():
+			var c: Color = image.get_pixel(x, y)
+			if c.r > 0.95 and c.g > 0.95 and c.b > 0.95 and not (c.r == 1.0 and c.g == 1.0 and c.b == 1.0):
+				odd += 1
+	runner.check(odd == 0, "Claude picture has no near-white haze, only pure white (%d odd pixels)" % odd)
+	runner.check(image.get_pixel(0, 0) == Color.WHITE and image.get_pixel(image.get_width() - 1, image.get_height() - 1) == Color.WHITE, "corners are white")
+	intro.advance()
+	intro.advance()
+	runner.check(not intro._backdrop.visible, "no blurred backdrop on the Claude slide")
+	main.queue_free()
+	await _frames()
+
+
+func test_app_icons_exist_and_are_wired() -> void:
+	runner.check(ProjectSettings.get_setting("application/config/icon") == "res://icon.png", "project icon is the title-art icon")
+	var icon: Texture2D = load("res://icon.png")
+	runner.check(icon != null and icon.get_width() == 512 and icon.get_height() == 512, "icon.png is 512x512")
+	var config := ConfigFile.new()
+	runner.check(config.load("res://export_presets.cfg") == OK, "export presets load")
+	var prefix: String = "preset.0.options"
+	for key: String in ["launcher_icons/main_192x192", "launcher_icons/adaptive_foreground_432x432", "launcher_icons/adaptive_background_432x432"]:
+		var path: String = str(config.get_value(prefix, key, ""))
+		runner.check(path != "" and ResourceLoader.exists(path), "Android %s -> %s exists" % [key, path])

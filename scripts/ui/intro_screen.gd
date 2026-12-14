@@ -8,7 +8,7 @@ signal entered
 signal finished
 
 const SLIDES: Array[Dictionary] = [
-	{"path": "res://assets/intro/studio_logo.jpg", "back": Color(0, 0, 0), "soft_edges": false},
+	{"path": "res://assets/intro/studio_logo.jpg", "back": Color(0, 0, 0), "soft_edges": false, "width": 0.24},
 	{"path": "res://assets/intro/godot_logo.jpg", "back": Color(0.263, 0.271, 0.463), "soft_edges": true},
 	{"path": "res://assets/intro/claude_logo.png", "back": Color(1, 1, 1), "soft_edges": false},
 ]
@@ -167,6 +167,7 @@ func _show_slide(index: int) -> void:
 		_backdrop.visible = false
 	_picture.texture = art
 	_picture.modulate.a = 0.0
+	_fit_picture(slide.get("width", 1.0))
 	_ready_for_input_at = Time.get_ticks_msec() + int(DEBOUNCE * 1000.0)
 	_tween = create_tween()
 	_tween.tween_property(_picture, "modulate:a", 1.0, FADE_IN * _scale())
@@ -184,6 +185,7 @@ func _show_title() -> void:
 	_backdrop.modulate.a = 0.0
 	_picture.texture = art
 	_picture.modulate.a = 0.0
+	_fit_picture(1.0)
 	_prompt_panel.visible = true
 	_version.visible = true
 	_ready_for_input_at = Time.get_ticks_msec() + int(DEBOUNCE * 1000.0)
@@ -194,6 +196,14 @@ func _show_title() -> void:
 	_tween.chain().tween_property(_prompt_panel, "modulate:a", 1.0, 0.4 * _scale())
 	_tween.parallel().tween_property(_version, "modulate:a", 0.7, 0.4 * _scale())
 	_tween.chain().tween_callback(_start_pulse)
+
+
+## Shows the picture whole, centred, within this fraction of the screen width.
+func _fit_picture(width_fraction: float) -> void:
+	_picture.anchor_left = 0.5 - width_fraction * 0.5
+	_picture.anchor_right = 0.5 + width_fraction * 0.5
+	_picture.offset_left = 0.0
+	_picture.offset_right = 0.0
 
 
 ## The picture is always shown whole; this soft copy fills the rest of a wider
