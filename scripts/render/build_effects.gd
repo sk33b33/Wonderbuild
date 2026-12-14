@@ -94,9 +94,10 @@ func _pop(instance_id: String, node: Node3D, meshes: Array[MeshInstance3D]) -> v
 		return
 	# Drawn on its own while it pops (PartBatcher would otherwise draw it at rest size).
 	_construction.set_part_animating(instance_id, true)
-	var running: Variant = node.get_meta(&"pop_tween", null)
-	if running is Tween and (running as Tween).is_valid():
-		(running as Tween).kill()
+	if node.has_meta(&"pop_tween"):
+		var running: Variant = node.get_meta(&"pop_tween")
+		if running is Tween and (running as Tween).is_valid():
+			(running as Tween).kill()
 	var rest: Array[Transform3D] = []
 	for mesh: MeshInstance3D in meshes:
 		# A pop already running: settle from where the meshes rest, not mid-pop.

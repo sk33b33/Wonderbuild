@@ -50,13 +50,17 @@ const DAY_AMBIENT_ENERGY: float = 0.65
 var _drift_tweens: Array[Tween] = []
 var _reduced_motion: bool = false
 var _time_of_day: String = "day"
+var _compat_look: bool = false
+var _own_environment: bool = false
 var _sun_azimuth: Vector2 = Vector2.ZERO
 var _sea_material: ShaderMaterial
 
 
 func _ready() -> void:
 	# Own copies, so changing the light never edits the scene's shared resources.
-	environment.environment = environment.environment.duplicate(true)
+	_make_environment_ours()
+	if is_compatibility_renderer():
+		_use_compatibility_look()
 	_sea_material = (sea.get_surface_override_material(0) as ShaderMaterial).duplicate()
 	sea.set_surface_override_material(0, _sea_material)
 	var forward: Vector3 = -sun.global_transform.basis.z
@@ -74,7 +78,7 @@ func set_time_of_day(time_name: String) -> void:
 	if environment == null or _sea_material == null:
 		return  # not in the scene yet; _ready applies it
 	var look: Dictionary = TIMES[time_name]
-	var compat: bool = is_compatibility_renderer()
+	var compat: bool = _compat_look
 	var env: Environment = environment.environment
 	var sky_material := env.sky.sky_material as ProceduralSkyMaterial
 	sky_material.sky_top_color = look["sky_top"]
@@ -135,3 +139,23 @@ func set_reduced_motion(enabled: bool) -> void:
 	material.set_shader_parameter(&"wave_speed", 0.0 if enabled else 1.0)
 	if decor_material != null:
 		decor_material.set_shader_parameter(&"sway", 0.0 if enabled else 1.0)
+
+
+## The Compatibility renderer lights scenes much brighter than Mobile, so the
+## light strengths and tonemap are replaced (set_time_of_day scales every time
+## of day the same way).
+func _use_compatibility_look() -> void:
+	_make_environment_ours()
+	_compat_look = true
+	var env: Environment = environment.environment
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	env.adjustment_enabled = false
+	set_time_of_day(_time_of_day)
+
+
+## Duplicate so the shared resources on disk (and the Mobile look) stay untouched.
+func _make_environment_ours() -> void:
+	if _own_environment:
+		return
+	environment.environment = environment.environment.duplicate(true)
+	_own_environment = true

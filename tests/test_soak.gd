@@ -99,7 +99,14 @@ static func random_step(main: Main, rng: RandomNumberGenerator) -> String:
 		var keys: Array = SettingsService.SPEC.keys()
 		var key: StringName = keys[rng.randi_range(0, keys.size() - 1)]
 		var spec: Array = SettingsService.SPEC[key]
-		main.settings.set_value(key, (rng.randf() < 0.5) if spec[0] is bool else rng.randf_range(spec[1], spec[2]), false)
+		var value: Variant
+		if spec[0] is bool:
+			value = rng.randf() < 0.5
+		elif spec[0] is String:
+			value = SettingsService.TIMES_OF_DAY[rng.randi_range(0, SettingsService.TIMES_OF_DAY.size() - 1)]
+		else:
+			value = rng.randf_range(spec[1], spec[2])
+		main.settings.set_value(key, value, false)
 		return "setting " + String(key)
 	if roll < 92:
 		main.save_service.notification(Node.NOTIFICATION_APPLICATION_PAUSED)
