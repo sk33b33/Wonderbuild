@@ -1,6 +1,11 @@
 # Changelog
 
 ## Unreleased
+- **Time of day:** Settings -> World has a Time of day button: Day, Golden hour (warm low sun) or Dusk (pink sky).
+  It is remembered and "Reset all settings" brings the day back.
+- **Detail:** parts have bolt heads and thin panel lines, blocks have hazard stripes along the bottom, and tyres
+  have tread and spokes.
+- **Speed:** during a test, parts that stay put are drawn together instead of one by one.
 - **App icon:** the game and the Android app now use an icon made from the WonderBuild title picture (the WONDERBUILD logo
   over the cart and bridge, on sky blue), with adaptive icon layers for newer Android phones.
 - **Start-up:** the studio logo is small and centred; the Claude slide is plain white with no haze.

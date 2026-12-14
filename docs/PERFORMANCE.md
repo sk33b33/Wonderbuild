@@ -108,6 +108,13 @@ Draw calls at 200 parts 103 to 106 (four gulls and the clouds are five small obj
 drawn +1.6 k. Shader detail (grass speckle, sea glints) costs a few more instructions per pixel and fades out with
 distance; check it on a phone with the sea filling the screen. Clouds and gull orbits are looping tweens, not scripts.
 
+## Anchored parts in tests, time of day and part detail (WB-038 to WB-040), 2026-12-14
+Anchored parts (resting on the ground or a bank, never moving in a test) stay in `PartBatcher` during a test and
+their bodies keep no mesh copies. 200 blocks in 20 towers, test running, Compatibility renderer: draw calls 115 to
+52. Loose parts that move are still drawn as individual copies. Time of day only changes colours and one light
+(no extra objects). The part detail is in the shader (a few more instructions per pixel, faded with distance); no
+extra geometry or draw calls. Check all three on a phone.
+
 ## Budget (vertical slice)
 | Item | Budget | Measured here | Status |
 |---|---|---|---|
@@ -122,7 +129,7 @@ distance; check it on a phone with the sea filling the screen. Clouds and gull o
 ## If a device check fails, in this order
 1. Physics in tests too slow: cap dynamic test bodies (merge or freeze loose parts after they settle), or run
    physics at 30 ticks per second on low-end phones.
-2. Too many draw calls: build mode is batched (WB-034). In tests the copies are still one by one; batch the anchored (frozen) ones next.
+2. Too many draw calls: build mode is batched (WB-034) and so are anchored parts in tests (WB-038). Only moving parts are still drawn one by one.
 3. Hitch when starting a test or loading: the test copies duplicate node trees, and loading recomputes links
    for each part added; both can be batched. Measure on the phone first.
 

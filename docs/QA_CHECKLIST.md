@@ -63,3 +63,8 @@ names the test. "Device" items still need a person with the device: see `docs/MA
 - [x] Play is locked during the intro and unlocked after; the tutorial starts only after — `test_intro`
 - [x] One tap skips one slide (emulated touch click ignored); prompt wording follows the input method — `test_intro`
 - [ ] Device: title not cropped on a tall phone, fade timing and tap guard feel right (`MANUAL_QA.md` M5 item 14)
+
+## M5 look: batching in tests, time of day, detail (2026-12-14)
+- [x] Anchored parts stay batched in a test; bodies keep collision only; all return after — `test_part_batching`
+- [x] Time of day: default, bad values, cycling, relighting, scene resources untouched, menu button, saved, reset — `test_time_of_day`
+- [ ] Device: golden hour / dusk readability, part detail shimmer, tower test flicker (`MANUAL_QA.md` M5 items 16–18)

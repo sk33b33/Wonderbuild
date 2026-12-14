@@ -9,3 +9,6 @@ shader_parameter/albedo = Color(0.98, 0.76, 0.25, 1)
 shader_parameter/roughness = 0.42
 shader_parameter/wood = 0.0
 shader_parameter/rim = null
+shader_parameter/part_size = Vector3(1, 1, 1)
+shader_parameter/hazard = 1.0
+shader_parameter/lugs = null

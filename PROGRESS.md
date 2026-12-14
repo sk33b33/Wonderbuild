@@ -1,10 +1,10 @@
 # Progress Log
 
 ## Current milestone
-M5 look and feel (WB-029 to WB-037). Blueprint sharing and co-op are on hold until the owner asks for them.
+M5 look and feel (WB-029 to WB-040). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 ## Current task
-None in progress. WB-029 to WB-037 (look pass, draw-call headroom, life and detail, start-up slides and title) done; waiting for the owner to try it on the phone
+None in progress. WB-029 to WB-040 (look pass, draw-call headroom, life and detail, start-up slides and title) done; waiting for the owner to try it on the phone
 
 ## Completed
 - Initial design/production kit generated.
@@ -124,6 +124,9 @@ None in progress. WB-029 to WB-037 (look pass, draw-call headroom, life and deta
 
 ### 2026-12-14 — WB-037 app icon and intro polish
 - Owner: icon for Godot and the APK from the title art; studio logo very small and centred; Claude slide plain white. Done; see the TASKS.md log. Needs an APK build and a look at the launcher icon on the phone.
+
+### 2026-12-14 — WB-038 to WB-040 batching, time of day, detail
+- Owner: "Do all that you suggested". Anchored parts stay batched during tests (115 to 52 draw calls for 200 blocks in towers), Settings -> World has Day / Golden hour / Dusk, and parts and tyres have bolts, panel lines, hazard stripes and lugs. A transparent-background logo is still needed from the owner for a sharper icon.
 
 ## Next action
 Owner: rebuild (`tools/export.sh` or F5 in Godot 4.5.1) and look at the game on the phone: `docs/MANUAL_QA.md` → M5 (items 9–11 are new). Say what you like and what still looks off. Build mode is now about 103 draw calls at 200 parts (WB-034); tests are still about 490, so watch a big build during a test. Possible next look work: a title screen, birds, a nicer test-cart run (dust behind the wheels), more detail on the banks.

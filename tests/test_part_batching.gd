@@ -117,12 +117,12 @@ func test_tests_draw_their_own_copies_and_the_batch_returns() -> void:
 	var main: Main = await _main()
 	var ids: Array[String] = []
 	for x: float in [-3.0, -1.0, 1.0, 3.0]:
-		ids.append(_place(main, &"panel", Vector3(x, 2.1, -8)))
+		ids.append(_place(main, &"panel", Vector3(x, 4.0, 4)))
 	await _frames(2)
 	runner.check(main.part_batcher.batched_mesh_count() == 4, "panels batched before the test")
 	main.simulation.start_test()
 	await _frames(4)
-	runner.check(not main.part_batcher.visible, "the batch steps aside during a test")
+	runner.check(main.part_batcher.batched_mesh_count() == 0, "parts that move leave the batch during a test")
 	var copies: int = 0
 	for body: RigidBody3D in main.simulation.get_sim_bodies():
 		for mesh: Node in body.find_children("*", "MeshInstance3D", true, false):
@@ -131,11 +131,43 @@ func test_tests_draw_their_own_copies_and_the_batch_returns() -> void:
 	runner.check(copies >= 4, "the test should have copies of the panels (%d)" % copies)
 	main.simulation.stop_test()
 	await _frames(3)
-	runner.check(main.part_batcher.visible, "the batch is back after the test")
 	runner.check(main.part_batcher.batched_mesh_count() == 4, "all panels batched again")
 	for id: String in ids:
 		for mesh: MeshInstance3D in _own_meshes(main, id):
 			runner.check(not mesh.visible and main.part_batcher.is_drawn_at(mesh.global_transform), "%s is drawn where it was" % id)
+	main.free()
+
+
+func test_anchored_parts_stay_batched_during_a_test() -> void:
+	var main: Main = await _main()
+	var on_ground: Array[String] = []
+	for x: float in [-3.0, -1.0, 1.0]:
+		on_ground.append(_place(main, &"block", Vector3(x, 0.5, -8)))
+	var floating: String = _place(main, &"panel", Vector3(5, 4.0, 4))
+	await _frames(2)
+	runner.check(main.part_batcher.batched_mesh_count() == 4, "all four batched before the test")
+	main.simulation.start_test()
+	await _frames(4)
+	for id: String in on_ground:
+		runner.check(main.simulation.is_part_static(id), "%s rests on the ground, so it is anchored" % id)
+		runner.check(main.part_batcher.is_part_batched(id), "%s is still drawn by the batch during the test" % id)
+		for mesh: MeshInstance3D in _own_meshes(main, id):
+			runner.check(main.part_batcher.is_drawn_at(mesh.global_transform), "%s is drawn where it is" % id)
+	runner.check(not main.simulation.is_part_static(floating) and not main.part_batcher.is_part_batched(floating),
+		"a part that is free to move is not batched during the test")
+	runner.check(main.part_batcher.batched_mesh_count() == 3, "only the anchored blocks are batched (%d)" % main.part_batcher.batched_mesh_count())
+	var copies: int = 0
+	for body: RigidBody3D in main.simulation.get_sim_bodies():
+		var meshes: Array[Node] = body.find_children("*", "MeshInstance3D", true, false)
+		if body.get_meta(&"wb_anchored", false):
+			runner.check(meshes.is_empty(), "an anchored body keeps no mesh copies (%d)" % meshes.size())
+		else:
+			copies += meshes.size()
+	runner.check(copies >= 1, "the free panel still draws its own copy")
+	main.simulation.stop_test()
+	await _frames(3)
+	runner.check(main.part_batcher.batched_mesh_count() == 4, "everything is batched again after the test")
+	runner.check(not main.simulation.is_part_static(on_ground[0]), "static marks are cleared")
 	main.free()
 
 

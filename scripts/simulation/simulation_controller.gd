@@ -39,6 +39,7 @@ var _bodies: Array[RigidBody3D] = []
 ## Test bodies of player-built vehicles (a group with wheels mounted on it, not the wheels).
 var _vehicle_bodies: Array[RigidBody3D] = []
 var _hidden_parts: Array[Node3D] = []
+var _static_part_ids: Dictionary = {}  # instance id -> true, only while a test runs
 var _cart: TestCart
 var _part_material: PhysicsMaterial
 var _stopping: bool = false
@@ -180,6 +181,13 @@ func _exit_tree() -> void:
 
 # --- Building and removing the temporary physics ------------------------------
 
+## True while a test runs and this part belongs to an anchored (never moving)
+## group: its picture is drawn by PartBatcher with the rest of the scenery
+## instead of by a copy of its meshes (WB-038).
+func is_part_static(instance_id: String) -> bool:
+	return _static_part_ids.has(instance_id)
+
+
 func _build_physics() -> void:
 	var ids: PackedStringArray = _construction.get_part_ids()
 	var group_of: Dictionary = _structural_groups(ids)
@@ -202,8 +210,11 @@ func _build_physics() -> void:
 	var body_of_group: Dictionary = {}
 	for root: String in groups:
 		var members: Array = groups[root]
-		var body: RigidBody3D = _make_group_body(members)
 		var anchored: bool = not vehicle_groups.has(root) and not _group_is_vehicle(members) and _touches_world(members)
+		var body: RigidBody3D = _make_group_body(members, anchored)
+		if anchored:
+			for member: String in members:
+				_static_part_ids[member] = true
 		body.freeze_mode = RigidBody3D.FREEZE_MODE_STATIC
 		body.freeze = anchored
 		body.set_meta(&"wb_anchored", anchored)
@@ -230,6 +241,7 @@ func _teardown_physics() -> void:
 		child.queue_free()
 	_bodies.clear()
 	_vehicle_bodies.clear()
+	_static_part_ids.clear()
 	_cart = null
 	for node: Node3D in _hidden_parts:
 		if is_instance_valid(node):
@@ -261,7 +273,9 @@ func _structural_groups(ids: PackedStringArray) -> Dictionary:
 	return result
 
 
-func _make_group_body(members: Array) -> RigidBody3D:
+## `anchored` groups never move, so they only get collision copies; their
+## pictures stay with PartBatcher.
+func _make_group_body(members: Array, anchored: bool = false) -> RigidBody3D:
 	var centre := Vector3.ZERO
 	var mass: float = 0.0
 	for id: String in members:
@@ -286,9 +300,21 @@ func _make_group_body(members: Array) -> RigidBody3D:
 				var copy: Node3D = (child as Node3D).duplicate()
 				copy.transform = relative * (child as Node3D).transform
 				body.add_child(copy)
-				_show_meshes(copy)
+				if anchored:
+					_drop_meshes(copy)
+				else:
+					_show_meshes(copy)
 	_bodies.append(body)
 	return body
+
+
+static func _drop_meshes(root: Node) -> void:
+	var doomed: Array[Node] = root.find_children("*", "MeshInstance3D", true, false)
+	if root is MeshInstance3D:
+		doomed.append(root)
+	for mesh: Node in doomed:
+		mesh.get_parent().remove_child(mesh)
+		mesh.queue_free()
 
 
 ## The originals' meshes are switched off while PartBatcher draws them together

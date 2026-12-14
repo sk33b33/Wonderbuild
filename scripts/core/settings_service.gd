@@ -14,12 +14,15 @@ signal changed(key: StringName)
 const VERSION: int = 1
 const UI_SCALES: Array[float] = [0.8, 0.9, 1.0, 1.15, 1.3, 1.5]
 const AUDIO_BUSES: Array[String] = ["Music", "Effects", "Interface"]
+## Lighting of the island (WB-039); the look of each is in WorldLook.
+const TIMES_OF_DAY: Array[String] = ["day", "golden", "dusk"]
 
 ## key -> [default, min, max] for numbers, [default] for bools/strings.
 const SPEC: Dictionary = {
 	&"ui_scale": [1.0, 0.8, 1.5],
 	&"high_contrast": [false],
 	&"reduced_motion": [false],
+	&"time_of_day": ["day"],
 	&"look_sensitivity": [1.0, 0.25, 2.5],
 	&"invert_y": [false],
 	&"mouse_orbit_toggle": [false],
@@ -95,6 +98,12 @@ func step_ui_scale(direction: int = 1) -> void:
 	set_value(&"ui_scale", UI_SCALES[wrapi(index + direction, 0, UI_SCALES.size())])
 
 
+## Day, golden hour, dusk, round again.
+func step_time_of_day(direction: int = 1) -> void:
+	var index: int = maxi(TIMES_OF_DAY.find(str(_values[&"time_of_day"])), 0)
+	set_value(&"time_of_day", TIMES_OF_DAY[wrapi(index + direction, 0, TIMES_OF_DAY.size())])
+
+
 ## Rebinds an action and saves. Returns "" or why it was refused.
 func rebind(action: StringName, binding: InputEvent) -> String:
 	var refusal: String = InputRemap.rebind(action, binding)
@@ -158,6 +167,8 @@ func _clean(key: StringName, value: Variant) -> Variant:
 	var default: Variant = spec[0]
 	if default is bool:
 		return value if value is bool else default
+	if default is String:
+		return value if value is String and TIMES_OF_DAY.has(value) else default
 	if default is float:
 		if not (value is float or value is int) or is_nan(float(value)):
 			return default

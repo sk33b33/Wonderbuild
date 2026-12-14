@@ -11,7 +11,7 @@ Priority: `P0` critical, `P1` important, `P2` later.
 - **M2 Test and persist:** WB-012 to WB-016
 - **M3 Vertical slice polish:** WB-017 to WB-021
 - **M4 Expansion (deferred):** WB-022 to WB-028
-- **M5 Look and feel:** WB-029 to WB-037 (owner, 2026-12-07: "going forward let's get the game looking better"; 2026-12-08 and 2026-12-14: "Improve graphics and detail"). Blueprint sharing and co-op are on hold until the owner asks for them.
+- **M5 Look and feel:** WB-029 to WB-040 (owner, 2026-12-07: "going forward let's get the game looking better"; 2026-12-08 and 2026-12-14: "Improve graphics and detail"). Blueprint sharing and co-op are on hold until the owner asks for them.
 
 | ID | Pri | Status | Depends | Task | Acceptance criteria |
 |---|---|---|---|---|---|
@@ -52,6 +52,9 @@ Priority: `P0` critical, `P1` important, `P2` later.
 | WB-035 | P1 | DONE | WB-032 | Look pass 6: life and detail | Drifting clouds, circling seagulls, sea glints, grass patches and speckle, dust behind the test cart; all still with Reduced motion; no per-frame scripts; draw calls stay under 120 at 200 parts |
 | WB-036 | P1 | DONE | WB-031 | Start-up logo slides and tap-to-start title | Studio, Godot and Claude logo slides fade in and out, then the WonderBuild title picture waits for a tap, click, key or button; play is locked until then and the tutorial starts after; Reduced motion shortens fades and stops the prompt pulse; tests and tools skip it with `show_intro = false` |
 | WB-037 | P1 | DONE | WB-036 | App icon from the title art; intro polish | Godot project icon and Android launcher icons (legacy and adaptive) made from the title picture; studio logo slide very small and centred; Claude slide pure white with no gradient |
+| WB-038 | P1 | DONE | WB-034 | Batch anchored parts during tests | Parts of anchored (never moving) groups keep drawing through `PartBatcher` while a test runs and their bodies get collision only; moving parts still draw as copies; everything returns after the test |
+| WB-039 | P1 | DONE | WB-029 | Time of day: golden hour and dusk | Settings -> World cycles Day / Golden hour / Dusk; sun, sky, fog, ambient and sea colours change together; saved, reset with "Reset all settings"; scene resources are never edited; dusk stays bright enough to build |
+| WB-040 | P1 | DONE | WB-030 | Part and cart detail | Bolt heads, panel lines, hazard stripes on blocks and tyre lugs and spokes, all in the toy shader (no extra geometry or draw calls) |
 
 ## Task completion format
 For each task append:
@@ -349,3 +352,12 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Slides:** studio logo now fills 24% of the screen width, centred (`"width"` per slide, `IntroScreen._fit_picture`). The Claude picture had faint off-white haze in its background; near-white pixels are now pure white (only black, orange and anti-aliasing remain) and the slide has no blurred backdrop. Order is unchanged: studio, Godot, Claude, title.
 - **Tests:** 2 more in `tests/test_intro.gd` (studio small and centred, Claude plain white with no haze and no backdrop, icons exist and are wired into the Android preset).
 - **Limitations:** the APK icon is checked as image previews (circle mask and legacy) only, not on a phone launcher; I did not build an APK here. The logo is cut from a flattened picture, so its edges are hand-feathered; a clean transparent logo from the owner would look sharper.
+
+### WB-038 to WB-040 completion log (2026-12-14)
+- **Owner request:** "Do all that you suggested" (golden-hour lighting, more detail on the cart and parts, batching anchored parts during tests, a transparent logo for a sharper icon).
+- **WB-038:** `SimulationController` now records which parts are in anchored groups (`is_part_static`) and `_make_group_body(members, anchored)` gives those bodies collision shapes only (no mesh copies). `PartBatcher` no longer steps aside during a test: it rebuilds on `test_started` and `test_stopped` and, while testing, batches only the static parts (the rest draw as the test's copies). Measured with 200 blocks in 20 towers looking at the build (Compatibility renderer): draw calls in a test 115 to 52. Loose, moving parts are unchanged (they are not static, so their copies draw one by one).
+- **WB-039:** new setting `time_of_day` (`day`, `golden`, `dusk`; anything else falls back to day) with `SettingsService.step_time_of_day()` and a "Time of day" button under Settings -> World. `WorldLook.set_time_of_day()` applies a preset table (`WorldLook.TIMES`): sun colour, strength and height, sky, fog, ambient light and sea colours. `WorldLook` now duplicates its environment and sea material at start so presets never edit the scene's shared resources (a new island still starts as day). Compatibility-renderer light strengths are scaled by the same ratios as before.
+- **WB-040:** `shaders/toy_plastic.gdshader` gains `part_size` (bolt heads in each face's corners, a thin panel line round big faces), `hazard` (dark diagonal stripes along the bottom of a block's sides) and `lugs` (lighter tread ridges and soft spokes on tyres). The details fade with distance. Values per material are in `tools/make_meshes.gd` (`DETAIL`); the materials were regenerated.
+- **Not done:** a transparent-background logo. The icon is cut from the flattened title picture, and a clean cut-out needs the original logo file with transparency from the owner.
+- **Tests:** `tests/test_part_batching.gd` (one changed, one new), `tests/test_time_of_day.gd` (5 tests).
+- **Limitations:** lighting and shader detail checked in screenshots only (software Vulkan, no shadows); not seen on a phone. Golden hour and dusk change the look only, nothing in play depends on them.

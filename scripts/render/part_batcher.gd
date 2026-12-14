@@ -11,8 +11,10 @@ extends Node3D
 ##   use the part nodes, which stay where they are.
 ## - A part is drawn on its own while it is highlighted, hidden (being moved) or
 ##   playing an effect (ConstructionService.is_part_settled).
-## - While a test runs, the originals are hidden and the test draws its own
-##   copies, so this node steps aside and comes back when the test ends.
+## - While a test runs, parts that move are drawn by the test's own copies.
+##   Parts of anchored groups never move, so they stay in the batches (WB-038);
+##   the rest of the batches are emptied, and everything comes back when the
+##   test ends.
 ## - Changes are collected and applied once per frame, before drawing, so
 ##   loading a save of 200 parts is one rebuild.
 
@@ -34,10 +36,8 @@ func setup(construction: ConstructionService, simulation: SimulationController) 
 	construction.part_removed.connect(_mark_dirty.unbind(1))
 	construction.part_moved.connect(_mark_dirty.unbind(1))
 	construction.part_look_changed.connect(_mark_dirty.unbind(1))
-	simulation.test_started.connect(func() -> void: visible = false)
-	simulation.test_stopped.connect(func() -> void:
-		visible = true
-		_mark_dirty())
+	simulation.test_started.connect(_mark_dirty)
+	simulation.test_stopped.connect(_mark_dirty)
 
 
 ## How many MultiMesh groups are drawing (one draw call each, plus its shadow).
@@ -78,9 +78,10 @@ func _mark_dirty() -> void:
 ## Applies pending changes now. Normally runs by itself at the end of the frame.
 func flush() -> void:
 	_flush_queued = false
-	if not _dirty or _simulation.is_testing():
-		return  # a test in progress: the next test_stopped marks it dirty again
+	if not _dirty:
+		return
 	_dirty = false
+	var testing: bool = _simulation.is_testing()
 	_batched_parts.clear()
 	_batched_meshes = 0
 	var buckets: Dictionary = {}  # key -> {"mesh", "material", "shadow", "transforms"}
@@ -91,6 +92,8 @@ func flush() -> void:
 		for found: Node in node.find_children("*", "MeshInstance3D", true, false):
 			meshes.append(found as MeshInstance3D)
 		var together: bool = _construction.is_part_settled(id) and not meshes.is_empty()
+		if testing:
+			together = together and _simulation.is_part_static(id)
 		for mesh_instance: MeshInstance3D in meshes:
 			together = together and _can_batch(mesh_instance)
 		for mesh_instance: MeshInstance3D in meshes:

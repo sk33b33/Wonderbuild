@@ -9,7 +9,10 @@ const LISTEN_SECONDS: float = 5.0
 
 var _settings: SettingsService
 var _message: Label
+const TIME_NAMES: Dictionary = {"day": "Day", "golden": "Golden hour", "dusk": "Dusk"}
+
 var _scale_button: Button
+var _time_button: Button
 var _toggles: Dictionary = {}  # key -> CheckButton
 var _sliders: Dictionary = {}  # key -> HSlider
 var _bind_buttons: Dictionary = {}  # "action|kind" -> Button
@@ -71,6 +74,8 @@ func _build_ui() -> void:
 	_add_toggle(&"reduced_motion", "Reduced motion")
 
 	_box.add_child(_make_label("World", 24))
+	_time_button = _make_button("", "TimeOfDayButton", func() -> void: _settings.step_time_of_day(1))
+	_box.add_child(_time_button)
 	_add_toggle(&"visitors", "Visitors come to see your builds")
 
 	_box.add_child(_make_label("Camera", 24))
@@ -175,6 +180,7 @@ func _stop_listening(message: String) -> void:
 
 
 func _refresh() -> void:
+	_time_button.text = "Time of day: %s" % TIME_NAMES.get(str(_settings.get_value(&"time_of_day")), "Day")
 	_scale_button.text = "Interface size: %d%%" % roundi(float(_settings.get_value(&"ui_scale")) * 100.0)
 	for key: StringName in _toggles:
 		(_toggles[key] as CheckButton).set_pressed_no_signal(bool(_settings.get_value(key)))

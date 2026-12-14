@@ -53,6 +53,20 @@ const MATERIALS := {
 }
 
 
+## Extra look (WB-040), by material name. part_size matches the mesh it covers,
+## hazard adds stripes along the bottom, lugs is the number of tread lugs.
+const DETAIL := {
+	"toy_block": {"part_size": Vector3(1, 1, 1), "hazard": 1.0},
+	"toy_beam": {"part_size": Vector3(2, 0.5, 0.5)},
+	"toy_long_beam": {"part_size": Vector3(4, 0.5, 0.5)},
+	"toy_panel": {"part_size": Vector3(2, 0.2, 2)},
+	"toy_pillar": {"part_size": Vector3(0.5, 2, 0.5)},
+	"toy_ramp": {"part_size": Vector3(2, 1, 2)},
+	"toy_chassis": {"part_size": Vector3(2, 0.4, 3)},
+	"toy_tyre": {"lugs": 18.0},
+}
+
+
 func _initialize() -> void:
 	for dir: String in [MESH_DIR, MATERIAL_DIR]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
@@ -72,6 +86,9 @@ func _initialize() -> void:
 		material.set_shader_parameter(&"albedo", spec[0])
 		material.set_shader_parameter(&"wood", spec[1])
 		material.set_shader_parameter(&"roughness", spec[2])
+		var detail: Dictionary = DETAIL.get(material_name, {})
+		for key: String in detail:
+			material.set_shader_parameter(StringName(key), detail[key])
 		_save(material, MATERIAL_DIR + material_name + ".tres", "")
 	quit()
 

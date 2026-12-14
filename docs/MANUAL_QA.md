@@ -112,3 +112,11 @@ On the phone, and on Windows if you have it:
     long or too short. The studio logo should be small and centred on black; the Claude slide plain white.
 15. Build an APK (`tools/export.sh`) and install it: the launcher shows the WONDERBUILD logo and cart icon on blue, also with
     a round or squircle launcher shape (nothing important cut off). Note if it looks blurry or cropped.
+16. Menu -> Settings -> World -> Time of day: tap it to go Day, Golden hour, Dusk. Golden hour has a warm low sun and
+    orange horizon, Dusk a pink sky and cooler light. It should stay easy to see what you build in all three, and
+    the choice should still be there after closing the game. Menu -> Settings -> Reset all settings returns to Day.
+17. Look closely at parts: little bolt heads in the corners, a thin line round big flat faces, dark stripes along
+    the bottom of yellow blocks, and tyres with tread and soft spokes that you can see turning. Note anything that
+    looks noisy or shimmers from far away.
+18. Build a big tower (50+ parts on the ground) and press Test: the tower stays drawn and nothing flickers or
+    vanishes when the test starts or ends. Note FPS and heat as in step 13.
