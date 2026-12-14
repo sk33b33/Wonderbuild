@@ -1,8 +1,8 @@
 # Changelog
 
 ## Unreleased
-- **App icon:** the game and the Android app now use an icon made from the WonderBuild title picture (stacked
-  WONDER / BUILD on sky blue), with adaptive icon layers for newer Android phones.
+- **App icon:** the game and the Android app now use an icon made from the WonderBuild title picture (the WONDERBUILD logo
+  over the cart and bridge, on sky blue), with adaptive icon layers for newer Android phones.
 - **Start-up:** the studio logo is small and centred; the Claude slide is plain white with no haze.
 - **Start-up:** three logo slides (studio, Godot, Claude) fade in and out, then the WonderBuild title picture waits
   for "Tap to start" (or click, key or button). Any press skips a slide. Reduced motion makes the fades shorter and

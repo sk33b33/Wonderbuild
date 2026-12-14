@@ -22,20 +22,29 @@ def feather(size,r,blur,hard=None):
     m=m.filter(ImageFilter.GaussianBlur(blur*0.7))
     return m.crop((ext,0,ext+size[0],size[1]))
 def stack(scale=1.0, canvas=N, bg=None, transparent=False):
-    wonder=art.crop((66,40,1008,452)); build=art.crop((1008,40,1612,452))
-    out=(Image.new('RGBA',(canvas,canvas),(0,0,0,0)) if transparent else (bg or gradient()).resize((canvas,canvas)).convert('RGBA'))
-    s=scale*canvas/N
-    parts=[]
-    for im in (wonder,build):
-        w=int(im.width*s); h=int(im.height*s); parts.append(im.resize((w,h),Image.LANCZOS))
-    gap=int(14*s); total=sum(p.height for p in parts)+gap
-    y=(canvas-total)//2
-    for p,hard in zip(parts,('right','left')):
-        pad=int(18*s)
-        m=feather(p.size,int(40*s),max(6,pad),hard)
-        out.paste(p.convert('RGBA'),((canvas-p.width)//2,y),m)
-        y+=p.height+gap
+    """The whole WONDERBUILD logo on one line, with the cart-and-bridge scene under it."""
+    logo = art.crop((66, 30, 1612, 456))        # 1546 x 426, the one-piece logo
+    scene = art.crop((0, 470, 1100, 941))       # cart, truss and plank
+    out = (Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0)) if transparent
+           else (bg or gradient()).resize((canvas, canvas)).convert("RGBA"))
+    s = scale * canvas / N
+    lw = int(N * 0.96 * s)
+    lh = int(logo.height * lw / logo.width)
+    logo = logo.resize((lw, lh), Image.LANCZOS)
+    sw = int(N * 0.84 * s)
+    sh = int(scene.height * sw / scene.width)
+    scene = scene.resize((sw, sh), Image.LANCZOS)
+    gap = int(34 * s)
+    total = lh + gap + sh
+    y = (canvas - total) // 2
+    pad = max(6, int(18 * s))
+    out.paste(logo.convert("RGBA"), ((canvas - lw) // 2, y), feather(logo.size, int(40 * s), pad))
+    y += lh + gap
+    card = Image.new("L", scene.size, 0)
+    ImageDraw.Draw(card).rounded_rectangle((0, 0, sw - 1, sh - 1), radius=int(46 * s), fill=255)
+    out.paste(scene.convert("RGBA"), ((canvas - sw) // 2, y), card)
     return out
+
 
 if __name__ == "__main__":
     stack(1.0, 512).convert("RGB").save("icon.png")
