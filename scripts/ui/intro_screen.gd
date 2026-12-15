@@ -10,7 +10,7 @@ signal finished
 const SLIDES: Array[Dictionary] = [
 	{"path": "res://assets/intro/studio_logo.jpg", "back": Color(0, 0, 0), "soft_edges": false, "width": 0.24},
 	{"path": "res://assets/intro/godot_logo.jpg", "back": Color(0.263, 0.271, 0.463), "soft_edges": true},
-	{"path": "res://assets/intro/claude_logo.png", "back": Color(1, 1, 1), "soft_edges": false},
+	{"path": "res://assets/intro/claude_logo.jpg", "back": Color(0.035, 0.055, 0.067), "soft_edges": true},
 ]
 const TITLE_PATH: String = "res://assets/intro/title_wonderbuild.jpg"
 const BACKDROP_SHADER: Shader = preload("res://shaders/intro_backdrop.gdshader")

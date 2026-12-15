@@ -361,3 +361,8 @@ M3 is done: the vertical slice is packaged. Next is the owner's device pass (`do
 - **Not done:** a transparent-background logo. The icon is cut from the flattened title picture, and a clean cut-out needs the original logo file with transparency from the owner.
 - **Tests:** `tests/test_part_batching.gd` (one changed, one new), `tests/test_time_of_day.gd` (5 tests).
 - **Limitations:** lighting and shader detail checked in screenshots only (software Vulkan, no shadows); not seen on a phone. Golden hour and dusk change the look only, nothing in play depends on them.
+
+### Claude splash swap (2026-12-15)
+- **Owner request:** swap the old Claude splash for a new image and remove its watermark.
+- **Done:** `assets/intro/claude_logo.jpg` replaces `claude_logo.png` (removed). The red key badge in the top-left corner sat on a flat dark background, so it was painted over with a patch of the neighbouring background (same grain, soft edge); the image is otherwise unchanged. The slide now uses the picture's own dark colour behind it and the soft backdrop on wider screens, like the Godot slide (this replaces the earlier plain-white Claude slide, per the owner's new image). `test_intro` checks the new file, its size, a clean corner and the backdrop.
+- **Licence:** still Anthropic's mark shown as a "made with" credit at the owner's request; the picture came from the owner and carried a third-party watermark, so the owner should confirm they may use it.

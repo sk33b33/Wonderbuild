@@ -138,7 +138,7 @@ func test_tutorial_waits_for_the_intro() -> void:
 	await _frames()
 
 
-func test_studio_logo_is_small_and_centred_and_claude_slide_is_plain() -> void:
+func test_studio_logo_is_small_and_centred_and_claude_slide_is_the_dark_splash() -> void:
 	var main: Main = await _main_with_intro()
 	var intro: IntroScreen = main.get_node(^"IntroLayer/Intro")
 	await _frames(2)
@@ -147,19 +147,20 @@ func test_studio_logo_is_small_and_centred_and_claude_slide_is_plain() -> void:
 	runner.check(fraction <= 0.3 and fraction > 0.0, "studio logo is small (%.2f of the width)" % fraction)
 	runner.check(is_equal_approx(intro._picture.anchor_left + intro._picture.anchor_right, 1.0), "studio logo is centred")
 	var claude: Dictionary = IntroScreen.SLIDES[2]
-	runner.check(claude["back"] == Color(1, 1, 1) and not claude["soft_edges"], "Claude slide is plain white, no soft backdrop")
+	runner.check(str(claude["path"]).ends_with("claude_logo.jpg"), "third slide is the new Claude splash")
 	var image: Image = (load(claude["path"]) as Texture2D).get_image()
-	var odd: int = 0
-	for y: int in image.get_height():
-		for x: int in image.get_width():
-			var c: Color = image.get_pixel(x, y)
-			if c.r > 0.95 and c.g > 0.95 and c.b > 0.95 and not (c.r == 1.0 and c.g == 1.0 and c.b == 1.0):
-				odd += 1
-	runner.check(odd == 0, "Claude picture has no near-white haze, only pure white (%d odd pixels)" % odd)
-	runner.check(image.get_pixel(0, 0) == Color.WHITE and image.get_pixel(image.get_width() - 1, image.get_height() - 1) == Color.WHITE, "corners are white")
+	runner.check(image.get_width() >= 1400 and image.get_height() >= 860, "image keeps its size (%dx%d)" % [image.get_width(), image.get_height()])
+	# The watermark was in the top-left corner on a flat dark background; nothing bright may be left there.
+	var brightest: float = 0.0
+	for y: int in range(40, 125):
+		for x: int in range(40, 125):
+			brightest = maxf(brightest, image.get_pixel(x, y).get_luminance())
+	runner.check(brightest < 0.15, "the watermark is gone from the top-left corner (brightest %.3f)" % brightest)
+	var corner: Color = image.get_pixel(3, 3)
+	runner.check(corner.is_equal_approx(claude["back"]) or absf(corner.r - float((claude["back"] as Color).r)) < 0.03, "slide colour matches the picture's edge")
 	intro.advance()
 	intro.advance()
-	runner.check(not intro._backdrop.visible, "no blurred backdrop on the Claude slide")
+	runner.check(intro._backdrop.visible, "a soft backdrop fills wide screens beside the Claude splash")
 	main.queue_free()
 	await _frames()
 

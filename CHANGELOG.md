@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- **Start-up:** the Claude slide is now the dark Claude splash picture, with its corner watermark removed.
 - **Time of day:** Settings -> World has a Time of day button: Day, Golden hour (warm low sun) or Dusk (pink sky).
   It is remembered and "Reset all settings" brings the day back.
 - **Detail:** parts have bolt heads and thin panel lines, blocks have hazard stripes along the bottom, and tyres

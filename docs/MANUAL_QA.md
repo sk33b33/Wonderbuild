@@ -109,7 +109,7 @@ On the phone, and on Windows if you have it:
     Check on a tall phone that the title logo is not cropped and the "Tap to start" plate is easy to see and hit
     nothing else. With a keyboard ("Click or press any key") and a controller ("Press any button") the wording
     changes. With Reduced motion on: fades are quicker and the prompt does not pulse. Note any slide that feels too
-    long or too short. The studio logo should be small and centred on black; the Claude slide plain white.
+    long or too short. The studio logo should be small and centred on black; the Claude slide is the dark Claude splash with the orange mark and white name, with no watermark in the top-left corner.
 15. Build an APK (`tools/export.sh`) and install it: the launcher shows the WONDERBUILD logo and cart icon on blue, also with
     a round or squircle launcher shape (nothing important cut off). Note if it looks blurry or cropped.
 16. Menu -> Settings -> World -> Time of day: tap it to go Day, Golden hour, Dusk. Golden hour has a warm low sun and

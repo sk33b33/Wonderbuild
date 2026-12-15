@@ -7,7 +7,7 @@
 | Android SDK build tools | Android SDK licence | Building the APK only | Not shipped in the game. |
 
 | Godot logo and splash picture (`assets/intro/godot_logo.jpg`) | CC BY 4.0, Godot Engine contributors | Start-up slide | Credit is the slide itself; the Godot logo licence requires attribution, which this slide and this table give. Supplied by the owner. |
-| Claude logo (`assets/intro/claude_logo.png`) | Anthropic trademark, not an open licence | Start-up slide | Shown as a "made with Claude" credit at the owner's request. Owner to confirm it meets Anthropic's brand guidelines before a public release; the slide is one entry in `IntroScreen.SLIDES` and can be removed. |
+| Claude splash picture (`assets/intro/claude_logo.jpg`, supplied by the owner on 2026-12-15 with a third-party corner watermark painted out) | Anthropic trademark, not an open licence | Start-up slide | Shown as a "made with Claude" credit at the owner's request. Owner to confirm it meets Anthropic's brand guidelines before a public release; the slide is one entry in `IntroScreen.SLIDES` and can be removed. |
 | Studio logo "A SK33B33 Production" and WonderBuild title art (`assets/intro/`), and the app icons `icon.png` and `assets/icons/android_*.png` cut from that title art by `tools/make_app_icon.py` | Owner-supplied | Start-up slide, title and app icon | Owner confirms they hold the rights. |
 
 No other plugins, fonts, textures, models or sounds are used. All meshes are Godot primitive meshes made in the
